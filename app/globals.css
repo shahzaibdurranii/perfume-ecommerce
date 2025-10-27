@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+
+body {
+  font-family: sans-serif;
+  background-color: #fff;
+  color: #111;
+}
+/* Hide scrollbar but keep scroll functionality */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
