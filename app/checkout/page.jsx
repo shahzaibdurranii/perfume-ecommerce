@@ -200,7 +200,7 @@ export default function CheckoutPage() {
                   </div>
                 </div>
                 <span className="font-medium text-sm">
-                  ${(item.product.price * item.quantity).toFixed(2)}
+                  PKR {(item.product.price * item.quantity).toFixed(2)}
                 </span>
               </div>
             ))}
@@ -210,18 +210,18 @@ export default function CheckoutPage() {
           <div className="space-y-3 border-b pb-4 mb-4">
             <div className="flex justify-between text-gray-600">
               <span>Subtotal</span>
-              <span>${subtotal.toFixed(2)}</span>
+              <span>PKR {subtotal.toFixed(2)}</span>
             </div>
             <div className="flex justify-between text-gray-600">
               <span>Shipping</span>
-              <span>{shippingCost === 0 ? "Free" : `$${shippingCost.toFixed(2)}`}</span>
+              <span>{shippingCost === 0 ? "Free" : `PKR ${shippingCost.toFixed(2)}`}</span>
             </div>
           </div>
 
           {/* Total */}
           <div className="flex justify-between text-xl font-semibold mb-6">
             <span>Total</span>
-            <span>${total.toFixed(2)}</span>
+            <span>PKR {total.toFixed(2)}</span>
           </div>
 
           {/* Payment Method Info */}

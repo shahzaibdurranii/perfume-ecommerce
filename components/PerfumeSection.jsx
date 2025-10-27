@@ -133,7 +133,7 @@ export default function PerfumeSection({ title, items }) {
                         "Luxurious fragrance that lasts long."}
                     </p>
                     <p className="text-lg font-semibold mt-2 text-black">
-                      ${product.price}
+                      PKR {product.price}
                     </p>
                   </div>
                 </Link>

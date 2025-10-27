@@ -95,7 +95,7 @@ export default function ProductPageClient({ product }) {
             {product.name}
           </h1>
           <div className="flex items-center justify-between">
-            <p className="text-3xl font-semibold text-black">${product.price.toFixed(2)}</p>
+            <p className="text-3xl font-semibold text-black">PKR {product.price.toFixed(2)}</p>
             <StarRating rating={product.rating} />
           </div>
           <p className="text-gray-700 leading-relaxed text-base">
@@ -199,7 +199,7 @@ export default function ProductPageClient({ product }) {
           <div className="mt-6 space-y-3">
             <div className="flex items-center gap-3 text-gray-600">
               <Truck size={20} />
-              <span className="text-sm">Free shipping on orders over $50</span>
+              <span className="text-sm">Free shipping on orders over PKR 500</span>
             </div>
             <div className="flex items-center gap-3 text-gray-600">
               <ShieldCheck size={20} />

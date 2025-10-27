@@ -188,7 +188,7 @@ export default function Navbar() {
                   </div>
                   <div className="flex flex-col items-end justify-between">
                     <p className="font-semibold text-gray-900">
-                      ${(item.product.price * item.quantity).toFixed(2)}
+                      PKR {(item.product.price * item.quantity).toFixed(2)}
                     </p>
                     <button
                       onClick={() => removeFromCart(item.id)}
@@ -204,7 +204,7 @@ export default function Navbar() {
             <div className="border-t-2 border-gray-100 p-6 bg-white">
               <div className="flex justify-between mb-4 text-lg">
                 <span className="font-medium text-gray-700">Subtotal:</span>
-                <span className="font-semibold text-gray-900">${subtotal.toFixed(2)}</span>
+                <span className="font-semibold text-gray-900">PKR {subtotal.toFixed(2)}</span>
               </div>
               <Link
                 href="/checkout"
@@ -270,7 +270,7 @@ export default function Navbar() {
                     </h3>
                     <p className="text-sm text-gray-500">{product.brand}</p>
                     <p className="font-semibold text-gray-900 mt-1">
-                      ${product.price.toFixed(2)}
+                      PKR {product.price.toFixed(2)}
                     </p>
                   </div>
                   <div className="flex flex-col items-end justify-center">

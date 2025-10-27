@@ -89,7 +89,7 @@ const ProductCard = ({ product, priority }) => {
           </h3>
           <MiniStarRating rating={product.rating} />
           <p className="text-lg font-semibold text-black pt-1">
-            ${product.price.toFixed(2)}
+            PKR {product.price.toFixed(2)}
           </p>
         </div>
       </Link>
