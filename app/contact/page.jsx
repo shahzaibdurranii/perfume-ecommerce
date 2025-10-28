@@ -1,4 +1,3 @@
-
 import Image from 'next/image';
 import Link from 'next/link';
 import { MapPin, Phone, Mail, Instagram, Facebook, Twitter } from 'lucide-react';
@@ -24,14 +23,14 @@ export default function ContactPage() {
 
       <section className="container mx-auto py-24 px-6">
         <div className="grid md:grid-cols-2 gap-16">
-         
+          
           <div className="space-y-12">
             <div>
               <h2 className="text-3xl font-serif font-light text-black mb-6">
                 Visit Our Shop
               </h2>
               <p className="text-gray-700 leading-relaxed mb-6">
-               
+                
                 Experience our fragrances in person at our flagship atelier. We
                 welcome you to explore our collection.
               </p>
@@ -112,7 +111,13 @@ export default function ContactPage() {
               Send a Message
             </h2>
 
-            <form action="#" method="POST" className="space-y-6">
+            {/* --- THIS IS THE ONLY CHANGE --- */}
+            <form 
+              action="https://formspree.io/f/mvgvkvgp" 
+              method="POST" 
+              className="space-y-6"
+            >
+            {/* --- END OF CHANGE --- */}
 
               <div>
                 <label
@@ -127,7 +132,7 @@ export default function ContactPage() {
                   id="name"
                   required
                   className="w-full p-3 bg-white border border-gray-300 rounded-sm
-                             focus:ring-1 focus:ring-black focus:border-black transition-all"
+                           focus:ring-1 focus:ring-black focus:border-black transition-all"
                 />
               </div>
 
@@ -145,7 +150,7 @@ export default function ContactPage() {
                   id="email"
                   required
                   className="w-full p-3 bg-white border border-gray-300 rounded-sm
-                             focus:ring-1 focus:ring-black focus:border-black transition-all"
+                           focus:ring-1 focus:ring-black focus:border-black transition-all"
                 />
               </div>
 
@@ -162,7 +167,7 @@ export default function ContactPage() {
                   name="subject"
                   id="subject"
                   className="w-full p-3 bg-white border border-gray-300 rounded-sm
-                             focus:ring-1 focus:ring-black focus:border-black transition-all"
+                           focus:ring-1 focus:ring-black focus:border-black transition-all"
                 />
               </div>
 
@@ -180,7 +185,7 @@ export default function ContactPage() {
                   rows={6}
                   required
                   className="w-full p-3 bg-white border border-gray-300 rounded-sm
-                             focus:ring-1 focus:ring-black focus:border-black transition-all"
+                           focus:ring-1 focus:ring-black focus:border-black transition-all"
                 ></textarea>
               </div>
 
@@ -189,7 +194,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   className="w-full bg-black text-white font-bold py-3 px-10 rounded-sm uppercase tracking-wider
-                             transition-all duration-300 hover:bg-gray-800 hover:shadow-lg"
+                           transition-all duration-300 hover:bg-gray-800 hover:shadow-lg"
                 >
                   Send Message
                 </button>
