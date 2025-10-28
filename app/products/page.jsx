@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { products as allProducts } from "@/data/products"; // Import your full product list
-import { useShop } from "@/context/ShopContext"; // Import for favorites
+import { useShop } from "@/context/ShopContext"; // Import context
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -12,10 +12,11 @@ import {
   Filter,
   X,
   LayoutGrid,
-  Star, // <-- Import Star icon
+  Star,
+  Check, // --- 1. IMPORTED CHECK ICON ---
 } from "lucide-react";
 
-// --- NEW: Mini Star Rating Component ---
+// --- NEW: Mini Star Rating Component (No changes) ---
 const MiniStarRating = ({ rating }) => (
   <div className="flex items-center gap-0.5">
     {[...Array(5)].map((_, i) => (
@@ -29,82 +30,9 @@ const MiniStarRating = ({ rating }) => (
   </div>
 );
 
-// --- Product Card Component (defined inside) ---
-const ProductCard = ({ product, priority }) => {
-  const { toggleFavorite, isItemFavorite } = useShop();
-  const isFavorited = isItemFavorite(product.id);
-
-  // --- NEW: Stock Badge Logic ---
-  const getStockBadge = () => {
-    if (product.stock === 0) {
-      return (
-        <span className="absolute top-2 left-2 bg-gray-600 text-white text-xs font-medium px-2 py-0.5 rounded-sm z-10">
-          Out of Stock
-        </span>
-      );
-    }
-    if (product.stock < 10) {
-      return (
-        <span className="absolute top-2 left-2 bg-yellow-500 text-black text-xs font-medium px-2 py-0.5 rounded-sm z-10">
-          Low Stock
-        </span>
-      );
-    }
-    return null; // Don't show anything if stock is high
-  };
-
-  return (
-    <div className="relative bg-white rounded-xl border border-gray-200 hover:shadow-lg transition-shadow duration-300">
-      <button
-        onClick={() => toggleFavorite(product.id)}
-        className="absolute top-3 right-3 z-10"
-        aria-label="Toggle favorite"
-      >
-        <Heart
-          size={22}
-          className={`transition ${
-            isFavorited
-              ? "fill-red-500 text-red-500"
-              : "text-gray-400 hover:text-gray-600"
-          }`}
-        />
-      </button>
-
-      {/* --- ADDED: Stock Badge --- */}
-      {getStockBadge()}
-
-      <Link href={`/product/${product.id}`}>
-        <div className="relative w-full h-56">
-          <Image
-            src={product.image}
-            alt={product.name}
-            fill
-            className="rounded-t-xl object-cover"
-            sizes="(max-width: 1024px) 50vw, 25vw"
-            priority={priority}
-          />
-        </div>
-        
-        {/* --- MODIFIED: Card Body --- */}
-        <div className="p-3 space-y-1.5">
-          <span className="text-xs uppercase font-medium text-gray-500">{product.brand}</span>
-          <h3 className="font-semibold text-gray-900 truncate mt-0.5">
-            {product.name}
-          </h3>
-          {/* --- ADDED: Star Rating --- */}
-          <MiniStarRating rating={product.rating} />
-          <p className="text-lg font-semibold text-black pt-1">
-            PKR {product.price.toFixed(2)}
-          </p>
-        </div>
-      </Link>
-    </div>
-  );
-};
-
 // --- Main Products Page Component ---
 export default function ProductsPage() {
-  // --- State Variables ---
+  // --- State Variables (No changes) ---
   const [filteredProducts, setFilteredProducts] = useState(allProducts);
   const [searchTerm, setSearchTerm] = useState("");
   const [sortBy, setSortBy] = useState("rating"); // 'rating', 'price-asc', 'price-desc', 'name-asc'
@@ -114,7 +42,122 @@ export default function ProductsPage() {
   const [selectedTypes, setSelectedTypes] = useState([]);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
-  // --- Memoized Filter Options ---
+  // --- Product Card Component (UPDATED) ---
+  const ProductCard = ({ product, priority }) => {
+    // --- 2. GET addToCart AND ADD STATE ---
+    const { toggleFavorite, isItemFavorite, addToCart } = useShop();
+    const [addedToCart, setAddedToCart] = useState(false);
+    const isFavorited = isItemFavorite(product.id);
+    
+    // --- 3. ADD HANDLER FUNCTION ---
+    const handleAddToCart = (e) => {
+      // Stop the <Link> from navigating
+      e.preventDefault();
+      e.stopPropagation();
+
+      // Add product with default size (first in array) and quantity 1
+      const defaultSize = product.size[0];
+      addToCart(product, defaultSize, 1);
+
+      // Show confirmation
+      setAddedToCart(true);
+      setTimeout(() => setAddedToCart(false), 2000);
+    };
+
+    // --- Stock Badge Logic (No changes) ---
+    const getStockBadge = () => {
+      if (product.stock === 0) {
+        return (
+          <span className="absolute top-2 left-2 bg-gray-600 text-white text-xs font-medium px-2 py-0.5 rounded-sm z-10">
+            Out of Stock
+          </span>
+        );
+      }
+      if (product.stock < 10) {
+        return (
+          <span className="absolute top-2 left-2 bg-yellow-500 text-black text-xs font-medium px-2 py-0.5 rounded-sm z-10">
+            Low Stock
+          </span>
+        );
+      }
+      return null; // Don't show anything if stock is high
+    };
+
+    return (
+      // --- 4. UPDATE JSX (Added flex-col) ---
+      <div className="relative bg-white rounded-xl border border-gray-200 hover:shadow-lg transition-shadow duration-300 flex flex-col">
+        <button
+          onClick={() => toggleFavorite(product.id)}
+          className="absolute top-3 right-3 z-10"
+          aria-label="Toggle favorite"
+        >
+          <Heart
+            size={22}
+            className={`transition ${
+              isFavorited
+                ? "fill-red-500 text-red-500"
+                : "text-gray-400 hover:text-gray-600"
+            }`}
+          />
+        </button>
+
+        {getStockBadge()}
+
+        <Link href={`/product/${product.id}`} className="flex flex-col flex-1">
+          <div className="relative w-full h-56">
+            <Image
+              src={product.image}
+              alt={product.name}
+              fill
+              className="rounded-t-xl object-cover"
+              sizes="(max-width: 1024px) 50vw, 25vw"
+              priority={priority}
+            />
+          </div>
+
+          <div className="p-3 space-y-1.5 flex flex-col flex-1">
+            <span className="text-xs uppercase font-medium text-gray-500">{product.brand}</span>
+            <h3 className="font-semibold text-gray-900 truncate mt-0.5">
+              {product.name}
+            </h3>
+            <MiniStarRating rating={product.rating} />
+            <p className="text-lg font-semibold text-black pt-1">
+              PKR {product.price.toFixed(2)}
+            </p>
+            
+            {/* --- 5. ADDED SPACER AND BUTTON --- */}
+            <div className="flex-1"></div> {/* Spacer */}
+            <button
+              onClick={handleAddToCart}
+              disabled={product.stock === 0 || addedToCart}
+              className={`mt-2.5 w-full flex items-center justify-center text-sm font-medium py-2 px-3 rounded-md transition-colors duration-200
+                ${product.stock === 0
+                  ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                  : addedToCart
+                  ? "bg-green-600 text-white"
+                  : "bg-black text-white hover:bg-gray-800"
+                }
+              `}
+              aria-label={product.stock === 0 ? "Out of stock" : "Add to cart"}
+            >
+              {product.stock === 0 ? (
+                "Out of Stock"
+              ) : addedToCart ? (
+                <>
+                  <Check size={16} className="mr-1.5" /> Added!
+                </>
+              ) : (
+                "Add to Cart"
+              )}
+            </button>
+            {/* --- END OF ADDED CODE --- */}
+          </div>
+        </Link>
+      </div>
+    );
+  };
+  
+  // --- Memoized Filter Options (No changes) ---
   const allCategories = useMemo(
     () => [...new Set(allProducts.map((p) => p.category))],
     []
@@ -132,7 +175,7 @@ export default function ProductsPage() {
     []
   );
 
-  // --- Filter & Sort Logic ---
+  // --- Filter & Sort Logic (No changes) ---
   useEffect(() => {
     let processedProducts = [...allProducts];
 
@@ -200,7 +243,7 @@ export default function ProductsPage() {
     selectedTypes,
   ]);
 
-  // --- Helper Functions ---
+  // --- Helper Functions (No changes) ---
   const handleCheckboxChange = (filterType, value) => {
     const setters = {
       categories: setSelectedCategories,
@@ -224,7 +267,7 @@ export default function ProductsPage() {
     setSearchTerm("");
   };
 
-  // --- Filter Sidebar Component (for reuse) ---
+  // --- Filter Sidebar Component (No changes) ---
   const FilterSidebar = () => (
     <div className="flex flex-col space-y-6">
       <div className="flex justify-between items-center">
@@ -314,6 +357,7 @@ export default function ProductsPage() {
     </div>
   );
 
+  // --- Main Return JSX (No changes) ---
   return (
     <div className="container mx-auto max-w-7xl mt-20 px-4 py-12">
       {/* === HEADER === */}

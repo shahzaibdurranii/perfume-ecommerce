@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react"; // Make sure useMemo is imported
+import { useState, useEffect, useMemo } from "react"; // useState is already here
 import { products as allProducts } from "@/data/products";
 import { useShop } from "@/context/ShopContext";
 import Link from "next/link";
@@ -13,6 +13,7 @@ import {
   X,
   LayoutGrid,
   Star,
+  Check, // --- 1. IMPORT CHECK ICON ---
 } from "lucide-react";
 
 // --- Mini Star Rating Component (No changes) ---
@@ -29,10 +30,27 @@ const MiniStarRating = ({ rating }) => (
   </div>
 );
 
-// --- Product Card Component (No changes) ---
+// --- Product Card Component (UPDATED) ---
 const ProductCard = ({ product, priority }) => {
-  const { toggleFavorite, isItemFavorite } = useShop();
+  // --- 2. GET addToCart AND ADD STATE ---
+  const { toggleFavorite, isItemFavorite, addToCart } = useShop();
+  const [addedToCart, setAddedToCart] = useState(false);
   const isFavorited = isItemFavorite(product.id);
+
+  // --- 3. ADD HANDLER FUNCTION ---
+  const handleAddToCart = (e) => {
+    // Stop the <Link> from navigating
+    e.preventDefault();
+    e.stopPropagation();
+
+    // Add product with default size (first in array) and quantity 1
+    const defaultSize = product.size[0];
+    addToCart(product, defaultSize, 1);
+
+    // Show confirmation
+    setAddedToCart(true);
+    setTimeout(() => setAddedToCart(false), 2000);
+  };
 
   const getStockBadge = () => {
     if (product.stock === 0) {
@@ -53,7 +71,7 @@ const ProductCard = ({ product, priority }) => {
   };
 
   return (
-    <div className="relative bg-white rounded-xl border border-gray-200 hover:shadow-lg transition-shadow duration-300">
+    <div className="relative bg-white rounded-xl border border-gray-200 hover:shadow-lg transition-shadow duration-300 flex flex-col">
       <button
         onClick={() => toggleFavorite(product.id)}
         className="absolute top-3 right-3 z-10"
@@ -71,7 +89,7 @@ const ProductCard = ({ product, priority }) => {
 
       {getStockBadge()}
 
-      <Link href={`/product/${product.id}`}>
+      <Link href={`/product/${product.id}`} className="flex flex-col flex-1">
         <div className="relative w-full h-56">
           <Image
             src={product.image}
@@ -82,7 +100,9 @@ const ProductCard = ({ product, priority }) => {
             priority={priority}
           />
         </div>
-        <div className="p-3 space-y-1.5">
+        
+        {/* --- 4. UPDATE JSX --- */}
+        <div className="p-3 space-y-1.5 flex flex-col flex-1">
           <span className="text-xs uppercase font-medium text-gray-500">{product.brand}</span>
           <h3 className="font-semibold text-gray-900 truncate mt-0.5">
             {product.name}
@@ -91,13 +111,41 @@ const ProductCard = ({ product, priority }) => {
           <p className="text-lg font-semibold text-black pt-1">
             PKR {product.price.toFixed(2)}
           </p>
+
+          {/* This spacer pushes the button to the bottom */}
+          <div className="flex-1"></div> 
+
+          {/* --- THIS IS THE NEW BUTTON --- */}
+          <button
+            onClick={handleAddToCart}
+            disabled={product.stock === 0 || addedToCart}
+            className={`mt-2.5 w-full flex items-center justify-center text-sm font-medium py-2 px-3 rounded-md transition-colors duration-200
+              ${product.stock === 0
+                ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                : addedToCart
+                ? "bg-green-600 text-white"
+                : "bg-black text-white hover:bg-gray-800"
+              }
+            `}
+            aria-label={product.stock === 0 ? "Out of stock" : "Add to cart"}
+          >
+            {product.stock === 0 ? (
+              "Out of Stock"
+            ) : addedToCart ? (
+              <>
+                <Check size={16} className="mr-1.5" /> Added!
+              </>
+            ) : (
+              "Add to Cart"
+            )}
+          </button>
         </div>
       </Link>
     </div>
   );
 };
 
-// --- Main Product Grid Component ---
+// --- Main Product Grid Component (No changes below this line) ---
 export default function ProductGrid({ defaultCategory }) {
   // --- THIS IS THE FIX ---
   // We wrap the calculation in useMemo.
@@ -109,16 +157,16 @@ export default function ProductGrid({ defaultCategory }) {
     let initialProducts = allProducts;
     
     if (defaultCategory === "men") {
-      title = "";
-      description = "";
+      title = "Men's Perfumes";
+      description = "Explore bold and refined fragrances designed for men.";
       initialProducts = allProducts.filter(p => p.category === "men");
     } else if (defaultCategory === "women") {
-      title = "";
-      description = "";
+      title = "Women's Perfumes";
+      description = "Discover elegant and captivating scents for women.";
       initialProducts = allProducts.filter(p => p.category === "women");
     } else if (defaultCategory === "unisex") {
-      title = "";
-      description = "";
+      title = "Unisex Perfumes";
+      description = "Browse scents crafted for everyone, beyond boundaries.";
       initialProducts = allProducts.filter(p => p.category === "unisex");
     }
     return { initialProducts, title, description };
@@ -128,7 +176,7 @@ export default function ProductGrid({ defaultCategory }) {
 
 
   // --- State Variables ---
-  const [filteredProducts, setFilteredProducts] = useState(initialProducts);
+  const [filteredProducts, setFilteredProducts] =useState(initialProducts);
   const [searchTerm, setSearchTerm] = useState("");
   const [sortBy, setSortBy] = useState("rating");
   const [selectedCategories, setSelectedCategories] = useState([]);
