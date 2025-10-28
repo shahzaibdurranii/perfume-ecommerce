@@ -88,7 +88,7 @@ export default function Footer() {
               href="/"
               className="text-2xl font-display font-semibold tracking-wide"
             >
-              PERFUME
+              <img src="/images/textonlylogo.png" alt="logo" className="w-auto h-22 "/>
             </Link>
             <p className="text-sm text-gray-400 mt-3 max-w-[320px]">
               Curated luxury fragrances. Authentic products, fast delivery, and

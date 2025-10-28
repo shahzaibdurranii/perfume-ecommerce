@@ -48,9 +48,9 @@ export default function Navbar() {
     <>
       {/* Navbar */}
       <nav className="fixed top-0 left-0 w-full py-2 bg-black text-white z-50 shadow-md">
-        <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+        <div className="max-w-7xl mx-auto flex justify-between items-center  px-6 md:px-14 py-2">
           <Link href="/" className=" font-semibold tracking-widest">
-            <img src="/images/PREMIUM PERFUME LOGO NO BG.png" alt="logo" className="h-40 w-full -mt-9 -mb-9" />
+            <img src="\images\logoonlyicon.png" alt="logo" className="h-22 w-full inset-0  object-cover" />
           </Link>
 
           {/* Desktop Links */}
