@@ -2,19 +2,19 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { useShop } from "@/context/ShopContext"; // Import context
+import { useShop } from "@/context/ShopContext";
 import {
   Star,
   Heart,
   Minus,
   Plus,
-  Check,
-  ShieldCheck, // New Icon
-  Truck,         // New Icon
-  Undo2,         // New Icon
-  Sparkles,      // New Icon
-  Leaf,          // New Icon
-  BookOpen,      // New Icon
+  ShieldCheck,
+  Truck,
+  Undo2,
+  Sparkles,
+  Leaf,
+  BookOpen,
+  MessageCircle, // NEW: Added for WhatsApp button
 } from "lucide-react";
 
 // --- Star Rating Component (No changes) ---
@@ -35,16 +35,27 @@ const StarRating = ({ rating }) => (
 export default function ProductPageClient({ product }) {
   const [selectedSize, setSelectedSize] = useState(product.size[0]);
   const [quantity, setQuantity] = useState(1);
-  const [addedToCart, setAddedToCart] = useState(false);
-  const [activeTab, setActiveTab] = useState("description"); // NEW: State for tabs
+  // REMOVED: const [addedToCart, setAddedToCart] = useState(false);
+  const [activeTab, setActiveTab] = useState("description");
 
-  const { addToCart, toggleFavorite, isItemFavorite } = useShop();
+  // CHANGED: Removed addToCart from context
+  const { toggleFavorite, isItemFavorite } = useShop();
   const isFavorite = isItemFavorite(product.id);
 
-  const handleAddToCart = () => {
-    addToCart(product, selectedSize, quantity);
-    setAddedToCart(true);
-    setTimeout(() => setAddedToCart(false), 2000);
+  // REMOVED: handleAddToCart function
+
+  // NEW: Handler for WhatsApp button
+  const handleOrderOnWhatsApp = () => {
+    // TODO: Replace with your client's WhatsApp number (include country code, no + or spaces)
+    const phoneNumber = "923307038548"; 
+
+    const message = `Hello, I'm interested in ordering this product:\n\n*Product:* ${product.name}\n*Size:* ${selectedSize}\n*Quantity:* ${quantity}\n\nPlease let me know how to proceed.`;
+    
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+    
+    // Open WhatsApp in a new tab
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
   const handleToggleFavorite = () => {
@@ -59,7 +70,6 @@ export default function ProductPageClient({ product }) {
     setQuantity((q) => (q > 1 ? q - 1 : 1));
   };
 
-  // NEW: Helper for stock status
   const getStockStatus = () => {
     if (product.stock === 0) {
       return <span className="text-sm font-medium text-red-600">Out of Stock</span>;
@@ -74,7 +84,7 @@ export default function ProductPageClient({ product }) {
     <div className="container mt-20 mx-auto max-w-7xl px-4 py-12">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-start">
         
-        {/* === 1. IMAGE COLUMN === */}
+        {/* === 1. IMAGE COLUMN (No changes) === */}
         <div className="relative w-full aspect-square rounded-lg overflow-hidden border border-gray-100 shadow-sm">
           <Image
             src={product.image}
@@ -104,7 +114,7 @@ export default function ProductPageClient({ product }) {
 
           <div className="w-full border-t border-gray-200 my-4"></div>
 
-          {/* --- NEW: Key Details Block --- */}
+          {/* --- Key Details Block (No changes) --- */}
           <div className="space-y-3">
             <div className="flex justify-between">
               <span className="text-gray-500">Scent Type:</span>
@@ -124,7 +134,7 @@ export default function ProductPageClient({ product }) {
 
           <div className="w-full border-t border-gray-200 my-4"></div>
 
-          {/* --- Size Selector --- */}
+          {/* --- Size Selector (No changes) --- */}
           <div>
             <label className="block text-sm font-medium text-gray-800 mb-2">
               Size
@@ -147,7 +157,7 @@ export default function ProductPageClient({ product }) {
             </div>
           </div>
 
-          {/* --- Quantity Selector --- */}
+          {/* --- Quantity Selector (No changes) --- */}
           <div>
             <label className="block text-sm font-medium text-gray-800 mb-2">
               Quantity
@@ -163,23 +173,21 @@ export default function ProductPageClient({ product }) {
             </div>
           </div>
 
-          {/* --- Action Buttons --- */}
+          {/* --- CHANGED: Action Buttons --- */}
           <div className="flex items-stretch gap-4 mt-6">
             <button
-              onClick={handleAddToCart}
-              disabled={addedToCart || product.stock === 0}
-              className={`flex-1 flex items-center justify-center bg-black text-white font-bold py-3.5 px-6 rounded-sm uppercase tracking-wider
-                         transition-all duration-300 hover:bg-gray-800
-                         disabled:bg-gray-400
-                         ${addedToCart ? "bg-green-600 hover:bg-green-600" : ""}`}
+              onClick={handleOrderOnWhatsApp}
+              disabled={product.stock === 0}
+              className={`flex-1 flex items-center justify-center bg-green-600 text-white font-bold py-3.5 px-6 rounded-sm uppercase tracking-wider
+                        transition-all duration-300 hover:bg-green-700
+                        disabled:bg-gray-400`}
             >
-              {product.stock === 0 ? "Out of Stock" : (addedToCart ? (
+              {product.stock === 0 ? "Out of Stock" : (
                 <>
-                  <Check size={20} className="mr-2" /> Added!
+                  <MessageCircle size={20} className="mr-2" />
+                  Order on WhatsApp
                 </>
-              ) : (
-                "Add to Cart"
-              ))}
+              )}
             </button>
             <button
               onClick={handleToggleFavorite}
@@ -195,7 +203,7 @@ export default function ProductPageClient({ product }) {
             </button>
           </div>
 
-          {/* --- NEW: Trust Signals --- */}
+          {/* --- CHANGED: Trust Signals --- */}
           <div className="mt-6 space-y-3">
             <div className="flex items-center gap-3 text-gray-600">
               <Truck size={20} />
@@ -203,7 +211,7 @@ export default function ProductPageClient({ product }) {
             </div>
             <div className="flex items-center gap-3 text-gray-600">
               <ShieldCheck size={20} />
-              <span className="text-sm">Secure payment with Stripe</span>
+              <span className="text-sm">100% Authentic Guarantee</span>
             </div>
             <div className="flex items-center gap-3 text-gray-600">
               <Undo2 size={20} />
@@ -214,7 +222,7 @@ export default function ProductPageClient({ product }) {
         </div>
       </div>
 
-      {/* === 3. FULL-WIDTH TABS SECTION === */}
+      {/* === 3. FULL-WIDTH TABS SECTION (No changes) === */}
       <div className="mt-20 pt-10 border-t border-gray-200">
         
         {/* --- Tab Headers --- */}
@@ -263,7 +271,6 @@ export default function ProductPageClient({ product }) {
               <ul className="list-disc list-inside mt-2 space-y-1">
                 {product.topNotes.map(note => <li key={note}>{note}</li>)}
               </ul>
-              {/* You could add more sections here if you had data for 'Heart Notes' or 'Base Notes' */}
             </div>
           )}
           {activeTab === "usage" && (

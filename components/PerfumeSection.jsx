@@ -1,25 +1,37 @@
 "use client";
 import Link from "next/link";
-import { Heart, ChevronLeft, ChevronRight, Check } from "lucide-react";
+// CHANGED: Removed Check, added MessageSquare
+import { Heart, ChevronLeft, ChevronRight, MessageSquare, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
 import { useShop } from "@/context/ShopContext";
 
-// --- PerfumeCard Component (No changes) ---
+// --- PerfumeCard Component (UPDATED) ---
 const PerfumeCard = ({ product, priority }) => {
-  const { toggleFavorite, isItemFavorite, addToCart } = useShop();
-  const [addedToCart, setAddedToCart] = useState(false);
+  // CHANGED: Removed addToCart
+  const { toggleFavorite, isItemFavorite } = useShop();
+  // REMOVED: addedToCart state
+  // const [addedToCart, setAddedToCart] = useState(false);
   const isFavorited = isItemFavorite(product.id);
 
-  const handleAddToCart = (e) => {
+  // REMOVED: handleAddToCart function
+
+  // NEW: Handler for WhatsApp button
+  const handleOrderOnWhatsApp = (e) => {
+    // Stop the <Link> from navigating
     e.preventDefault();
     e.stopPropagation();
-    
-    const defaultSize = product.size[0]; 
-    addToCart(product, defaultSize, 1);
 
-    setAddedToCart(true);
-    setTimeout(() => setAddedToCart(false), 2000);
+    // Use the same number from your navbar
+    const phoneNumber = "923307038548"; 
+    const defaultSize = product.size[0]; // Get default size like before
+    
+    const message = `Hello, I'm interested in ordering this product:\n\n*Product:* ${product.name}\n*Size:* ${defaultSize}\n\nPlease let me know how to proceed.`;
+    
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+    
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -65,27 +77,25 @@ const PerfumeCard = ({ product, priority }) => {
           
           <div className="flex-1"></div> {/* Spacer */}
 
+          {/* --- UPDATED BUTTON --- */}
           <button
-            onClick={handleAddToCart}
-            disabled={!product.stock || product.stock === 0 || addedToCart}
+            onClick={handleOrderOnWhatsApp}
+            disabled={!product.stock || product.stock === 0}
             className={`mt-2.5 w-full flex items-center justify-center text-sm font-medium py-2 px-3 rounded-md transition-colors duration-200
               ${!product.stock || product.stock === 0
                 ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                : addedToCart
-                ? "bg-green-600 text-white"
-                : "bg-black text-white hover:bg-gray-800"
+                : "bg-green-600 text-white hover:bg-green-700" // WhatsApp green style
               }
             `}
-            aria-label={!product.stock || product.stock === 0 ? "Out of stock" : "Add to cart"}
+            aria-label={!product.stock || product.stock === 0 ? "Out of stock" : "Order on WhatsApp"}
           >
             {!product.stock || product.stock === 0 ? (
               "Out of Stock"
-            ) : addedToCart ? (
-              <>
-                <Check size={16} className="mr-1.5" /> Added!
-              </>
             ) : (
-              "Add to Cart"
+              <>
+                <MessageCircle size={16} className="mr-1.5" />
+                Order on WhatsApp
+              </>
             )}
           </button>
         </div>
@@ -95,14 +105,12 @@ const PerfumeCard = ({ product, priority }) => {
 };
 
 
-// --- UPDATED PERFUME SECTION COMPONENT ---
-// --- 1. Now accepts 'href' prop ---
+// --- PerfumeSection Component (No changes needed) ---
 export default function PerfumeSection({ title, items, href }) {
   const scrollContainerRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
 
-  // --- (All scroll logic remains the same) ---
   const checkScroll = () => {
     const container = scrollContainerRef.current;
     if (container) {
@@ -140,7 +148,6 @@ export default function PerfumeSection({ title, items, href }) {
     <section className="relative pl-4 md:px-6 md:py-8 max-w-7xl mx-auto">
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-2xl font-semibold">{title}</h2>
-        {/* --- 2. Link now uses the 'href' prop --- */}
         <Link
           href={href} 
           className="text-sm text-gray-500 hover:text-black transition px-4"

@@ -14,3 +14,17 @@ body {
   -ms-overflow-style: none; /* IE and Edge */
   scrollbar-width: none; /* Firefox */
 }
+
+/* --- Add this to the bottom of app/globals.css --- */
+
+@keyframes shake {
+  10%, 90% { transform: translateX(-1px) rotate(-2deg); }
+  20%, 80% { transform: translateX(2px) rotate(2deg); }
+  30%, 50%, 70% { transform: translateX(-3px) rotate(-2deg); }
+  40%, 60% { transform: translateX(3px) rotate(2deg); }
+}
+
+/* This is the custom class we will use in our component */
+.animate-shake-custom {
+  animation: shake 0.8s cubic-bezier(.36,.07,.19,.97) 3; /* Runs 3 times */
+}

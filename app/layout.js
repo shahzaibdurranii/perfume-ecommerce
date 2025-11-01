@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ShopProvider } from "@/context/ShopContext"; // 1. Import the provider
+import StickyWhatsApp from "@/components/StickyWhatsApp"; // <-- 1. IMPORT IT
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const cormorant = Cormorant_Garamond({
@@ -29,6 +30,7 @@ export default function RootLayout({ children }) {
           {/* Add padding-top to avoid overlap with fixed navbar */}
           <main className="min-h-screen">{children}</main> 
           <Footer />
+          <StickyWhatsApp /> {/* <-- 2. ADD IT HERE */}
         </ShopProvider>
       </body>
     </html>
