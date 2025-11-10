@@ -5,7 +5,7 @@ import { MapPin, Phone, Mail, Instagram, Facebook, Twitter } from 'lucide-react'
 
 export default function ContactPage() {
   return (
-    <main className="bg-white text-gray-900 mt-20">
+    <main className="bg-white text-gray-900">
 
       <section className="py-24 bg-gray-50 text-center">
         <div className="container mx-auto px-6">

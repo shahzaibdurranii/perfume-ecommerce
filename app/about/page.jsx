@@ -7,7 +7,7 @@ import { Leaf, FlaskConical, Feather } from 'lucide-react';
 export default function AboutPage() {
   return (
 
-    <main className="bg-white text-gray-900 mt-20">
+    <main className="bg-white text-gray-900 ">
 
       <section className="relative h-[60vh] min-h-[400px] flex items-center justify-center text-center">
         <Image

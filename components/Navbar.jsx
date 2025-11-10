@@ -2,31 +2,23 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Heart, Menu, X, MessageCircle } from "lucide-react"; // Replaced Cart icon
+import { Heart, Menu, X, MessageCircle } from "lucide-react";
 import { useShop } from "@/context/ShopContext";
 import { products } from "@/data/products";
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  // const [cartOpen, setCartOpen] = useState(false); // REMOVED
   const [favoritesOpen, setFavoritesOpen] = useState(false);
 
-  // REMOVED: cart, removeFromCart
   const { favorites, toggleFavorite } = useShop();
-
-  // REMOVED: subtotal calculation
 
   const favoriteProducts = products.filter((p) => favorites.includes(p.id));
 
-  // REMOVED: handleCartClick
-
   const handleFavoritesClick = () => {
-    // setCartOpen(false); // REMOVED
     setFavoritesOpen(!favoritesOpen);
   };
 
   const closeAllDrawers = () => {
-    // setCartOpen(false); // REMOVED
     setFavoritesOpen(false);
   };
 
@@ -42,11 +34,16 @@ export default function Navbar() {
   return (
     <>
       {/* Navbar */}
-      <nav className="fixed top-0 left-0 w-full py-2 bg-black text-white z-50 shadow-md">
-        <div className="max-w-7xl mx-auto flex justify-between items-center  px-6 md:px-14 py-2">
-          <Link href="/" className=" font-semibold tracking-widest">
-            {/* CORRECTED PATH: from \ to / */}
-            <img src="/images/logoonlyicon.png" alt="logo" className="h-22 w-full inset-0  object-cover" />
+      <nav className="fixed top-0 left-0 w-full bg-black text-white z-50 shadow-md">
+        <div className="max-w-7xl mx-auto flex justify-between items-center px-6 md:px-14 py-2">
+          <Link href="/" className="font-semibold tracking-widest">
+            {/* --- THIS IS THE CORRECTED LINE --- */}
+            <img
+              src="/images/logoonlyicon.png"
+              alt="logo"
+              className="h-16 md:h-20 w-auto"
+            />
+            {/* --- END OF FIX --- */}
           </Link>
 
           {/* Desktop Links */}
@@ -85,9 +82,6 @@ export default function Navbar() {
             </a>
             {/* --- END: WHATSAPP BUTTON --- */}
 
-
-            {/* REMOVED: CART BUTTON */}
-
             <button
               className="md:hidden block"
               onClick={() => setMobileOpen(!mobileOpen)}
@@ -98,7 +92,7 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Menu (No changes) */}
+      {/* Mobile Menu */}
       {mobileOpen && (
         <div
           className={`fixed inset-0 bg-black text-white flex flex-col justify-center items-center space-y-8 z-40 transition-all duration-500 ${
@@ -126,20 +120,15 @@ export default function Navbar() {
         </div>
       )}
 
-      {/* Universal Overlay --- UPDATED */}
+      {/* Universal Overlay */}
       <div
         className={`fixed inset-0 bg-black/50 z-40 transition-opacity duration-300 ${
-          favoritesOpen // REMOVED: cartOpen
-            ? "opacity-100 visible"
-            : "opacity-0 invisible"
+          favoritesOpen ? "opacity-100 visible" : "opacity-0 invisible"
         }`}
         onClick={closeAllDrawers}
       />
 
-      {/* --- CART DRAWER --- REMOVED */}
-      
-
-      {/* --- FAVORITES DRAWER (No changes) --- */}
+      {/* --- FAVORITES DRAWER --- */}
       <div
         className={`fixed top-0 right-0 h-full w-full max-w-md bg-white text-black shadow-2xl z-50 flex flex-col transform transition-transform duration-300 ${
           favoritesOpen ? "translate-x-0" : "translate-x-full"
@@ -158,7 +147,9 @@ export default function Navbar() {
         {favoriteProducts.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center p-6 bg-gray-50">
             <Heart size={56} className="text-gray-300 mb-4" />
-            <p className="text-gray-600 font-medium text-lg">You have no favorites yet.</p>
+            <p className="text-gray-600 font-medium text-lg">
+              You have no favorites yet.
+            </p>
             <p className="text-sm text-gray-500 text-center px-8 mt-2">
               Click the heart icon on any product to save it here.
             </p>

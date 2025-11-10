@@ -359,7 +359,7 @@ export default function ProductsPage() {
 
   // --- Main Return JSX (No changes) ---
   return (
-    <div className="container mx-auto max-w-7xl mt-20 px-4 py-12">
+    <div className="container mx-auto max-w-7xl  px-4 py-12">
       {/* === HEADER === */}
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-serif font-light text-black">
