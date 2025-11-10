@@ -35,7 +35,7 @@ export default function HeroSlider() {
   }, [emblaApi]);
 
   return (
-    <section className="relative w-full mt-20 overflow-hidden">
+    <section className="relative w-full  overflow-hidden">
       <div className="embla" ref={emblaRef}>
         <div className="embla__container flex">
           {images.map((item, idx) => (

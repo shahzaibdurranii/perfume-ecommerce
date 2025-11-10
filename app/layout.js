@@ -28,7 +28,7 @@ export default function RootLayout({ children }) {
           {/* Navbar must be INSIDE the provider to access the cart */}
           <Navbar /> 
           {/* Add padding-top to avoid overlap with fixed navbar */}
-          <main className="min-h-screen">{children}</main> 
+          <main className="min-h-screen pt-20 md:pt-24">{children}</main> 
           <Footer />
           <StickyWhatsApp /> {/* <-- 2. ADD IT HERE */}
         </ShopProvider>
