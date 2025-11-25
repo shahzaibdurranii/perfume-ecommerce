@@ -9,7 +9,7 @@ export default async function ProductDetailPage({ params }) {
   const { id } = await params; 
   // --- END OF FIX ---
 
-  const product = products.find((p) => p.id === Number(id));
+  const product = products.find((p) => p.srNo === id);
 
   // Handle product not found
   if (!product) {

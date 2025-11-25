@@ -47,7 +47,7 @@ export function ShopProvider({ children }) {
 
   const addToCart = (product, size, quantity) => {
     setCart((prevCart) => {
-      const cartItemId = `${product.id}-${size}`;
+      const cartItemId = `${product.srNo}-${size}`;
       const existingItem = prevCart.find((item) => item.id === cartItemId);
 
       if (existingItem) {

@@ -14,86 +14,19 @@ import {
   LayoutGrid,
   Star,
   Check, // --- 1. IMPORT CHECK ICON ---
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
-
-// --- Mini Star Rating Component (No changes) ---
-const MiniStarRating = ({ rating }) => (
-  <div className="flex items-center gap-0.5">
-    {[...Array(5)].map((_, i) => (
-      <Star
-        key={i}
-        size={14}
-        className={i < Math.floor(rating) ? "fill-black text-black" : "text-gray-300"}
-      />
-    ))}
-    <span className="text-xs text-gray-500 ml-1">({rating.toFixed(1)})</span>
-  </div>
-);
 
 // --- Product Card Component (UPDATED) ---
 const ProductCard = ({ product, priority }) => {
-  // --- 2. GET addToCart AND ADD STATE ---
-  const { toggleFavorite, isItemFavorite, addToCart } = useShop();
-  const [addedToCart, setAddedToCart] = useState(false);
-  const isFavorited = isItemFavorite(product.id);
-
-  // --- 3. ADD HANDLER FUNCTION ---
-  const handleAddToCart = (e) => {
-    // Stop the <Link> from navigating
-    e.preventDefault();
-    e.stopPropagation();
-
-    // Add product with default size (first in array) and quantity 1
-    const defaultSize = product.size[0];
-    addToCart(product, defaultSize, 1);
-
-    // Show confirmation
-    setAddedToCart(true);
-    setTimeout(() => setAddedToCart(false), 2000);
-  };
-
-  const getStockBadge = () => {
-    if (product.stock === 0) {
-      return (
-        <span className="absolute top-2 left-2 bg-gray-600 text-white text-xs font-medium px-2 py-0.5 rounded-sm z-10">
-          Out of Stock
-        </span>
-      );
-    }
-    if (product.stock < 10) {
-      return (
-        <span className="absolute top-2 left-2 bg-yellow-500 text-black text-xs font-medium px-2 py-0.5 rounded-sm z-10">
-          Low Stock
-        </span>
-      );
-    }
-    return null;
-  };
-
   return (
     <div className="relative bg-white rounded-xl border border-gray-200 hover:shadow-lg transition-shadow duration-300 flex flex-col">
-      <button
-        onClick={() => toggleFavorite(product.id)}
-        className="absolute top-3 right-3 z-10"
-        aria-label="Toggle favorite"
-      >
-        <Heart
-          size={22}
-          className={`transition ${
-            isFavorited
-              ? "fill-red-500 text-red-500"
-              : "text-gray-400 hover:text-gray-600"
-          }`}
-        />
-      </button>
-
-      {getStockBadge()}
-
-      <Link href={`/product/${product.id}`} className="flex flex-col flex-1">
+      <Link href={`/product/${product.srNo}`} className="flex flex-col flex-1">
         <div className="relative w-full h-56">
           <Image
-            src={product.image}
-            alt={product.name}
+            src="/images/mens.jpg"
+            alt={product.items}
             fill
             className="rounded-t-xl object-cover"
             sizes="(max-width: 1024px) 50vw, 25vw"
@@ -101,44 +34,14 @@ const ProductCard = ({ product, priority }) => {
           />
         </div>
         
-        {/* --- 4. UPDATE JSX --- */}
         <div className="p-3 space-y-1.5 flex flex-col flex-1">
-          <span className="text-xs uppercase font-medium text-gray-500">{product.brand}</span>
+          <span className="text-xs uppercase font-medium text-gray-500">{product.designer}</span>
           <h3 className="font-semibold text-gray-900 truncate mt-0.5">
-            {product.name}
+            {product.items}
           </h3>
-          <MiniStarRating rating={product.rating} />
-          <p className="text-lg font-semibold text-black pt-1">
-            PKR {product.price.toFixed(2)}
-          </p>
 
           {/* This spacer pushes the button to the bottom */}
           <div className="flex-1"></div> 
-
-          {/* --- THIS IS THE NEW BUTTON --- */}
-          <button
-            onClick={handleAddToCart}
-            disabled={product.stock === 0 || addedToCart}
-            className={`mt-2.5 w-full flex items-center justify-center text-sm font-medium py-2 px-3 rounded-md transition-colors duration-200
-              ${product.stock === 0
-                ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                : addedToCart
-                ? "bg-green-600 text-white"
-                : "bg-black text-white hover:bg-gray-800"
-              }
-            `}
-            aria-label={product.stock === 0 ? "Out of stock" : "Add to cart"}
-          >
-            {product.stock === 0 ? (
-              "Out of Stock"
-            ) : addedToCart ? (
-              <>
-                <Check size={16} className="mr-1.5" /> Added!
-              </>
-            ) : (
-              "Add to Cart"
-            )}
-          </button>
         </div>
       </Link>
     </div>
@@ -152,25 +55,8 @@ export default function ProductGrid({ defaultCategory }) {
   // This code now only runs when `defaultCategory` changes.
   // `initialProducts`, `title`, and `description` are now stable.
   const { initialProducts, title, description } = useMemo(() => {
-    let title = "All Products";
-    let description = "Find your signature scent from our curated collection.";
-    let initialProducts = allProducts;
-    
-    if (defaultCategory === "men") {
-      title = "Men's Perfumes";
-      description = "Explore bold and refined fragrances designed for men.";
-      initialProducts = allProducts.filter(p => p.category === "men");
-    } else if (defaultCategory === "women") {
-      title = "Women's Perfumes";
-      description = "Discover elegant and captivating scents for women.";
-      initialProducts = allProducts.filter(p => p.category === "women");
-    } else if (defaultCategory === "unisex") {
-      title = "Unisex Perfumes";
-      description = "Browse scents crafted for everyone, beyond boundaries.";
-      initialProducts = allProducts.filter(p => p.category === "unisex");
-    }
-    return { initialProducts, title, description };
-  }, [defaultCategory]); // The dependency array
+    return { initialProducts: allProducts, title: "All Products", description: "Find your signature scent from our curated collection." };
+  }, []); // The dependency array
 
   // --- END OF FIX ---
 
@@ -178,28 +64,28 @@ export default function ProductGrid({ defaultCategory }) {
   // --- State Variables ---
   const [filteredProducts, setFilteredProducts] =useState(initialProducts);
   const [searchTerm, setSearchTerm] = useState("");
-  const [sortBy, setSortBy] = useState("rating");
-  const [selectedCategories, setSelectedCategories] = useState([]);
+  const [sortBy, setSortBy] = useState("name");
   const [selectedBrands, setSelectedBrands] = useState([]);
-  const [selectedSizes, setSelectedSizes] = useState([]);
   const [selectedTypes, setSelectedTypes] = useState([]);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 20;
 
   // --- Memoized Filter Options (based on initialProducts) ---
   const allCategories = useMemo(
-    () => [...new Set(initialProducts.map((p) => p.category))],
+    () => [],
     [initialProducts]
   );
   const allBrands = useMemo(
-    () => [...new Set(initialProducts.map((p) => p.brand))].sort(),
+    () => [...new Set(initialProducts.map((p) => p.designer))].sort(),
     [initialProducts]
   );
   const allSizes = useMemo(
-    () => [...new Set(initialProducts.flatMap((p) => p.size))].sort(),
+    () => [],
     [initialProducts]
   );
   const allTypes = useMemo(
-    () => [...new Set(initialProducts.map((p) => p.type))].sort(),
+    () => [...new Set(initialProducts.map((p) => p.company))].sort(),
     [initialProducts]
   );
 
@@ -213,50 +99,32 @@ export default function ProductGrid({ defaultCategory }) {
     if (searchTerm) {
       processedProducts = processedProducts.filter(
         (p) =>
-          p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          p.brand.toLowerCase().includes(searchTerm.toLowerCase())
-      );
-    }
-
-    // 2. Filter by Category (Only if no defaultCategory is set)
-    if (!defaultCategory && selectedCategories.length > 0) {
-      processedProducts = processedProducts.filter((p) =>
-        selectedCategories.includes(p.category)
+          p.items.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          p.designer.toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
 
     // 3. Filter by Brand
     if (selectedBrands.length > 0) {
       processedProducts = processedProducts.filter((p) =>
-        selectedBrands.includes(p.brand)
+        selectedBrands.includes(p.designer)
       );
     }
     
-    // (Other filters...)
-    if (selectedSizes.length > 0) {
-      processedProducts = processedProducts.filter((p) =>
-        selectedSizes.some((size) => p.size.includes(size))
-      );
-    }
+    // Filter by Company
     if (selectedTypes.length > 0) {
       processedProducts = processedProducts.filter((p) =>
-        selectedTypes.includes(p.type)
+        selectedTypes.includes(p.company)
       );
     }
 
     // 6. Sort
     switch (sortBy) {
-      case "price-asc":
-        processedProducts.sort((a, b) => a.price - b.price);
-        break;
-      case "price-desc":
-        processedProducts.sort((a, b) => b.price - a.price);
-        break;
-      case "name-asc":
-        processedProducts.sort((a, b) => a.name.localeCompare(b.name));
+      case "pack":
+        processedProducts.sort((a, b) => a.pack.localeCompare(b.pack));
         break;
       default:
-        processedProducts.sort((a, b) => b.rating - a.rating);
+        processedProducts.sort((a, b) => a.items.localeCompare(b.items));
         break;
     }
 
@@ -264,27 +132,43 @@ export default function ProductGrid({ defaultCategory }) {
   }, [
     searchTerm,
     sortBy,
-    selectedCategories,
     selectedBrands,
-    selectedSizes,
     selectedTypes,
-    initialProducts, 
-    defaultCategory
+    initialProducts
   ]);
 
   // This second useEffect is needed to RESET the filters when the category changes
   useEffect(() => {
     setFilteredProducts(initialProducts);
     handleClearFilters();
+    setCurrentPage(1);
   }, [initialProducts]);
+
+  // --- Pagination Logic ---
+  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+  const paginatedProducts = useMemo(() => {
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    return filteredProducts.slice(startIndex, startIndex + itemsPerPage);
+  }, [filteredProducts, currentPage, itemsPerPage]);
+
+  // --- Pagination Handlers ---
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+  };
+
+  const handlePrevPage = () => {
+    if (currentPage > 1) setCurrentPage(currentPage - 1);
+  };
+
+  const handleNextPage = () => {
+    if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+  };
 
 
   // --- Helper Functions ---
   const handleCheckboxChange = (filterType, value) => {
     const setters = {
-      categories: setSelectedCategories,
       brands: setSelectedBrands,
-      sizes: setSelectedSizes,
       types: setSelectedTypes,
     };
     setters[filterType]((prev) =>
@@ -295,9 +179,7 @@ export default function ProductGrid({ defaultCategory }) {
   };
 
   const handleClearFilters = () => {
-    setSelectedCategories([]);
     setSelectedBrands([]);
-    setSelectedSizes([]);
     setSelectedTypes([]);
     setSearchTerm("");
   };
@@ -315,29 +197,9 @@ export default function ProductGrid({ defaultCategory }) {
         </button>
       </div>
 
-      {/* Categories (Only show if this is the "All Products" page) */}
-      {!defaultCategory && (
-        <div>
-          <h3 className="font-semibold mb-3">Category</h3>
-          <div className="space-y-2">
-            {allCategories.map((category) => (
-              <label key={category} className="flex items-center space-x-2">
-                <input
-                  type="checkbox"
-                  checked={selectedCategories.includes(category)}
-                  onChange={() => handleCheckboxChange("categories", category)}
-                  className="rounded text-black focus:ring-black"
-                />
-                <span className="capitalize">{category}</span>
-              </label>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Other Filters (Brand, Size, Type) */}
+      {/* Brand */}
       <div>
-        <h3 className="font-semibold mb-3">Brand</h3>
+        <h3 className="font-semibold mb-3">Designer</h3>
         <div className="space-y-2 max-h-48 overflow-y-auto pr-2">
           {allBrands.map((brand) => (
             <label key={brand} className="flex items-center space-x-2">
@@ -353,26 +215,7 @@ export default function ProductGrid({ defaultCategory }) {
         </div>
       </div>
       <div>
-        <h3 className="font-semibold mb-3">Size</h3>
-        <div className="flex flex-wrap gap-2">
-          {allSizes.map((size) => (
-            <button
-              key={size}
-              onClick={() => handleCheckboxChange("sizes", size)}
-              className={`py-1 px-3 border rounded-sm text-sm
-                ${
-                  selectedSizes.includes(size)
-                    ? "bg-black text-white border-black"
-                    : "bg-white text-gray-700 border-gray-300"
-                }`}
-            >
-              {size}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div>
-        <h3 className="font-semibold mb-3">Scent Type</h3>
+        <h3 className="font-semibold mb-3">Company</h3>
         <div className="space-y-2">
           {allTypes.map((type) => (
             <label key={type} className="flex items-center space-x-2">
@@ -416,7 +259,7 @@ export default function ProductGrid({ defaultCategory }) {
         </div>
         <button
           onClick={() => setMobileFilterOpen(true)}
-          className="flex-shrink-0 flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-sm"
+          className="shrink-0 flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-sm"
         >
           <Filter size={18} />
           <span>Filters</span>
@@ -451,10 +294,8 @@ export default function ProductGrid({ defaultCategory }) {
                 onChange={(e) => setSortBy(e.target.value)}
                 className="appearance-none w-48 pl-4 pr-10 py-2 border border-gray-300 rounded-sm bg-white focus:ring-1 focus:ring-black"
               >
-                <option value="rating">Sort by: Popularity</option>
-                <option value="price-asc">Sort by: Price (Low-High)</option>
-                <option value="price-desc">Sort by: Price (High-Low)</option>
-                <option value="name-asc">Sort by: Name (A-Z)</option>
+                <option value="name">Sort by: Name</option>
+                <option value="pack">Sort by: Pack</option>
               </select>
               <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
             </div>
@@ -462,15 +303,15 @@ export default function ProductGrid({ defaultCategory }) {
           
           {/* Results Count */}
           <div className="text-sm text-gray-600 mb-4">
-            Showing {filteredProducts.length} of {initialProducts.length} products
+            Showing {paginatedProducts.length} of {filteredProducts.length} products (Page {currentPage} of {totalPages})
           </div>
 
           {/* Product Grid (WITH 2/4 COLUMN LAYOUT) */}
-          {filteredProducts.length > 0 ? (
+          {paginatedProducts.length > 0 ? (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
-              {filteredProducts.map((product, index) => (
+              {paginatedProducts.map((product, index) => (
                 <ProductCard
-                  key={product.id}
+                  key={product.srNo}
                   product={product}
                   priority={index < 8}
                 />
@@ -488,6 +329,41 @@ export default function ProductGrid({ defaultCategory }) {
                 className="mt-4 bg-black text-white px-6 py-2 rounded-sm text-sm"
               >
                 Clear All Filters
+              </button>
+            </div>
+          )}
+          
+          {/* Pagination Controls */}
+          {totalPages > 1 && (
+            <div className="flex justify-center items-center gap-2 mt-8">
+              <button
+                onClick={handlePrevPage}
+                disabled={currentPage === 1}
+                className="p-2 border border-gray-300 rounded-sm disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+              >
+                <ChevronLeft size={16} />
+              </button>
+              
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                <button
+                  key={page}
+                  onClick={() => handlePageChange(page)}
+                  className={`px-3 py-2 border rounded-sm text-sm ${
+                    currentPage === page
+                      ? "bg-black text-white border-black"
+                      : "border-gray-300 hover:bg-gray-50"
+                  }`}
+                >
+                  {page}
+                </button>
+              ))}
+              
+              <button
+                onClick={handleNextPage}
+                disabled={currentPage === totalPages}
+                className="p-2 border border-gray-300 rounded-sm disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+              >
+                <ChevronRight size={16} />
               </button>
             </div>
           )}

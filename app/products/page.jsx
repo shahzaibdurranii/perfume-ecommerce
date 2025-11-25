@@ -14,6 +14,8 @@ import {
   LayoutGrid,
   Star,
   Check, // --- 1. IMPORTED CHECK ICON ---
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
 // --- NEW: Mini Star Rating Component (No changes) ---
@@ -41,116 +43,32 @@ export default function ProductsPage() {
   const [selectedSizes, setSelectedSizes] = useState([]);
   const [selectedTypes, setSelectedTypes] = useState([]);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 20;
 
   // --- Product Card Component (UPDATED) ---
   const ProductCard = ({ product, priority }) => {
-    // --- 2. GET addToCart AND ADD STATE ---
-    const { toggleFavorite, isItemFavorite, addToCart } = useShop();
-    const [addedToCart, setAddedToCart] = useState(false);
-    const isFavorited = isItemFavorite(product.id);
-    
-    // --- 3. ADD HANDLER FUNCTION ---
-    const handleAddToCart = (e) => {
-      // Stop the <Link> from navigating
-      e.preventDefault();
-      e.stopPropagation();
-
-      // Add product with default size (first in array) and quantity 1
-      const defaultSize = product.size[0];
-      addToCart(product, defaultSize, 1);
-
-      // Show confirmation
-      setAddedToCart(true);
-      setTimeout(() => setAddedToCart(false), 2000);
-    };
-
-    // --- Stock Badge Logic (No changes) ---
-    const getStockBadge = () => {
-      if (product.stock === 0) {
-        return (
-          <span className="absolute top-2 left-2 bg-gray-600 text-white text-xs font-medium px-2 py-0.5 rounded-sm z-10">
-            Out of Stock
-          </span>
-        );
-      }
-      if (product.stock < 10) {
-        return (
-          <span className="absolute top-2 left-2 bg-yellow-500 text-black text-xs font-medium px-2 py-0.5 rounded-sm z-10">
-            Low Stock
-          </span>
-        );
-      }
-      return null; // Don't show anything if stock is high
-    };
-
     return (
-      // --- 4. UPDATE JSX (Added flex-col) ---
       <div className="relative bg-white rounded-xl border border-gray-200 hover:shadow-lg transition-shadow duration-300 flex flex-col">
-        <button
-          onClick={() => toggleFavorite(product.id)}
-          className="absolute top-3 right-3 z-10"
-          aria-label="Toggle favorite"
-        >
-          <Heart
-            size={22}
-            className={`transition ${
-              isFavorited
-                ? "fill-red-500 text-red-500"
-                : "text-gray-400 hover:text-gray-600"
-            }`}
-          />
-        </button>
-
-        {getStockBadge()}
-
-        <Link href={`/product/${product.id}`} className="flex flex-col flex-1">
+        <Link href={`/product/${product.srNo}`} className="flex flex-col flex-1">
           <div className="relative w-full h-56">
             <Image
-              src={product.image}
-              alt={product.name}
+              src="/images/mens.jpg"
+              alt={product.items}
               fill
               className="rounded-t-xl object-cover"
               sizes="(max-width: 1024px) 50vw, 25vw"
               priority={priority}
             />
           </div>
-
+          
           <div className="p-3 space-y-1.5 flex flex-col flex-1">
-            <span className="text-xs uppercase font-medium text-gray-500">{product.brand}</span>
+            <span className="text-xs uppercase font-medium text-gray-500">{product.designer}</span>
             <h3 className="font-semibold text-gray-900 truncate mt-0.5">
-              {product.name}
+              {product.items}
             </h3>
-            <MiniStarRating rating={product.rating} />
-            <p className="text-lg font-semibold text-black pt-1">
-              PKR {product.price.toFixed(2)}
-            </p>
-            
-            {/* --- 5. ADDED SPACER AND BUTTON --- */}
-            <div className="flex-1"></div> {/* Spacer */}
-            <button
-              onClick={handleAddToCart}
-              disabled={product.stock === 0 || addedToCart}
-              className={`mt-2.5 w-full flex items-center justify-center text-sm font-medium py-2 px-3 rounded-md transition-colors duration-200
-                ${product.stock === 0
-                  ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                  : addedToCart
-                  ? "bg-green-600 text-white"
-                  : "bg-black text-white hover:bg-gray-800"
-                }
-              `}
-              aria-label={product.stock === 0 ? "Out of stock" : "Add to cart"}
-            >
-              {product.stock === 0 ? (
-                "Out of Stock"
-              ) : addedToCart ? (
-                <>
-                  <Check size={16} className="mr-1.5" /> Added!
-                </>
-              ) : (
-                "Add to Cart"
-              )}
-            </button>
-            {/* --- END OF ADDED CODE --- */}
+
+            <div className="flex-1"></div> 
           </div>
         </Link>
       </div>
@@ -159,19 +77,19 @@ export default function ProductsPage() {
   
   // --- Memoized Filter Options (No changes) ---
   const allCategories = useMemo(
-    () => [...new Set(allProducts.map((p) => p.category))],
+    () => [],
     []
   );
   const allBrands = useMemo(
-    () => [...new Set(allProducts.map((p) => p.brand))].sort(),
+    () => [...new Set(allProducts.map((p) => p.designer))].sort(),
     []
   );
   const allSizes = useMemo(
-    () => [...new Set(allProducts.flatMap((p) => p.size))].sort(),
+    () => [],
     []
   );
   const allTypes = useMemo(
-    () => [...new Set(allProducts.map((p) => p.type))].sort(),
+    () => [...new Set(allProducts.map((p) => p.company))].sort(),
     []
   );
 
@@ -183,49 +101,29 @@ export default function ProductsPage() {
     if (searchTerm) {
       processedProducts = processedProducts.filter(
         (p) =>
-          p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          p.brand.toLowerCase().includes(searchTerm.toLowerCase())
-      );
-    }
-
-    // 2. Filter by Category
-    if (selectedCategories.length > 0) {
-      processedProducts = processedProducts.filter((p) =>
-        selectedCategories.includes(p.category)
+          p.items.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          p.designer.toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
 
     // 3. Filter by Brand
     if (selectedBrands.length > 0) {
       processedProducts = processedProducts.filter((p) =>
-        selectedBrands.includes(p.brand)
+        selectedBrands.includes(p.designer)
       );
     }
 
-    // 4. Filter by Size
-    if (selectedSizes.length > 0) {
-      processedProducts = processedProducts.filter((p) =>
-        selectedSizes.some((size) => p.size.includes(size))
-      );
-    }
-
-    // 5. Filter by Type
+    // Filter by Company
     if (selectedTypes.length > 0) {
       processedProducts = processedProducts.filter((p) =>
-        selectedTypes.includes(p.type)
+        selectedTypes.includes(p.company)
       );
     }
 
     // 6. Sort
     switch (sortBy) {
-      case "price-asc":
-        processedProducts.sort((a, b) => a.price - b.price);
-        break;
-      case "price-desc":
-        processedProducts.sort((a, b) => b.price - a.price);
-        break;
-      case "name-asc":
-        processedProducts.sort((a, b) => a.name.localeCompare(b.name));
+      case "items-asc":
+        processedProducts.sort((a, b) => a.items.localeCompare(b.items));
         break;
       case "rating":
       default:
@@ -234,6 +132,7 @@ export default function ProductsPage() {
     }
 
     setFilteredProducts(processedProducts);
+    setCurrentPage(1); // Reset to first page when filters change
   }, [
     searchTerm,
     sortBy,
@@ -242,6 +141,26 @@ export default function ProductsPage() {
     selectedSizes,
     selectedTypes,
   ]);
+
+  // --- Pagination Logic ---
+  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+  const paginatedProducts = useMemo(() => {
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    return filteredProducts.slice(startIndex, startIndex + itemsPerPage);
+  }, [filteredProducts, currentPage, itemsPerPage]);
+
+  // --- Pagination Handlers ---
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+  };
+
+  const handlePrevPage = () => {
+    if (currentPage > 1) setCurrentPage(currentPage - 1);
+  };
+
+  const handleNextPage = () => {
+    if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+  };
 
   // --- Helper Functions (No changes) ---
   const handleCheckboxChange = (filterType, value) => {
@@ -386,7 +305,7 @@ export default function ProductsPage() {
         {/* Mobile Filter Button */}
         <button
           onClick={() => setMobileFilterOpen(true)}
-          className="flex-shrink-0 flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-sm"
+          className="shrink-0 flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-sm"
         >
           <Filter size={18} />
           <span>Filters</span>
@@ -425,9 +344,7 @@ export default function ProductsPage() {
                 className="appearance-none w-48 pl-4 pr-10 py-2 border border-gray-300 rounded-sm bg-white focus:ring-1 focus:ring-black"
               >
                 <option value="rating">Sort by: Popularity</option>
-                <option value="price-asc">Sort by: Price (Low-High)</option>
-                <option value="price-desc">Sort by: Price (High-Low)</option>
-                <option value="name-asc">Sort by: Name (A-Z)</option>
+                <option value="items-asc">Sort by: Name (A-Z)</option>
               </select>
               <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
             </div>
@@ -435,15 +352,15 @@ export default function ProductsPage() {
           
           {/* Results Count */}
           <div className="text-sm text-gray-600 mb-4">
-            Showing {filteredProducts.length} of {allProducts.length} products
+            Showing {paginatedProducts.length} of {filteredProducts.length} products (Page {currentPage} of {totalPages})
           </div>
 
           {/* Product Grid */}
-          {filteredProducts.length > 0 ? (
+          {paginatedProducts.length > 0 ? (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
-              {filteredProducts.map((product, index) => (
+              {paginatedProducts.map((product, index) => (
                 <ProductCard
-                  key={product.id}
+                  key={product.srNo}
                   product={product}
                   priority={index < 8} // Prioritize loading first 8 images
                 />
@@ -461,6 +378,41 @@ export default function ProductsPage() {
                 className="mt-4 bg-black text-white px-6 py-2 rounded-sm text-sm"
               >
                 Clear All Filters
+              </button>
+            </div>
+          )}
+          
+          {/* Pagination Controls */}
+          {totalPages > 1 && (
+            <div className="flex justify-center items-center gap-2 mt-8">
+              <button
+                onClick={handlePrevPage}
+                disabled={currentPage === 1}
+                className="p-2 border border-gray-300 rounded-sm disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+              >
+                <ChevronLeft size={16} />
+              </button>
+              
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                <button
+                  key={page}
+                  onClick={() => handlePageChange(page)}
+                  className={`px-3 py-2 border rounded-sm text-sm ${
+                    currentPage === page
+                      ? "bg-black text-white border-black"
+                      : "border-gray-300 hover:bg-gray-50"
+                  }`}
+                >
+                  {page}
+                </button>
+              ))}
+              
+              <button
+                onClick={handleNextPage}
+                disabled={currentPage === totalPages}
+                className="p-2 border border-gray-300 rounded-sm disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+              >
+                <ChevronRight size={16} />
               </button>
             </div>
           )}
