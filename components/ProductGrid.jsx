@@ -335,35 +335,27 @@ export default function ProductGrid({ defaultCategory }) {
           
           {/* Pagination Controls */}
           {totalPages > 1 && (
-            <div className="flex justify-center items-center gap-2 mt-8">
+            <div className="flex justify-center items-center gap-3 mt-8">
               <button
                 onClick={handlePrevPage}
                 disabled={currentPage === 1}
                 className="p-2 border border-gray-300 rounded-sm disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+                aria-label="Previous page"
               >
-                <ChevronLeft size={16} />
+                <ChevronLeft size={20} />
               </button>
               
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-                <button
-                  key={page}
-                  onClick={() => handlePageChange(page)}
-                  className={`px-3 py-2 border rounded-sm text-sm ${
-                    currentPage === page
-                      ? "bg-black text-white border-black"
-                      : "border-gray-300 hover:bg-gray-50"
-                  }`}
-                >
-                  {page}
-                </button>
-              ))}
+              <span className="px-4 py-2 text-sm font-medium">
+                Page {currentPage} of {totalPages}
+              </span>
               
               <button
                 onClick={handleNextPage}
                 disabled={currentPage === totalPages}
                 className="p-2 border border-gray-300 rounded-sm disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+                aria-label="Next page"
               >
-                <ChevronRight size={16} />
+                <ChevronRight size={20} />
               </button>
             </div>
           )}

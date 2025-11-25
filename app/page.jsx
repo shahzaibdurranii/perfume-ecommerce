@@ -5,9 +5,10 @@ import { products } from "@/data/products";
 import PromoBanner from "@/components/PromoBanner";
 import WhyChooseUs from "@/components/WhyChooseUs";
 export default function Home() {
-  const menPerfumes = products.filter((p) => p.category === "men");
-  const womenPerfumes = products.filter((p) => p.category === "women");
-  const unisexPerfumes = products.filter((p) => p.category === "unisex");
+  // Since the catalog data doesn't have categories, show first 20 products for each section
+  const menPerfumes = products.slice(0, 20);
+  const womenPerfumes = products.slice(20, 40);
+  const unisexPerfumes = products.slice(40, 60);
   return (
     <main>
       <HeroSlider />

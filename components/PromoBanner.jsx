@@ -28,7 +28,7 @@ export default function PromoBanner() {
 
         {/* Custom Button */}
         <Link
-          href="#"
+          href="/products"
           className="bg-white text-black font-medium text-sm sm:text-base px-6 py-2 sm:px-8 sm:py-3 rounded-full shadow-md hover:bg-gray-200 transition"
         >
           Shop Now

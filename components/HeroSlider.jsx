@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
+import Image from "next/image";
 
 const images = [
   { src: "/images/hero1.jpg", title: "New Arrivals", desc: "Shop the latest trends" },
@@ -43,10 +44,12 @@ export default function HeroSlider() {
               key={idx}
               className="embla__slide relative min-w-full h-[50vh] flex items-center justify-center"
             >
-              <img
+              <Image
                 src={item.src}
                 alt={item.title}
-                className="absolute inset-0 w-full h-full object-cover"
+                fill
+                className="object-cover"
+                priority={idx === 0}
               />
               <div className="absolute inset-0 bg-black/40"></div>
               <div className="relative text-center  text-white z-10 px-4">
