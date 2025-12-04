@@ -5,7 +5,7 @@ import { useState, useEffect, useRef } from 'react'; // Added useRef
 import { MessageCircle } from 'lucide-react';
 
 export default function StickyWhatsApp() {
-  const phoneNumber = "923307038548";
+  const phoneNumber = "923322510815";
   const whatsappUrl = `https://wa.me/${phoneNumber}`;
 
   const [startAnimation, setStartAnimation] = useState(false);
