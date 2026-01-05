@@ -26,7 +26,7 @@ export default function ProductPageClient({ product }) {
         {/* === 1. IMAGE COLUMN === */}
         <div className="relative w-full aspect-square rounded-lg overflow-hidden border border-gray-100 shadow-sm">
           <Image
-            src="/images/mens.jpg"
+            src="/images/premium-perfumes.JPG"
             alt={product.items}
             fill
             className="object-cover"

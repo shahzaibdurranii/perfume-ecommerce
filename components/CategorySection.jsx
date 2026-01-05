@@ -18,19 +18,11 @@ export default function CategorySection() {
           <Link
             key={cat.name}
             href={cat.href}
-            className="relative group overflow-hidden rounded-xl shadow-md w-[280px] md:w-[320px]"
+            className="relative group overflow-hidden rounded-xl shadow-md w-[280px] md:w-[320px] h-28 bg-black flex items-center justify-center text-white hover:bg-gray-900 transition duration-300"
           >
-            <img
-              src={cat.image}
-              alt={cat.name}
-              className="w-full h-[220px] md:h-[260px] object-cover transform group-hover:scale-110 transition duration-700 ease-out"
-            />
-            <div className="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition duration-300"></div>
-            <div className="absolute inset-0 flex items-center justify-center text-white">
-              <h3 className="text-xl md:text-2xl font-semibold tracking-wide">
-                {cat.name}
-              </h3>
-            </div>
+            <h3 className="text-xl md:text-2xl font-semibold tracking-wide">
+              {cat.name}
+            </h3>
           </Link>
         ))}
       </div>

@@ -45,7 +45,7 @@ const PerfumeCard = ({ product, priority }) => {
       <Link href={`/product/${product.srNo}`} className="flex flex-col flex-1">
         <div className="relative w-full h-56">
           <Image
-            src="/images/mens.jpg"
+            src="/images/premium-perfumes.JPG"
             alt={product.items}
             fill
             className="rounded-t-xl object-cover"
