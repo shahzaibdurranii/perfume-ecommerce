@@ -13,7 +13,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata = {
-  title: "Perfume Store",
+  title: "Premium Perfume Store",
   description: "Luxury perfumes for men, women, and unisex collections.",
 };
 
