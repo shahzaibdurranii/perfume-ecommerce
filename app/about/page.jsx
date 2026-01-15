@@ -146,7 +146,7 @@ export default function AboutPage() {
           </blockquote>
           <p className="mt-6 text-black font-semibold text-lg">
 
-            Dummy Founder
+           Founder - Premium Perfume Store
           </p>
           <p className="text-gray-700">Master Perfumer & Founder</p>
         </div>

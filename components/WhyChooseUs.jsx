@@ -10,8 +10,8 @@ export default function WhyChooseUs() {
     },
     {
       icon: <Truck className="w-8 h-8 text-black" />,
-      title: "Free Shipping",
-      desc: "Enjoy free delivery on all orders over PKR 2000.",
+      title: "Standard Shipping",
+      desc: "We deliver to your doorstep with dependable shipping. Shipping charges apply.",
     },
     {
       icon: <ShieldCheck className="w-8 h-8 text-black" />,
