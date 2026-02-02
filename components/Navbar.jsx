@@ -72,7 +72,7 @@ export default function Navbar() {
 
             {/* --- NEW: WHATSAPP BUTTON --- */}
             <a
-              href="https://wa.me/923307038548"
+              href="https://wa.me/923322510815"
               target="_blank"
               rel="noopener noreferrer"
               className="relative"

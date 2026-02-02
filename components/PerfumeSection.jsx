@@ -15,7 +15,7 @@ const PerfumeCard = ({ product, priority }) => {
     e.preventDefault();
     e.stopPropagation();
 
-    const phoneNumber = "923307038548"; 
+    const phoneNumber = "923322510815"; 
     
     const message = `Hello, I'm interested in ordering this product:\n\n*Product:* ${product.items}\n*Designer:* ${product.designer}\n*Pack:* ${product.pack}\n\nPlease let me know how to proceed.`;
     

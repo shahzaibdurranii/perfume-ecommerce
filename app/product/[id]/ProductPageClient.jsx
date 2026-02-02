@@ -8,7 +8,7 @@ export default function ProductPageClient({ product }) {
   // NEW: Handler for WhatsApp button
   const handleOrderOnWhatsApp = () => {
     // TODO: Replace with your client's WhatsApp number (include country code, no + or spaces)
-    const phoneNumber = "923307038548"; 
+    const phoneNumber = "923322510815"; 
 
     const message = `Hello, I'm interested in ordering this product:\n\n*Product:* ${product.items}\n*Designer:* ${product.designer}\n*Pack:* ${product.pack}\n\nPlease let me know how to proceed.`;
     
