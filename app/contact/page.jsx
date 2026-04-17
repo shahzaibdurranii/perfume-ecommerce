@@ -47,9 +47,13 @@ export default function ContactPage() {
                     </h3>
 
                     <p className="text-gray-700">
-                      123 karachi, 75008
+                      Shop # 12, Lawyers Chamber
                       <br />
-                      Sindh, Pakistan
+                      Narain Wali Ji Street, Bottle Gali
+                      <br />
+                      74200 Karachi
+                      <br />
+                      Pakistan
                     </p>
                   </div>
                 </div>
@@ -61,7 +65,7 @@ export default function ContactPage() {
                   />
                   <div>
                     <h3 className="text-lg font-semibold text-black">Email</h3>
-                    <p className="text-gray-700">support@perfumes.com</p>
+                    <p className="text-gray-700">faizanhussain.syed@gmail.com</p>
                   </div>
                 </div>
 
@@ -217,7 +221,7 @@ export default function ContactPage() {
             7. IMPORTANT: Add the classes `w-full h-full border-0` to the <iframe> tag you just pasted.
           */}
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.233302213193!2d2.300063815674886!3d48.87271987928896!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66fec420f4c17%3A0x6d20f1833e8f967a!2sGuerlain%20Parfumeur%2C%20Champs-%C3%89lys%C3%A9es!5e0!3m2!1sen!2sus!4v1675000000000!5m2!1sen!2sus"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3400!2d67.0045262!3d24.8550421!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f17!3m3!1m2!1s0x3eb33f7c3d5144fb%3A0xe70cb253a90425cd!2sPremium%20Perfume%20Store!5e0!3m2!1sen!2sus!4v1713300000000!5m2!1sen!2sus"
             width="600"
             height="450"
             className="w-full h-full border-0"
