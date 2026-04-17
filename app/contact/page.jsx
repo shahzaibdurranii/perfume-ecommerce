@@ -76,8 +76,7 @@ export default function ContactPage() {
                   />
                   <div>
                     <h3 className="text-lg font-semibold text-black">Phone</h3>
-                    {/* === DUMMY INFO === */}
-                    <p className="text-gray-700">+12 3456 789</p>
+                    <a href="tel:+923322510815" className="text-gray-700 hover:text-black transition-colors">+92 332 2510815</a>
                   </div>
                 </div>
               </div>
