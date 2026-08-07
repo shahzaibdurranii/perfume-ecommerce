@@ -1,42 +1,125 @@
 @import "tailwindcss";
 
+/* ===================================================
+   LUXURY DESIGN SYSTEM — Premium Perfume Store
+   =================================================== */
 
-body {
-  font-family: sans-serif;
-  background-color: #fff;
-  color: #111;
+:root {
+  /* — Color Palette — */
+  --color-ivory: #FAFAF8;
+  --color-cream: #F5F3EF;
+  --color-surface: #FFFFFF;
+  --color-text: #1A1A1A;
+  --color-text-secondary: #6B6B6B;
+  --color-text-muted: #9A9590;
+  --color-border: #E8E4DF;
+  --color-border-light: #F0EDE8;
+  --color-gold: #B8860B;
+  --color-gold-light: #D4AF37;
+  --color-gold-muted: rgba(184, 134, 11, 0.1);
+  --color-espresso: #2C1810;
+  --color-charcoal: #1A1A1A;
+  --color-whatsapp: #25D366;
 }
-/* Hide scrollbar but keep scroll functionality */
+
+/* — Base — */
+body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  background-color: var(--color-ivory);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* — Typography — */
+.font-display {
+  font-family: var(--font-cormorant), 'Georgia', serif;
+}
+
+/* — Utility: Scrollbar Hide — */
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
 .scrollbar-hide {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-/* --- Add this to the bottom of app/globals.css --- */
-
-@keyframes shake {
-  10%, 90% { transform: translateX(-1px) rotate(-2deg); }
-  20%, 80% { transform: translateX(2px) rotate(2deg); }
-  30%, 50%, 70% { transform: translateX(-3px) rotate(-2deg); }
-  40%, 60% { transform: translateX(3px) rotate(2deg); }
+/* — Luxury Divider — */
+.luxury-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-gold) 50%,
+    transparent 100%
+  );
+  border: none;
+  margin: 2rem auto;
+  max-width: 120px;
 }
 
-/* This is the custom class we will use in our component */
-.animate-shake-custom {
-  animation: shake 0.8s cubic-bezier(.36,.07,.19,.97) 3; /* Runs 3 times */
+/* — Gold accent underline — */
+.gold-underline::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: var(--color-gold);
+  margin: 0.75rem auto 0;
 }
 
-/* Embla Carousel styles */
-.embla {
-  overflow: hidden;
+/* — Luxury card — */
+.luxury-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
-.embla__container {
-  display: flex;
+.luxury-card:hover {
+  border-color: var(--color-gold);
+  box-shadow: 0 4px 24px rgba(184, 134, 11, 0.08);
 }
-.embla__slide {
-  flex: 0 0 100%;
-  min-width: 0;
+
+/* — Luxury button — */
+.btn-luxury {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.btn-luxury-dark {
+  background: var(--color-charcoal);
+  color: var(--color-surface);
+  border: 1px solid var(--color-charcoal);
+}
+.btn-luxury-dark:hover {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+.btn-luxury-outline {
+  background: transparent;
+  color: var(--color-charcoal);
+  border: 1px solid var(--color-border);
+}
+.btn-luxury-outline:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+.btn-luxury-gold {
+  background: var(--color-gold);
+  color: var(--color-surface);
+  border: 1px solid var(--color-gold);
+}
+.btn-luxury-gold:hover {
+  background: var(--color-espresso);
+  border-color: var(--color-espresso);
 }

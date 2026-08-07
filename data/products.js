@@ -6,7 +6,8 @@ const data = [
     "designer": "P.RABANNE",
     "company": "GIVAUDAN",
     "pack": "20,800/Kg",
-    "itemsArabic": "ون ملين الهام"
+    "itemsArabic": "ون ملين الهام",
+    "slug": "1-million-il-prabanne"
   },
   {
     "srNo": "2",
@@ -15,7 +16,8 @@ const data = [
     "designer": "J. TYPE",
     "company": "GLOBAL HOUSE",
     "pack": "55,000/Kg",
-    "itemsArabic": "502 TYPE"
+    "itemsArabic": "502 TYPE",
+    "slug": "502-j"
   },
   {
     "srNo": "3",
@@ -24,7 +26,8 @@ const data = [
     "designer": "MFK",
     "company": "GLOBAL HOUSE",
     "pack": "30,600/Kg",
-    "itemsArabic": "724 TYPE"
+    "itemsArabic": "724 TYPE",
+    "slug": "724-mfk"
   },
   {
     "srNo": "4",
@@ -33,7 +36,8 @@ const data = [
     "designer": "LATTAFA",
     "company": "GLOBAL HOUSE",
     "pack": "30,000/Kg",
-    "itemsArabic": "پی ایم افنان 9"
+    "itemsArabic": "پی ایم افنان 9",
+    "slug": "9-pm-afnan-lattafa"
   },
   {
     "srNo": "5",
@@ -42,7 +46,8 @@ const data = [
     "designer": "GLOBAL HOUSE",
     "company": "GLOBAL HOUSE",
     "pack": "24,000/Kg",
-    "itemsArabic": ""
+    "itemsArabic": "",
+    "slug": "amir-al-oud-global-house-global-house"
   },
   {
     "srNo": "6",
@@ -51,7 +56,8 @@ const data = [
     "designer": "ARABIC",
     "company": "SELUZ",
     "pack": "27,000/Kg",
-    "itemsArabic": "افکار"
+    "itemsArabic": "افکار",
+    "slug": "afkaar-arabic"
   },
   {
     "srNo": "7",
@@ -60,7 +66,8 @@ const data = [
     "designer": "RASASI",
     "company": "PREMIUM",
     "pack": "15,000/Kg",
-    "itemsArabic": "افشان"
+    "itemsArabic": "افشان",
+    "slug": "afsahan-rasasi"
   },
   {
     "srNo": "8",
@@ -69,7 +76,8 @@ const data = [
     "designer": "PREMIUM HOUSE",
     "company": "PREMIUM",
     "pack": "52,000/Kg",
-    "itemsArabic": "عجوبہ"
+    "itemsArabic": "عجوبہ",
+    "slug": "ajooba-premium-house"
   },
   {
     "srNo": "9",
@@ -78,7 +86,8 @@ const data = [
     "designer": "GISSA",
     "company": "GIVAUDAN",
     "pack": "45,000/Kg",
-    "itemsArabic": "اكويا"
+    "itemsArabic": "اكويا",
+    "slug": "akoya-gissa"
   },
   {
     "srNo": "10",
@@ -87,7 +96,8 @@ const data = [
     "designer": "AL REHAB TYPE",
     "company": "PREMIUM",
     "pack": "14,000/Kg",
-    "itemsArabic": "الفارس"
+    "itemsArabic": "الفارس",
+    "slug": "al-faris-al-rehab"
   },
   {
     "srNo": "11",
@@ -96,7 +106,8 @@ const data = [
     "designer": "PREMIUM HOUSE",
     "company": "PREMIUM",
     "pack": "60,000/Kg",
-    "itemsArabic": "الهيتم"
+    "itemsArabic": "الهيتم",
+    "slug": "al-haitham-premium-house"
   },
   {
     "srNo": "12",
@@ -105,7 +116,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "320,000/Kg",
-    "itemsArabic": "الحجاز"
+    "itemsArabic": "الحجاز",
+    "slug": "al-hijaz-arabic"
   },
   {
     "srNo": "13",
@@ -114,7 +126,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "25,000/Kg",
-    "itemsArabic": "المدينة"
+    "itemsArabic": "المدينة",
+    "slug": "al-madina-arabic"
   },
   {
     "srNo": "14",
@@ -123,7 +136,8 @@ const data = [
     "designer": "PREMIUM HOUSE",
     "company": "PREMIUM",
     "pack": "18,800/3GM",
-    "itemsArabic": "الف زبره"
+    "itemsArabic": "الف زبره",
+    "slug": "alf-zahra-premium-house"
   },
   {
     "srNo": "15",
@@ -132,7 +146,8 @@ const data = [
     "designer": "PREMIUM HOUSE",
     "company": "PREMIUM",
     "pack": "17,300/Kg",
-    "itemsArabic": "عمبر"
+    "itemsArabic": "عمبر",
+    "slug": "amber-premium-house"
   },
   {
     "srNo": "16",
@@ -141,7 +156,8 @@ const data = [
     "designer": "LATTAFA",
     "company": "GIVAUDAN",
     "pack": "25,400/Kg",
-    "itemsArabic": "امير العود"
+    "itemsArabic": "امير العود",
+    "slug": "amir-al-oud-lattafa"
   },
   {
     "srNo": "17",
@@ -150,7 +166,8 @@ const data = [
     "designer": "AJMAL",
     "company": "GIVAUDAN",
     "pack": "43,700/Kg",
-    "itemsArabic": "اميرون"
+    "itemsArabic": "اميرون",
+    "slug": "amir-one-ajmal"
   },
   {
     "srNo": "18",
@@ -159,7 +176,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "60,000/Kg",
-    "itemsArabic": "عربین مسک"
+    "itemsArabic": "عربین مسک",
+    "slug": "arabian-musk-arabic"
   },
   {
     "srNo": "19",
@@ -168,7 +186,8 @@ const data = [
     "designer": "LATTAFA",
     "company": "PREMIUM",
     "pack": "25,000/Kg",
-    "itemsArabic": "اسد"
+    "itemsArabic": "اسد",
+    "slug": "asad-lattafa"
   },
   {
     "srNo": "20",
@@ -177,7 +196,8 @@ const data = [
     "designer": "ARABIC",
     "company": "SELUZ",
     "pack": "15,600/Kg",
-    "itemsArabic": "اصيل كريم"
+    "itemsArabic": "اصيل كريم",
+    "slug": "aseel-cream-arabic"
   },
   {
     "srNo": "21",
@@ -186,7 +206,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "22,800/Kg",
-    "itemsArabic": "اصيل دبئی"
+    "itemsArabic": "اصيل دبئی",
+    "slug": "aseel-dub-arabic"
   },
   {
     "srNo": "22",
@@ -195,7 +216,8 @@ const data = [
     "designer": "AL REHAB TYPE",
     "company": "SELUZ",
     "pack": "18,600/Kg",
-    "itemsArabic": "اصيل"
+    "itemsArabic": "اصيل",
+    "slug": "aseel-al-rehab"
   },
   {
     "srNo": "23",
@@ -204,7 +226,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "21,600/Kg",
-    "itemsArabic": "اسواک"
+    "itemsArabic": "اسواک",
+    "slug": "aswak-arabic"
   },
   {
     "srNo": "24",
@@ -213,7 +236,8 @@ const data = [
     "designer": "GISSA",
     "company": "GLOBAL HOUSE",
     "pack": "58,000/Kg",
-    "itemsArabic": "اول حکائتنه"
+    "itemsArabic": "اول حکائتنه",
+    "slug": "awal-hekayatana-gissa"
   },
   {
     "srNo": "25",
@@ -222,7 +246,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "12,000/Kg",
-    "itemsArabic": "ایکس چاکلیٹ"
+    "itemsArabic": "ایکس چاکلیٹ",
+    "slug": "axe-choclate-arabic"
   },
   {
     "srNo": "26",
@@ -231,7 +256,8 @@ const data = [
     "designer": "SOSPIRO",
     "company": "GLOBAL HOUSE",
     "pack": "46,000/Kg",
-    "itemsArabic": "ایسسنٹو"
+    "itemsArabic": "ایسسنٹو",
+    "slug": "accento-sospiro"
   },
   {
     "srNo": "27",
@@ -240,7 +266,8 @@ const data = [
     "designer": "GIORGIO ARMANI",
     "company": "SELUZ",
     "pack": "46,000/Kg",
-    "itemsArabic": "ایکوا دی جیو پروفونڈه"
+    "itemsArabic": "ایکوا دی جیو پروفونڈه",
+    "slug": "acqu-di-gio-profondo-giorgio-armani"
   },
   {
     "srNo": "28",
@@ -249,7 +276,8 @@ const data = [
     "designer": "GIORGIO ARMANI",
     "company": "FIRMANICH",
     "pack": "31,100/Kg",
-    "itemsArabic": "ایکوا ڈی جیو آئی ایف"
+    "itemsArabic": "ایکوا ڈی جیو آئی ایف",
+    "slug": "acqua-di-gio-if-giorgio-armani"
   },
   {
     "srNo": "29",
@@ -258,7 +286,8 @@ const data = [
     "designer": "GIORGIO ARMANI",
     "company": "SELUZ",
     "pack": "39,700/Kg",
-    "itemsArabic": "ایکوا دی جیو پروفومو"
+    "itemsArabic": "ایکوا دی جیو پروفومو",
+    "slug": "acqua-di-gio-profumo-giorgio-armani"
   },
   {
     "srNo": "30",
@@ -267,7 +296,8 @@ const data = [
     "designer": "GIORGIO ARMANI",
     "company": "GLOBAL HOUSE",
     "pack": "20,000/Kg",
-    "itemsArabic": "ایکوا ڈی جیو"
+    "itemsArabic": "ایکوا ڈی جیو",
+    "slug": "acqua-di-gio-giorgio-armani"
   },
   {
     "srNo": "31",
@@ -276,7 +306,8 @@ const data = [
     "designer": "LV",
     "company": "SELUZ",
     "pack": "36,100/Kg",
-    "itemsArabic": "آفٹر نون سوئیم"
+    "itemsArabic": "آفٹر نون سوئیم",
+    "slug": "afternoon-swimm-lv"
   },
   {
     "srNo": "32",
@@ -285,7 +316,8 @@ const data = [
     "designer": "XERJOFF",
     "company": "GLOBAL HOUSE",
     "pack": "63,000/Kg",
-    "itemsArabic": "الیگزندریا"
+    "itemsArabic": "الیگزندریا",
+    "slug": "alexandria-2-xerjoff"
   },
   {
     "srNo": "33",
@@ -294,7 +326,8 @@ const data = [
     "designer": "CHANEL",
     "company": "GIVAUDAN",
     "pack": "32,300/Kg",
-    "itemsArabic": "اليور بوم اسپورٹس"
+    "itemsArabic": "اليور بوم اسپورٹس",
+    "slug": "allure-homme-sports-chanel"
   },
   {
     "srNo": "34",
@@ -303,7 +336,8 @@ const data = [
     "designer": "ROJA DOVE",
     "company": "SELUZ",
     "pack": "43,000/Kg",
-    "itemsArabic": "عمبر عود"
+    "itemsArabic": "عمبر عود",
+    "slug": "amber-oud-roja-dove"
   },
   {
     "srNo": "35",
@@ -312,7 +346,8 @@ const data = [
     "designer": "MFK",
     "company": "GLOBAL HOUSE",
     "pack": "48,000/Kg",
-    "itemsArabic": "امیرس"
+    "itemsArabic": "امیرس",
+    "slug": "amyris-mfk"
   },
   {
     "srNo": "36",
@@ -321,7 +356,8 @@ const data = [
     "designer": "T.MUGLER",
     "company": "GLOBAL HOUSE",
     "pack": "13,000/Kg",
-    "itemsArabic": "اینجل مين"
+    "itemsArabic": "اینجل مين",
+    "slug": "angel-man-tmugler"
   },
   {
     "srNo": "37",
@@ -330,7 +366,8 @@ const data = [
     "designer": "KILIAN",
     "company": "FIRMANICH",
     "pack": "34,900/Kg",
-    "itemsArabic": "اینجل شئیر"
+    "itemsArabic": "اینجل شئیر",
+    "slug": "angel-share-kilian"
   },
   {
     "srNo": "38",
@@ -339,7 +376,8 @@ const data = [
     "designer": "THOMAS KOSMAL",
     "company": "FIRMANICH",
     "pack": "32,400/Kg",
-    "itemsArabic": "اپرس ایل امور"
+    "itemsArabic": "اپرس ایل امور",
+    "slug": "apres-l-amor-thomas-kosmal"
   },
   {
     "srNo": "39",
@@ -348,7 +386,8 @@ const data = [
     "designer": "GIORGIO ARMANI",
     "company": "GIVAUDAN",
     "pack": "20,700/Kg",
-    "itemsArabic": "ارمانی کود"
+    "itemsArabic": "ارمانی کود",
+    "slug": "armani-code-giorgio-armani"
   },
   {
     "srNo": "40",
@@ -357,7 +396,8 @@ const data = [
     "designer": "CREED",
     "company": "SELUZ",
     "pack": "21,500/Kg",
-    "itemsArabic": "ایونٹس بر"
+    "itemsArabic": "ایونٹس بر",
+    "slug": "aventus-her-creed"
   },
   {
     "srNo": "41",
@@ -366,7 +406,8 @@ const data = [
     "designer": "CREED",
     "company": "GIVAUDAN",
     "pack": "26,100/Kg",
-    "itemsArabic": "ایونٹس"
+    "itemsArabic": "ایونٹس",
+    "slug": "aventus-creed"
   },
   {
     "srNo": "42",
@@ -375,7 +416,8 @@ const data = [
     "designer": "CREED",
     "company": "SELUZ",
     "pack": "63,000/Kg",
-    "itemsArabic": "ایونٹس"
+    "itemsArabic": "ایونٹس",
+    "slug": "aventus-s-creed"
   },
   {
     "srNo": "43",
@@ -384,7 +426,8 @@ const data = [
     "designer": "AZZARO",
     "company": "GIVAUDAN",
     "pack": "14,800/Kg",
-    "itemsArabic": "ازارو"
+    "itemsArabic": "ازارو",
+    "slug": "azzaro-azzaro"
   },
   {
     "srNo": "44",
@@ -393,7 +436,8 @@ const data = [
     "designer": "AZZARO",
     "company": "SELUZ",
     "pack": "30,500/Kg",
-    "itemsArabic": "ازارو"
+    "itemsArabic": "ازارو",
+    "slug": "azzaro-wanted-azzaro"
   },
   {
     "srNo": "45",
@@ -402,7 +446,8 @@ const data = [
     "designer": "AL REHAB TYPE",
     "company": "SELUZ",
     "pack": "11,100/Kg",
-    "itemsArabic": "بخور"
+    "itemsArabic": "بخور",
+    "slug": "bakhoor-al-rehab"
   },
   {
     "srNo": "46",
@@ -411,7 +456,8 @@ const data = [
     "designer": "AHMED AL MAGH",
     "company": "GLOBAL HOUSE",
     "pack": "60,000/Kg",
-    "itemsArabic": "بدون اسم"
+    "itemsArabic": "بدون اسم",
+    "slug": "bidun-ism-ahmed-al-magh"
   },
   {
     "srNo": "47",
@@ -420,7 +466,8 @@ const data = [
     "designer": "AHMED AL MAGH",
     "company": "GLOBAL HOUSE",
     "pack": "75,000/Kg",
-    "itemsArabic": "بن شيخ"
+    "itemsArabic": "بن شيخ",
+    "slug": "bin-shaikh-ahmed-al-magh"
   },
   {
     "srNo": "48",
@@ -429,7 +476,8 @@ const data = [
     "designer": "ARABIC",
     "company": "SELUZ",
     "pack": "15,000/Kg",
-    "itemsArabic": "بلییک مسک"
+    "itemsArabic": "بلییک مسک",
+    "slug": "black-musk-arabic"
   },
   {
     "srNo": "49",
@@ -438,7 +486,8 @@ const data = [
     "designer": "ARABIAN OUD",
     "company": "GLOBAL HOUSE",
     "pack": "60,000/Kg",
-    "itemsArabic": "بلو عود"
+    "itemsArabic": "بلو عود",
+    "slug": "blue-oud-arabian-oud"
   },
   {
     "srNo": "50",
@@ -447,7 +496,8 @@ const data = [
     "designer": "ARABIC",
     "company": "SELUZ",
     "pack": "12,900/Kg",
-    "itemsArabic": "بلیو سی"
+    "itemsArabic": "بلیو سی",
+    "slug": "blue-sea-arabic"
   },
   {
     "srNo": "51",
@@ -456,7 +506,8 @@ const data = [
     "designer": "YSL",
     "company": "GLOBAL HOUSE",
     "pack": "49,500/Kg",
-    "itemsArabic": ""
+    "itemsArabic": "",
+    "slug": "babycat-ysl"
   },
   {
     "srNo": "52",
@@ -465,7 +516,8 @@ const data = [
     "designer": "MFK",
     "company": "GLOBAL HOUSE",
     "pack": "46,500/Kg",
-    "itemsArabic": "بکرات روگ"
+    "itemsArabic": "بکرات روگ",
+    "slug": "baccarat-rouge-gl-mfk"
   },
   {
     "srNo": "53",
@@ -474,7 +526,8 @@ const data = [
     "designer": "MFK",
     "company": "GIVAUDAN",
     "pack": "21,300/Kg",
-    "itemsArabic": "بکرات روگ"
+    "itemsArabic": "بکرات روگ",
+    "slug": "baccarat-rouge-il-mfk"
   },
   {
     "srNo": "54",
@@ -483,7 +536,8 @@ const data = [
     "designer": "CAROLINA HERRE",
     "company": "SELUZ",
     "pack": "26,000/Kg",
-    "itemsArabic": "بید بوائے"
+    "itemsArabic": "بید بوائے",
+    "slug": "bad-boy-carolina-herre"
   },
   {
     "srNo": "55",
@@ -492,7 +546,8 @@ const data = [
     "designer": "BYREDO",
     "company": "GLOBAL HOUSE",
     "pack": "45,000/Kg",
-    "itemsArabic": "بیل ڈی افریق"
+    "itemsArabic": "بیل ڈی افریق",
+    "slug": "bal-d-afrique-byredo"
   },
   {
     "srNo": "56",
@@ -501,7 +556,8 @@ const data = [
     "designer": "NASOMATTO",
     "company": "SELUZ",
     "pack": "64,000/Kg",
-    "itemsArabic": "براونڈا"
+    "itemsArabic": "براونڈا",
+    "slug": "baraonda-nasomatto"
   },
   {
     "srNo": "57",
@@ -510,7 +566,8 @@ const data = [
     "designer": "HERMES",
     "company": "GIVAUDAN",
     "pack": "35,000/Kg",
-    "itemsArabic": "برينيا"
+    "itemsArabic": "برينيا",
+    "slug": "barenia-hermes"
   },
   {
     "srNo": "58",
@@ -519,7 +576,8 @@ const data = [
     "designer": "CHANEL",
     "company": "GLOBAL HOUSE",
     "pack": "90,500/Kg",
-    "itemsArabic": "بی ڈی سی پرفوم"
+    "itemsArabic": "بی ڈی سی پرفوم",
+    "slug": "bdc-parfum-chanel"
   },
   {
     "srNo": "59",
@@ -528,7 +586,8 @@ const data = [
     "designer": "D.K.N.Y",
     "company": "GIVAUDAN",
     "pack": "23,900/Kg",
-    "itemsArabic": "بی ڈیلیشس"
+    "itemsArabic": "بی ڈیلیشس",
+    "slug": "be-delicious-dkny"
   },
   {
     "srNo": "60",
@@ -537,7 +596,8 @@ const data = [
     "designer": "NASOMATTO",
     "company": "SELUZ",
     "pack": "36,900/Kg",
-    "itemsArabic": "بلیک افغانو"
+    "itemsArabic": "بلیک افغانو",
+    "slug": "black-afgano-nasomatto"
   },
   {
     "srNo": "61",
@@ -546,7 +606,8 @@ const data = [
     "designer": "YSL",
     "company": "GIVAUDAN",
     "pack": "20,100/Kg",
-    "itemsArabic": "بلیک اوپیم"
+    "itemsArabic": "بلیک اوپیم",
+    "slug": "black-opium-ysl"
   },
   {
     "srNo": "62",
@@ -555,7 +616,8 @@ const data = [
     "designer": "TOM FORD",
     "company": "GIVAUDAN",
     "pack": "30,700/Kg",
-    "itemsArabic": "بلیک اورچڈ"
+    "itemsArabic": "بلیک اورچڈ",
+    "slug": "black-orchid-tom-ford"
   },
   {
     "srNo": "63",
@@ -564,7 +626,8 @@ const data = [
     "designer": "CHANEL",
     "company": "GIVAUDAN",
     "pack": "25,200/Kg",
-    "itemsArabic": "بلیو ڈی چینل"
+    "itemsArabic": "بلیو ڈی چینل",
+    "slug": "bleu-d-channel-il-chanel"
   },
   {
     "srNo": "64",
@@ -573,7 +636,8 @@ const data = [
     "designer": "CHANEL",
     "company": "SELUZ",
     "pack": "44,000/Kg",
-    "itemsArabic": "بلیو ڈی چینل سپر"
+    "itemsArabic": "بلیو ڈی چینل سپر",
+    "slug": "bleu-d-channel-super-chanel"
   },
   {
     "srNo": "65",
@@ -582,7 +646,8 @@ const data = [
     "designer": "CHANEL",
     "company": "SELUZ",
     "pack": "22,400/Kg",
-    "itemsArabic": "بلیو ڈی چینل"
+    "itemsArabic": "بلیو ڈی چینل",
+    "slug": "bleu-d-channel-chanel"
   },
   {
     "srNo": "66",
@@ -591,7 +656,8 @@ const data = [
     "designer": "GUCCI",
     "company": "GIVAUDAN",
     "pack": "25,600/Kg",
-    "itemsArabic": "بلوم"
+    "itemsArabic": "بلوم",
+    "slug": "bloom-gucci"
   },
   {
     "srNo": "67",
@@ -600,7 +666,8 @@ const data = [
     "designer": "RASASI",
     "company": "SELUZ",
     "pack": "16,100/Kg",
-    "itemsArabic": "بلیو لیڈی"
+    "itemsArabic": "بلیو لیڈی",
+    "slug": "blue-lady-rasasi"
   },
   {
     "srNo": "68",
@@ -609,7 +676,8 @@ const data = [
     "designer": "EX NIHILIO",
     "company": "GLOBAL HOUSE",
     "pack": "75,500/Kg",
-    "itemsArabic": "بليو تلسمان"
+    "itemsArabic": "بليو تلسمان",
+    "slug": "blue-talisman-ex-nihilio"
   },
   {
     "srNo": "69",
@@ -618,7 +686,8 @@ const data = [
     "designer": "VICTORIA'S SECR",
     "company": "GIVAUDAN",
     "pack": "22,500/Kg",
-    "itemsArabic": "بومب شيل"
+    "itemsArabic": "بومب شيل",
+    "slug": "bomb-shell-il-victorias-secr"
   },
   {
     "srNo": "70",
@@ -627,7 +696,8 @@ const data = [
     "designer": "VICTORIA'S SECR",
     "company": "GLOBAL HOUSE",
     "pack": "18,100/Kg",
-    "itemsArabic": "بوم شيل"
+    "itemsArabic": "بوم شيل",
+    "slug": "bomb-shell-victorias-secr"
   },
   {
     "srNo": "71",
@@ -636,7 +706,8 @@ const data = [
     "designer": "VICTORIA'S SECR",
     "company": "GIVAUDAN",
     "pack": "19,400/Kg",
-    "itemsArabic": "بوم شيل الهام"
+    "itemsArabic": "بوم شيل الهام",
+    "slug": "bomb-shell-victorias-secr-71"
   },
   {
     "srNo": "72",
@@ -645,7 +716,8 @@ const data = [
     "designer": "VICTORIA'S SECR",
     "company": "SELUZ",
     "pack": "18,800/Kg",
-    "itemsArabic": "برائٹ کرسٹل"
+    "itemsArabic": "برائٹ کرسٹل",
+    "slug": "bright-crystal-victorias-secr"
   },
   {
     "srNo": "73",
@@ -654,7 +726,8 @@ const data = [
     "designer": "BURBERRY",
     "company": "GLOBAL HOUSE",
     "pack": "10,600/Kg",
-    "itemsArabic": "بروٹ"
+    "itemsArabic": "بروٹ",
+    "slug": "brut-burberry"
   },
   {
     "srNo": "74",
@@ -663,7 +736,8 @@ const data = [
     "designer": "THOMAS KOSMAL",
     "company": "FIRMANICH",
     "pack": "24,000/Kg",
-    "itemsArabic": "بخور ؟"
+    "itemsArabic": "بخور ؟",
+    "slug": "bukhoor-no-9-thomas-kosmal"
   },
   {
     "srNo": "75",
@@ -672,7 +746,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "17,000/Kg",
-    "itemsArabic": "چمبیلی"
+    "itemsArabic": "چمبیلی",
+    "slug": "chambeli-arabic"
   },
   {
     "srNo": "76",
@@ -681,7 +756,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "14,000/Kg",
-    "itemsArabic": "چاکلیٹ"
+    "itemsArabic": "چاکلیٹ",
+    "slug": "choclate-arabic"
   },
   {
     "srNo": "77",
@@ -690,7 +766,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "31,500/Kg",
-    "itemsArabic": "کلامت"
+    "itemsArabic": "کلامت",
+    "slug": "climate-arabic"
   },
   {
     "srNo": "78",
@@ -699,7 +776,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "15,000/Kg",
-    "itemsArabic": "کول بريز"
+    "itemsArabic": "کول بريز",
+    "slug": "cool-breez-arabic"
   },
   {
     "srNo": "79",
@@ -708,7 +786,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "16,200/Kg",
-    "itemsArabic": "كول واثر بلو"
+    "itemsArabic": "كول واثر بلو",
+    "slug": "cool-water-blue-arabic"
   },
   {
     "srNo": "80",
@@ -717,7 +796,8 @@ const data = [
     "designer": "MANCERA",
     "company": "SELUZ",
     "pack": "36,900/Kg",
-    "itemsArabic": "سيدرات بوائيس"
+    "itemsArabic": "سيدرات بوائيس",
+    "slug": "cedrat-boise-mancera"
   },
   {
     "srNo": "81",
@@ -726,7 +806,8 @@ const data = [
     "designer": "CHANEL",
     "company": "SELUZ",
     "pack": "11,800/Kg",
-    "itemsArabic": "چینل 5"
+    "itemsArabic": "چینل 5",
+    "slug": "chanel-5-chanel"
   },
   {
     "srNo": "82",
@@ -735,7 +816,8 @@ const data = [
     "designer": "REMY LATOUR",
     "company": "FIRMANICH",
     "pack": "29,700/Kg",
-    "itemsArabic": "سگار"
+    "itemsArabic": "سگار",
+    "slug": "cigar-remy-latour"
   },
   {
     "srNo": "83",
@@ -744,7 +826,8 @@ const data = [
     "designer": "CALVIN KLEIN",
     "company": "GIVAUDAN",
     "pack": "14,800/Kg",
-    "itemsArabic": "سی کے ون"
+    "itemsArabic": "سی کے ون",
+    "slug": "ck-one-calvin-klein"
   },
   {
     "srNo": "84",
@@ -753,7 +836,8 @@ const data = [
     "designer": "CLIVE CHRISTIAN",
     "company": "SELUZ",
     "pack": "75,000/Kg",
-    "itemsArabic": "كلائو کرسچن 1872"
+    "itemsArabic": "كلائو کرسچن 1872",
+    "slug": "clive-christine-1872-clive-christian"
   },
   {
     "srNo": "85",
@@ -762,7 +846,8 @@ const data = [
     "designer": "CHANEL",
     "company": "SELUZ",
     "pack": "22,000/Kg",
-    "itemsArabic": "کوکو میڈیموسئیل"
+    "itemsArabic": "کوکو میڈیموسئیل",
+    "slug": "coco-medimoiselle-chanel"
   },
   {
     "srNo": "86",
@@ -771,7 +856,8 @@ const data = [
     "designer": "CHANEL",
     "company": "GIVAUDAN",
     "pack": "18,900/Kg",
-    "itemsArabic": "كوكو"
+    "itemsArabic": "كوكو",
+    "slug": "coco-chanel"
   },
   {
     "srNo": "87",
@@ -780,7 +866,8 @@ const data = [
     "designer": "VICTORIA'S SECR",
     "company": "GIVAUDAN",
     "pack": "19,300/Kg",
-    "itemsArabic": "کوکو پیشن"
+    "itemsArabic": "کوکو پیشن",
+    "slug": "coconut-passion-victorias-secr"
   },
   {
     "srNo": "88",
@@ -789,7 +876,8 @@ const data = [
     "designer": "DAVIDOFF",
     "company": "SELUZ",
     "pack": "15,600/Kg",
-    "itemsArabic": "كول واثر مين"
+    "itemsArabic": "كول واثر مين",
+    "slug": "cool-water-man-davidoff"
   },
   {
     "srNo": "89",
@@ -798,7 +886,8 @@ const data = [
     "designer": "DAVIDOFF",
     "company": "SELUZ",
     "pack": "11,400/Kg",
-    "itemsArabic": "كول واثر ويمن"
+    "itemsArabic": "كول واثر ويمن",
+    "slug": "cool-water-women-davidoff"
   },
   {
     "srNo": "90",
@@ -807,7 +896,8 @@ const data = [
     "designer": "MAISON CRIVELL",
     "company": "GLOBAL HOUSE",
     "pack": "106,000/Kg",
-    "itemsArabic": "کیور انفرا روگ"
+    "itemsArabic": "کیور انفرا روگ",
+    "slug": "cuir-infra-rouge-maison-crivell"
   },
   {
     "srNo": "91",
@@ -816,7 +906,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "49,000/Kg",
-    "itemsArabic": ""
+    "itemsArabic": "",
+    "slug": "darbar-indian-global-arabic"
   },
   {
     "srNo": "92",
@@ -825,7 +916,8 @@ const data = [
     "designer": "GLOBAL HOUSE",
     "company": "SELUZ",
     "pack": "40,000/Kg",
-    "itemsArabic": "دين العود"
+    "itemsArabic": "دين العود",
+    "slug": "dehn-al-oud-global-house"
   },
   {
     "srNo": "93",
@@ -834,7 +926,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GIVAUDAN",
     "pack": "19,000/Kg",
-    "itemsArabic": "دلا الصبايا الهام"
+    "itemsArabic": "دلا الصبايا الهام",
+    "slug": "dela-al-sabaya-il-arabic"
   },
   {
     "srNo": "94",
@@ -843,7 +936,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "27,000/Kg",
-    "itemsArabic": "دلا الصبايا"
+    "itemsArabic": "دلا الصبايا",
+    "slug": "dela-al-sabaya-arabic"
   },
   {
     "srNo": "95",
@@ -852,7 +946,8 @@ const data = [
     "designer": "ARABIC",
     "company": "SELUZ",
     "pack": "25,300/Kg",
-    "itemsArabic": "درهم"
+    "itemsArabic": "درهم",
+    "slug": "dirham-arabic"
   },
   {
     "srNo": "96",
@@ -861,7 +956,8 @@ const data = [
     "designer": "PARFUMS D MARI",
     "company": "FIRMANICH",
     "pack": "72,300/Kg",
-    "itemsArabic": "ديلينا"
+    "itemsArabic": "ديلينا",
+    "slug": "delina-parfums-d-mari"
   },
   {
     "srNo": "97",
@@ -870,7 +966,8 @@ const data = [
     "designer": "CREED",
     "company": "GIVAUDAN",
     "pack": "38,000/Kg",
-    "itemsArabic": "ڈیلپ بائنس"
+    "itemsArabic": "ڈیلپ بائنس",
+    "slug": "delphinus-creed"
   },
   {
     "srNo": "98",
@@ -879,7 +976,8 @@ const data = [
     "designer": "MEDORA",
     "company": "GLOBAL HOUSE",
     "pack": "16,800/Kg",
-    "itemsArabic": "ديليشياة"
+    "itemsArabic": "ديليشياة",
+    "slug": "delycia-beauty-medora"
   },
   {
     "srNo": "99",
@@ -888,7 +986,8 @@ const data = [
     "designer": "DUNHILL",
     "company": "SELUZ",
     "pack": "21,000/Kg",
-    "itemsArabic": "ڈیزائر تنبل"
+    "itemsArabic": "ڈیزائر تنبل",
+    "slug": "desire-dunhill-dunhill"
   },
   {
     "srNo": "100",
@@ -897,7 +996,8 @@ const data = [
     "designer": "DUNHILL",
     "company": "GIVAUDAN",
     "pack": "14,900/Kg",
-    "itemsArabic": "ڈیزائر دنبل"
+    "itemsArabic": "ڈیزائر دنبل",
+    "slug": "desire-dunhill-giv-dunhill"
   },
   {
     "srNo": "101",
@@ -906,7 +1006,8 @@ const data = [
     "designer": "DOLCE GABBANA",
     "company": "GIVAUDAN",
     "pack": "38,000/Kg",
-    "itemsArabic": "ڈیوشن"
+    "itemsArabic": "ڈیوشن",
+    "slug": "devotion-dolce-gabbana"
   },
   {
     "srNo": "102",
@@ -915,7 +1016,8 @@ const data = [
     "designer": "GIORGIO ARMANI",
     "company": "SELUZ",
     "pack": "14,900/Kg",
-    "itemsArabic": "ڈائیمنڈ مین"
+    "itemsArabic": "ڈائیمنڈ مین",
+    "slug": "diamond-man-giorgio-armani"
   },
   {
     "srNo": "103",
@@ -924,7 +1026,8 @@ const data = [
     "designer": "C.DIOR",
     "company": "FIRMANICH",
     "pack": "35,000/Kg",
-    "itemsArabic": "ڈیور بوم انٹینس"
+    "itemsArabic": "ڈیور بوم انٹینس",
+    "slug": "dior-homme-intense-cdior"
   },
   {
     "srNo": "104",
@@ -933,7 +1036,8 @@ const data = [
     "designer": "C.DIOR",
     "company": "SELUZ",
     "pack": "25,900/Kg",
-    "itemsArabic": "ڈیور بوم پرفوم"
+    "itemsArabic": "ڈیور بوم پرفوم",
+    "slug": "dior-homme-parfum-cdior"
   },
   {
     "srNo": "105",
@@ -942,7 +1046,8 @@ const data = [
     "designer": "valentino",
     "company": "GIVAUDAN",
     "pack": "33,500/Kg",
-    "itemsArabic": "دونا بورن ان روما"
+    "itemsArabic": "دونا بورن ان روما",
+    "slug": "donna-born-in-roma-valentino"
   },
   {
     "srNo": "106",
@@ -951,7 +1056,8 @@ const data = [
     "designer": "LAROCHE",
     "company": "SELUZ",
     "pack": "20,700/Kg",
-    "itemsArabic": "دریکر نوئر"
+    "itemsArabic": "دریکر نوئر",
+    "slug": "drakkar-noir-laroche"
   },
   {
     "srNo": "107",
@@ -960,7 +1066,8 @@ const data = [
     "designer": "VERSACE",
     "company": "FIRMANICH",
     "pack": "31,500/Kg",
-    "itemsArabic": "دیلان بلو"
+    "itemsArabic": "دیلان بلو",
+    "slug": "dylan-blue-versace"
   },
   {
     "srNo": "108",
@@ -969,7 +1076,8 @@ const data = [
     "designer": "CREED",
     "company": "SELUZ",
     "pack": "39,000/Kg",
-    "itemsArabic": ""
+    "itemsArabic": "",
+    "slug": "erolafa-creed"
   },
   {
     "srNo": "109",
@@ -978,7 +1086,8 @@ const data = [
     "designer": "ARABIC",
     "company": "PREMIUM",
     "pack": "40,000/Kg",
-    "itemsArabic": "احساس العربية"
+    "itemsArabic": "احساس العربية",
+    "slug": "ehsaas-al-arabia-arabic"
   },
   {
     "srNo": "110",
@@ -987,7 +1096,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "18,000/Kg",
-    "itemsArabic": "ارطغرل"
+    "itemsArabic": "ارطغرل",
+    "slug": "ertugrat-arabic"
   },
   {
     "srNo": "111",
@@ -996,7 +1106,8 @@ const data = [
     "designer": "C.DIOR",
     "company": "GIVAUDAN",
     "pack": "17,800/Kg",
-    "itemsArabic": "یو ڈی سواج"
+    "itemsArabic": "یو ڈی سواج",
+    "slug": "eau-d-sauvage-cdior"
   },
   {
     "srNo": "112",
@@ -1005,7 +1116,8 @@ const data = [
     "designer": "KAYALI",
     "company": "GIVAUDAN",
     "pack": "17,900/Kg",
-    "itemsArabic": "ادن جوسی"
+    "itemsArabic": "ادن جوسی",
+    "slug": "eden-juicy-kayali"
   },
   {
     "srNo": "113",
@@ -1014,7 +1126,8 @@ const data = [
     "designer": "BILLIE EILISH",
     "company": "GIVAUDAN",
     "pack": "23,500/Kg",
-    "itemsArabic": "آنلیش"
+    "itemsArabic": "آنلیش",
+    "slug": "eilish-billie-eilish"
   },
   {
     "srNo": "114",
@@ -1023,7 +1136,8 @@ const data = [
     "designer": "ROJA DOVE",
     "company": "SELUZ",
     "pack": "130,000/Kg",
-    "itemsArabic": "ایلیسیم"
+    "itemsArabic": "ایلیسیم",
+    "slug": "elysium-roja-dove"
   },
   {
     "srNo": "115",
@@ -1032,7 +1146,8 @@ const data = [
     "designer": "Marc Antoine Barr",
     "company": "FIRMANICH",
     "pack": "27,500/Kg",
-    "itemsArabic": "انکیلیڈ"
+    "itemsArabic": "انکیلیڈ",
+    "slug": "encelade-marc-antoine-barr"
   },
   {
     "srNo": "116",
@@ -1041,7 +1156,8 @@ const data = [
     "designer": "ROJA DOVE",
     "company": "SELUZ",
     "pack": "97,000/Kg",
-    "itemsArabic": "انیگمہ"
+    "itemsArabic": "انیگمہ",
+    "slug": "enigma-roja-dove"
   },
   {
     "srNo": "117",
@@ -1050,7 +1166,8 @@ const data = [
     "designer": "XERJOFF",
     "company": "FIRMANICH",
     "pack": "33,700/Kg",
-    "itemsArabic": "اربع پوره"
+    "itemsArabic": "اربع پوره",
+    "slug": "erba-pura-if-xerjoff"
   },
   {
     "srNo": "118",
@@ -1059,7 +1176,8 @@ const data = [
     "designer": "SOSPIRO",
     "company": "FIRMANICH",
     "pack": "62,400/Kg",
-    "itemsArabic": "اربع پورا میجیکا"
+    "itemsArabic": "اربع پورا میجیکا",
+    "slug": "erba-pura-magica-sospiro"
   },
   {
     "srNo": "119",
@@ -1068,7 +1186,8 @@ const data = [
     "designer": "XERJOFF",
     "company": "GIVAUDAN",
     "pack": "69,000/Kg",
-    "itemsArabic": "اربع پوره"
+    "itemsArabic": "اربع پوره",
+    "slug": "erba-pura-xerjoff"
   },
   {
     "srNo": "120",
@@ -1077,7 +1196,8 @@ const data = [
     "designer": "VERSACE",
     "company": "SELUZ",
     "pack": "35,500/Kg",
-    "itemsArabic": "ای روز مین"
+    "itemsArabic": "ای روز مین",
+    "slug": "eros-men-versace"
   },
   {
     "srNo": "121",
@@ -1086,7 +1206,8 @@ const data = [
     "designer": "CALVIN KLEIN",
     "company": "GIVAUDAN",
     "pack": "27,700/Kg",
-    "itemsArabic": "اثرنشی گرین"
+    "itemsArabic": "اثرنشی گرین",
+    "slug": "eternity-green-calvin-klein"
   },
   {
     "srNo": "122",
@@ -1095,7 +1216,8 @@ const data = [
     "designer": "J. TYPE",
     "company": "GLOBAL HOUSE",
     "pack": "23,000/Kg",
-    "itemsArabic": "ایکسلوسیو"
+    "itemsArabic": "ایکسلوسیو",
+    "slug": "exclusive-j"
   },
   {
     "srNo": "123",
@@ -1104,7 +1226,8 @@ const data = [
     "designer": "MONT BLANC",
     "company": "FIRMANICH",
     "pack": "37,500/Kg",
-    "itemsArabic": "ایکسپلورر"
+    "itemsArabic": "ایکسپلورر",
+    "slug": "explorer-mont-blanc"
   },
   {
     "srNo": "124",
@@ -1113,7 +1236,8 @@ const data = [
     "designer": "HUGO BOSS",
     "company": "SELUZ",
     "pack": "23,500/Kg",
-    "itemsArabic": "ایکسٹریم میں"
+    "itemsArabic": "ایکسٹریم میں",
+    "slug": "extreme-man-hugo-boss"
   },
   {
     "srNo": "125",
@@ -1122,7 +1246,8 @@ const data = [
     "designer": "",
     "company": "GLOBAL HOUSE",
     "pack": "19,200/Kg",
-    "itemsArabic": "فوگ"
+    "itemsArabic": "فوگ",
+    "slug": "fogg"
   },
   {
     "srNo": "126",
@@ -1131,7 +1256,8 @@ const data = [
     "designer": "RASASI",
     "company": "GIVAUDAN",
     "pack": "28,400/Kg",
-    "itemsArabic": "فقط اللرجال"
+    "itemsArabic": "فقط اللرجال",
+    "slug": "faqat-lil-rijal-rasasi"
   },
   {
     "srNo": "127",
@@ -1140,7 +1266,8 @@ const data = [
     "designer": "ARABIC",
     "company": "SELUZ",
     "pack": "16,600/Kg",
-    "itemsArabic": "فصلی گلاب"
+    "itemsArabic": "فصلی گلاب",
+    "slug": "fasli-gulab-arabic"
   },
   {
     "srNo": "128",
@@ -1149,7 +1276,8 @@ const data = [
     "designer": "ARABIC",
     "company": "SELUZ",
     "pack": "11,700/Kg",
-    "itemsArabic": "فواکہ"
+    "itemsArabic": "فواکہ",
+    "slug": "fawakeh-arabic"
   },
   {
     "srNo": "129",
@@ -1158,7 +1286,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "18,300/Kg",
-    "itemsArabic": "فدائی"
+    "itemsArabic": "فدائی",
+    "slug": "fedai-arabic"
   },
   {
     "srNo": "130",
@@ -1167,7 +1296,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "7,500/Kg",
-    "itemsArabic": "فریش روز"
+    "itemsArabic": "فریش روز",
+    "slug": "fresh-rose-arabic"
   },
   {
     "srNo": "131",
@@ -1176,7 +1306,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "11,100/Kg",
-    "itemsArabic": "فل موتيا"
+    "itemsArabic": "فل موتيا",
+    "slug": "full-motia-arabic"
   },
   {
     "srNo": "132",
@@ -1185,7 +1316,8 @@ const data = [
     "designer": "TOM FORD",
     "company": "SELUZ",
     "pack": "37,000/Kg",
-    "itemsArabic": "فيبولس"
+    "itemsArabic": "فيبولس",
+    "slug": "fabulous-tom-ford"
   },
   {
     "srNo": "133",
@@ -1194,7 +1326,8 @@ const data = [
     "designer": "C.DIOR",
     "company": "FIRMANICH",
     "pack": "33,700/Kg",
-    "itemsArabic": "فارن بانت"
+    "itemsArabic": "فارن بانت",
+    "slug": "fahrenhiet-cdior"
   },
   {
     "srNo": "134",
@@ -1203,7 +1336,8 @@ const data = [
     "designer": "FENDI",
     "company": "GIVAUDAN",
     "pack": "29,400/Kg",
-    "itemsArabic": "فینڈی"
+    "itemsArabic": "فینڈی",
+    "slug": "fendi-for-men-fendi"
   },
   {
     "srNo": "135",
@@ -1212,7 +1346,8 @@ const data = [
     "designer": "FERRARI",
     "company": "GIVAUDAN",
     "pack": "15,000/Kg",
-    "itemsArabic": "فراری بلیک"
+    "itemsArabic": "فراری بلیک",
+    "slug": "ferrari-black-ferrari"
   },
   {
     "srNo": "136",
@@ -1221,7 +1356,8 @@ const data = [
     "designer": "",
     "company": "GLOBAL HOUSE",
     "pack": "3,300/Pcs",
-    "itemsArabic": "غلاف کعبہ پیکنگ"
+    "itemsArabic": "غلاف کعبہ پیکنگ",
+    "slug": "ghilaf-e-kaaba-packing"
   },
   {
     "srNo": "137",
@@ -1230,7 +1366,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "19,700/Kg",
-    "itemsArabic": "غزل"
+    "itemsArabic": "غزل",
+    "slug": "gazal-arabic"
   },
   {
     "srNo": "138",
@@ -1239,7 +1376,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "29,800/Kg",
-    "itemsArabic": "غلاف کعبہ"
+    "itemsArabic": "غلاف کعبہ",
+    "slug": "ghilaf-e-ka-arabic"
   },
   {
     "srNo": "139",
@@ -1248,7 +1386,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "13,000/Kg",
-    "itemsArabic": "گولڈن دست ریڈ"
+    "itemsArabic": "گولڈن دست ریڈ",
+    "slug": "golden-dust-red-arabic"
   },
   {
     "srNo": "140",
@@ -1257,7 +1396,8 @@ const data = [
     "designer": "ARABIC",
     "company": "SELUZ",
     "pack": "22,000/Kg",
-    "itemsArabic": "گولڈن دست ترکی"
+    "itemsArabic": "گولڈن دست ترکی",
+    "slug": "golden-dust-turkey-arabic"
   },
   {
     "srNo": "141",
@@ -1266,7 +1406,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "13,000/Kg",
-    "itemsArabic": "گولڈن دست وائٹ"
+    "itemsArabic": "گولڈن دست وائٹ",
+    "slug": "golden-dust-white-arabic"
   },
   {
     "srNo": "142",
@@ -1275,7 +1416,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "36,200/Kg",
-    "itemsArabic": "گلاب اسپیشل"
+    "itemsArabic": "گلاب اسپیشل",
+    "slug": "gulab-special-arabic"
   },
   {
     "srNo": "143",
@@ -1284,7 +1426,8 @@ const data = [
     "designer": "Marc Antoine Barr",
     "company": "GLOBAL HOUSE",
     "pack": "68,500/Kg",
-    "itemsArabic": "گینیمیڈ"
+    "itemsArabic": "گینیمیڈ",
+    "slug": "ganymede-marc-antoine-barr"
   },
   {
     "srNo": "144",
@@ -1293,7 +1436,8 @@ const data = [
     "designer": "GIVENCHY",
     "company": "GIVAUDAN",
     "pack": "38,000/Kg",
-    "itemsArabic": "جینٹل میں سوسائٹی"
+    "itemsArabic": "جینٹل میں سوسائٹی",
+    "slug": "gentleman-society-givenchy"
   },
   {
     "srNo": "145",
@@ -1302,7 +1446,8 @@ const data = [
     "designer": "CAROLINA HERRE",
     "company": "GLOBAL HOUSE",
     "pack": "33,000/Kg",
-    "itemsArabic": "گڈ گرل"
+    "itemsArabic": "گڈ گرل",
+    "slug": "good-girl-carolina-herre"
   },
   {
     "srNo": "146",
@@ -1311,7 +1456,8 @@ const data = [
     "designer": "GUCCI",
     "company": "GIVAUDAN",
     "pack": "21,600/Kg",
-    "itemsArabic": "گچی فلورا"
+    "itemsArabic": "گچی فلورا",
+    "slug": "gucci-flora-giv-gucci"
   },
   {
     "srNo": "147",
@@ -1320,7 +1466,8 @@ const data = [
     "designer": "GUCCI",
     "company": "GLOBAL HOUSE",
     "pack": "18,800/Kg",
-    "itemsArabic": "فلورا گچی"
+    "itemsArabic": "فلورا گچی",
+    "slug": "gucci-flora-gucci"
   },
   {
     "srNo": "148",
@@ -1329,7 +1476,8 @@ const data = [
     "designer": "GUCCI",
     "company": "SELUZ",
     "pack": "24,000/Kg",
-    "itemsArabic": "گچی گلتی"
+    "itemsArabic": "گچی گلتی",
+    "slug": "gucci-guilty-gucci"
   },
   {
     "srNo": "149",
@@ -1338,7 +1486,8 @@ const data = [
     "designer": "GUCCI",
     "company": "FIRMANICH",
     "pack": "35,400/Kg",
-    "itemsArabic": "گچی عود انٹینس"
+    "itemsArabic": "گچی عود انٹینس",
+    "slug": "gucci-oud-intense-gucci"
   },
   {
     "srNo": "150",
@@ -1347,7 +1496,8 @@ const data = [
     "designer": "GUCCI",
     "company": "SELUZ",
     "pack": "61,700/Kg",
-    "itemsArabic": "گچی عود"
+    "itemsArabic": "گچی عود",
+    "slug": "gucci-oud-gucci"
   },
   {
     "srNo": "151",
@@ -1356,7 +1506,8 @@ const data = [
     "designer": "GUCCI",
     "company": "GLOBAL HOUSE",
     "pack": "15,000/Kg",
-    "itemsArabic": "گچی رش"
+    "itemsArabic": "گچی رش",
+    "slug": "gucci-rush-women-gucci"
   },
   {
     "srNo": "152",
@@ -1365,7 +1516,8 @@ const data = [
     "designer": "AMOUAGE",
     "company": "FIRMANICH",
     "pack": "46,500/Kg",
-    "itemsArabic": "گائیڈنس"
+    "itemsArabic": "گائیڈنس",
+    "slug": "guidance-amouage"
   },
   {
     "srNo": "153",
@@ -1374,7 +1526,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "16,000/Kg",
-    "itemsArabic": "حنظلہ"
+    "itemsArabic": "حنظلہ",
+    "slug": "hanzala-arabic"
   },
   {
     "srNo": "154",
@@ -1383,7 +1536,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "13,500/Kg",
-    "itemsArabic": "براری"
+    "itemsArabic": "براری",
+    "slug": "harare-arabic"
   },
   {
     "srNo": "155",
@@ -1392,7 +1546,8 @@ const data = [
     "designer": "RASASI",
     "company": "PREMIUM",
     "pack": "25,000/Kg",
-    "itemsArabic": "بوس تائپ"
+    "itemsArabic": "بوس تائپ",
+    "slug": "hawas-rasasi"
   },
   {
     "srNo": "156",
@@ -1401,7 +1556,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "43,000/Kg",
-    "itemsArabic": "360 نا"
+    "itemsArabic": "360 نا",
+    "slug": "hena-360-arabic"
   },
   {
     "srNo": "157",
@@ -1410,7 +1566,8 @@ const data = [
     "designer": "GISSA",
     "company": "GLOBAL HOUSE",
     "pack": "50,000/Kg",
-    "itemsArabic": "بورائزن"
+    "itemsArabic": "بورائزن",
+    "slug": "horizon-gissa"
   },
   {
     "srNo": "158",
@@ -1419,7 +1576,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GIVAUDAN",
     "pack": "40,000/Kg",
-    "itemsArabic": "حب الخليج سير"
+    "itemsArabic": "حب الخليج سير",
+    "slug": "hubb-khaleej-super-arabic"
   },
   {
     "srNo": "159",
@@ -1428,7 +1586,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "21,500/Kg",
-    "itemsArabic": "حسن يوسف"
+    "itemsArabic": "حسن يوسف",
+    "slug": "husn-e-yousuf-arabic"
   },
   {
     "srNo": "160",
@@ -1437,7 +1596,8 @@ const data = [
     "designer": "NISHANE",
     "company": "SELUZ",
     "pack": "108,100/Kg",
-    "itemsArabic": "بسيويث"
+    "itemsArabic": "بسيويث",
+    "slug": "hacivat-nishane"
   },
   {
     "srNo": "161",
@@ -1446,7 +1606,8 @@ const data = [
     "designer": "PENHALIGONS",
     "company": "GIVAUDAN",
     "pack": "30,700/Kg",
-    "itemsArabic": "بيلفتي"
+    "itemsArabic": "بيلفتي",
+    "slug": "halfeti-penhaligons"
   },
   {
     "srNo": "162",
@@ -1455,7 +1616,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GIVAUDAN",
     "pack": "18,000/Kg",
-    "itemsArabic": "بيوك الهام"
+    "itemsArabic": "بيوك الهام",
+    "slug": "havoc-arabic"
   },
   {
     "srNo": "163",
@@ -1464,7 +1626,8 @@ const data = [
     "designer": "ARABIC",
     "company": "SELUZ",
     "pack": "16,600/Kg",
-    "itemsArabic": "بیوک ٹائپ"
+    "itemsArabic": "بیوک ٹائپ",
+    "slug": "havoc-arabic-163"
   },
   {
     "srNo": "164",
@@ -1473,7 +1636,8 @@ const data = [
     "designer": "PARFUMS D MARI",
     "company": "FIRMANICH",
     "pack": "44,400/Kg",
-    "itemsArabic": "بیروڈز"
+    "itemsArabic": "بیروڈز",
+    "slug": "herods-parfums-d-mari"
   },
   {
     "srNo": "165",
@@ -1482,7 +1646,8 @@ const data = [
     "designer": "MAISON CRIVELL",
     "company": "GLOBAL HOUSE",
     "pack": "94,000/Kg",
-    "itemsArabic": "ببسكس مهاجاد"
+    "itemsArabic": "ببسكس مهاجاد",
+    "slug": "hibiscus-mahajad-maison-crivell"
   },
   {
     "srNo": "166",
@@ -1491,7 +1656,8 @@ const data = [
     "designer": "GISSA",
     "company": "FIRMANICH",
     "pack": "47,700/Kg",
-    "itemsArabic": "بد سن ویلی"
+    "itemsArabic": "بد سن ویلی",
+    "slug": "hudson-valley-gissa"
   },
   {
     "srNo": "167",
@@ -1500,7 +1666,8 @@ const data = [
     "designer": "HUGO BOSS",
     "company": "GLOBAL HOUSE",
     "pack": "17,500/Kg",
-    "itemsArabic": "بوگو بوس مین"
+    "itemsArabic": "بوگو بوس مین",
+    "slug": "hugo-boss-man-hugo-boss"
   },
   {
     "srNo": "168",
@@ -1509,7 +1676,8 @@ const data = [
     "designer": "LV",
     "company": "FIRMANICH",
     "pack": "26,100/Kg",
-    "itemsArabic": "امیجینیشن سپر"
+    "itemsArabic": "امیجینیشن سپر",
+    "slug": "imagination-super-lv"
   },
   {
     "srNo": "169",
@@ -1518,7 +1686,8 @@ const data = [
     "designer": "LV",
     "company": "GIVAUDAN",
     "pack": "70,600/Kg",
-    "itemsArabic": "امیجینیشن"
+    "itemsArabic": "امیجینیشن",
+    "slug": "imagination-lv"
   },
   {
     "srNo": "170",
@@ -1527,7 +1696,8 @@ const data = [
     "designer": "GISSA",
     "company": "FIRMANICH",
     "pack": "48,200/Kg",
-    "itemsArabic": "امپریل ویلی"
+    "itemsArabic": "امپریل ویلی",
+    "slug": "imperial-valley-gissa"
   },
   {
     "srNo": "171",
@@ -1536,7 +1706,8 @@ const data = [
     "designer": "AMOUAGE",
     "company": "GIVAUDAN",
     "pack": "27,800/Kg",
-    "itemsArabic": "انٹرلوڈ بلیک"
+    "itemsArabic": "انٹرلوڈ بلیک",
+    "slug": "interlude-black-iris-amouage"
   },
   {
     "srNo": "172",
@@ -1545,7 +1716,8 @@ const data = [
     "designer": "P.RABANNE",
     "company": "GIVAUDAN",
     "pack": "18,600/Kg",
-    "itemsArabic": "انوكتس لیجینڈ"
+    "itemsArabic": "انوكتس لیجینڈ",
+    "slug": "invictus-legend-prabanne"
   },
   {
     "srNo": "173",
@@ -1554,7 +1726,8 @@ const data = [
     "designer": "P.RABANNE",
     "company": "SELUZ",
     "pack": "21,500/Kg",
-    "itemsArabic": "انوكتس مين"
+    "itemsArabic": "انوكتس مين",
+    "slug": "invictus-men-prabanne"
   },
   {
     "srNo": "174",
@@ -1563,7 +1736,8 @@ const data = [
     "designer": "CREED",
     "company": "GIVAUDAN",
     "pack": "49,600/Kg",
-    "itemsArabic": "آئئرش ٹونڈ"
+    "itemsArabic": "آئئرش ٹونڈ",
+    "slug": "irish-tweed-creed"
   },
   {
     "srNo": "175",
@@ -1572,7 +1746,8 @@ const data = [
     "designer": "GIVENCHY",
     "company": "GIVAUDAN",
     "pack": "14,800/Kg",
-    "itemsArabic": "اررزٹیبل"
+    "itemsArabic": "اررزٹیبل",
+    "slug": "irresistiable-her-givenchy"
   },
   {
     "srNo": "176",
@@ -1581,7 +1756,8 @@ const data = [
     "designer": "ISSEY MIYAKE",
     "company": "SELUZ",
     "pack": "22,800/Kg",
-    "itemsArabic": "اسی میاکی"
+    "itemsArabic": "اسی میاکی",
+    "slug": "issey-miyake-issey-miyake"
   },
   {
     "srNo": "177",
@@ -1590,7 +1766,8 @@ const data = [
     "designer": "",
     "company": "GIVAUDAN",
     "pack": "29,700/Kg",
-    "itemsArabic": "جوپ"
+    "itemsArabic": "جوپ",
+    "slug": "joop"
   },
   {
     "srNo": "178",
@@ -1599,7 +1776,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "20,000/Kg",
-    "itemsArabic": "جيكومو"
+    "itemsArabic": "جيكومو",
+    "slug": "jacommo-arabic"
   },
   {
     "srNo": "179",
@@ -1608,7 +1786,8 @@ const data = [
     "designer": "J. TYPE",
     "company": "PREMIUM",
     "pack": "31,000/Kg",
-    "itemsArabic": "جانان اسپورٹس بائی"
+    "itemsArabic": "جانان اسپورٹس بائی",
+    "slug": "janan-sports-high-j"
   },
   {
     "srNo": "180",
@@ -1617,7 +1796,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GIVAUDAN",
     "pack": "42,300/Kg",
-    "itemsArabic": ""
+    "itemsArabic": "",
+    "slug": "jannat-ul-firdous-arabic"
   },
   {
     "srNo": "181",
@@ -1626,7 +1806,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "19,200/Kg",
-    "itemsArabic": "جيسمن"
+    "itemsArabic": "جيسمن",
+    "slug": "jasmine-arabic"
   },
   {
     "srNo": "182",
@@ -1635,7 +1816,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "28,000/Kg",
-    "itemsArabic": "جبران"
+    "itemsArabic": "جبران",
+    "slug": "jibran-arabic"
   },
   {
     "srNo": "183",
@@ -1644,7 +1826,8 @@ const data = [
     "designer": "C.DIOR",
     "company": "GIVAUDAN",
     "pack": "34,800/Kg",
-    "itemsArabic": "جيدور"
+    "itemsArabic": "جيدور",
+    "slug": "jadore-cdior"
   },
   {
     "srNo": "184",
@@ -1653,7 +1836,8 @@ const data = [
     "designer": "C.DIOR",
     "company": "GLOBAL HOUSE",
     "pack": "24,200/Kg",
-    "itemsArabic": "جيدور جی ایل"
+    "itemsArabic": "جيدور جی ایل",
+    "slug": "jadore-gl-cdior"
   },
   {
     "srNo": "185",
@@ -1662,7 +1846,8 @@ const data = [
     "designer": "J. TYPE",
     "company": "GLOBAL HOUSE",
     "pack": "33,800/Kg",
-    "itemsArabic": "جانان گولڈ"
+    "itemsArabic": "جانان گولڈ",
+    "slug": "janan-gold-j"
   },
   {
     "srNo": "186",
@@ -1671,7 +1856,8 @@ const data = [
     "designer": "J. TYPE",
     "company": "GLOBAL HOUSE",
     "pack": "45,000/Kg",
-    "itemsArabic": "جانان عود"
+    "itemsArabic": "جانان عود",
+    "slug": "janan-oud-j"
   },
   {
     "srNo": "187",
@@ -1680,7 +1866,8 @@ const data = [
     "designer": "J. TYPE",
     "company": "GLOBAL HOUSE",
     "pack": "65,000/Kg",
-    "itemsArabic": "جانان پلیتینم"
+    "itemsArabic": "جانان پلیتینم",
+    "slug": "janan-platinum-j"
   },
   {
     "srNo": "188",
@@ -1689,7 +1876,8 @@ const data = [
     "designer": "J. TYPE",
     "company": "GLOBAL HOUSE",
     "pack": "31,000/Kg",
-    "itemsArabic": "جانان اسپورٹس"
+    "itemsArabic": "جانان اسپورٹس",
+    "slug": "janan-sports-j"
   },
   {
     "srNo": "189",
@@ -1698,7 +1886,8 @@ const data = [
     "designer": "J. TYPE",
     "company": "GLOBAL HOUSE",
     "pack": "26,000/Kg",
-    "itemsArabic": "جانان"
+    "itemsArabic": "جانان",
+    "slug": "janan-j"
   },
   {
     "srNo": "190",
@@ -1707,7 +1896,8 @@ const data = [
     "designer": "GLOBAL HOUSE",
     "company": "GLOBAL HOUSE",
     "pack": "28,800/Kg",
-    "itemsArabic": ""
+    "itemsArabic": "",
+    "slug": "khus-12-global-house"
   },
   {
     "srNo": "191",
@@ -1716,7 +1906,8 @@ const data = [
     "designer": "LATTAFA",
     "company": "GIVAUDAN",
     "pack": "15,000/Kg",
-    "itemsArabic": "کشمیری عود"
+    "itemsArabic": "کشمیری عود",
+    "slug": "kashmeeri-oud-lattafa"
   },
   {
     "srNo": "192",
@@ -1725,7 +1916,8 @@ const data = [
     "designer": "AL REHAB TYPE",
     "company": "GLOBAL HOUSE",
     "pack": "41,400/Kg",
-    "itemsArabic": "کشمیری عود"
+    "itemsArabic": "کشمیری عود",
+    "slug": "kashmeeri-oud-al-rehab"
   },
   {
     "srNo": "193",
@@ -1734,7 +1926,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "45,000/Kg",
-    "itemsArabic": "خمره"
+    "itemsArabic": "خمره",
+    "slug": "khamrah-t-arabic"
   },
   {
     "srNo": "194",
@@ -1743,7 +1936,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "300,000/Kg",
-    "itemsArabic": "خص قدیمی"
+    "itemsArabic": "خص قدیمی",
+    "slug": "khus-qadeemi-arabic"
   },
   {
     "srNo": "195",
@@ -1752,7 +1946,8 @@ const data = [
     "designer": "ARABIC",
     "company": "SELUZ",
     "pack": "16,600/Kg",
-    "itemsArabic": "کو یا کو"
+    "itemsArabic": "کو یا کو",
+    "slug": "arabic"
   },
   {
     "srNo": "196",
@@ -1761,7 +1956,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "15,000/Kg",
-    "itemsArabic": "کلشوم سپر"
+    "itemsArabic": "کلشوم سپر",
+    "slug": "kulsoom-super-arabic"
   },
   {
     "srNo": "197",
@@ -1770,7 +1966,8 @@ const data = [
     "designer": "AL REHAB TYPE",
     "company": "SELUZ",
     "pack": "13,500/Kg",
-    "itemsArabic": "کلشوم"
+    "itemsArabic": "کلشوم",
+    "slug": "kulsoom-al-rehab"
   },
   {
     "srNo": "198",
@@ -1779,7 +1976,8 @@ const data = [
     "designer": "ARABIAN OUD",
     "company": "GIVAUDAN",
     "pack": "22,300/Kg",
-    "itemsArabic": "كلمات"
+    "itemsArabic": "كلمات",
+    "slug": "kalemat-arabian-oud"
   },
   {
     "srNo": "199",
@@ -1788,7 +1986,8 @@ const data = [
     "designer": "J. TYPE",
     "company": "GLOBAL HOUSE",
     "pack": "23,800/Kg",
-    "itemsArabic": "خمار"
+    "itemsArabic": "خمار",
+    "slug": "khumar-j"
   },
   {
     "srNo": "200",
@@ -1797,7 +1996,8 @@ const data = [
     "designer": "TIZIANA TERENZI",
     "company": "GLOBAL HOUSE",
     "pack": "38,000/Kg",
-    "itemsArabic": "کرکی"
+    "itemsArabic": "کرکی",
+    "slug": "kirke-tiziana-terenzi"
   },
   {
     "srNo": "201",
@@ -1806,7 +2006,8 @@ const data = [
     "designer": "GLOBAL HOUSE",
     "company": "GLOBAL HOUSE",
     "pack": "16,000/Kg",
-    "itemsArabic": ""
+    "itemsArabic": "",
+    "slug": "lovely-global-house"
   },
   {
     "srNo": "202",
@@ -1815,7 +2016,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "29,400/Kg",
-    "itemsArabic": "لبیک"
+    "itemsArabic": "لبیک",
+    "slug": "labbaik-arabic"
   },
   {
     "srNo": "203",
@@ -1824,7 +2026,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "10,000/Kg",
-    "itemsArabic": "لوینڈر"
+    "itemsArabic": "لوینڈر",
+    "slug": "lavender-arabic"
   },
   {
     "srNo": "204",
@@ -1833,7 +2036,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "16,000/Kg",
-    "itemsArabic": "لونگ ترکی"
+    "itemsArabic": "لونگ ترکی",
+    "slug": "long-turki-arabic"
   },
   {
     "srNo": "205",
@@ -1842,7 +2046,8 @@ const data = [
     "designer": "AL REHAB TYPE",
     "company": "SELUZ",
     "pack": "20,000/Kg",
-    "itemsArabic": "لورد"
+    "itemsArabic": "لورد",
+    "slug": "lord-al-rehab"
   },
   {
     "srNo": "206",
@@ -1851,7 +2056,8 @@ const data = [
     "designer": "GISSA",
     "company": "FIRMANICH",
     "pack": "49,800/Kg",
-    "itemsArabic": "لنار مسک"
+    "itemsArabic": "لنار مسک",
+    "slug": "lunar-musk-gissa"
   },
   {
     "srNo": "207",
@@ -1860,7 +2066,8 @@ const data = [
     "designer": "MFK",
     "company": "GIVAUDAN",
     "pack": "30,700/Kg",
-    "itemsArabic": "ایل سومی آئیڈیل"
+    "itemsArabic": "ایل سومی آئیڈیل",
+    "slug": "l-homme-ideal-platine-mfk"
   },
   {
     "srNo": "208",
@@ -1869,7 +2076,8 @@ const data = [
     "designer": "LACOSTE",
     "company": "GLOBAL HOUSE",
     "pack": "22,000/Kg",
-    "itemsArabic": "ليكوستى وانث"
+    "itemsArabic": "ليكوستى وانث",
+    "slug": "lacoste-white-lacoste"
   },
   {
     "srNo": "209",
@@ -1878,7 +2086,8 @@ const data = [
     "designer": "KAJAL",
     "company": "GLOBAL HOUSE",
     "pack": "75,100/Kg",
-    "itemsArabic": "لمار"
+    "itemsArabic": "لمار",
+    "slug": "lamar-kajal"
   },
   {
     "srNo": "210",
@@ -1887,7 +2096,8 @@ const data = [
     "designer": "PARFUMS D MARI",
     "company": "SELUZ",
     "pack": "42,300/Kg",
-    "itemsArabic": "ليتون"
+    "itemsArabic": "ليتون",
+    "slug": "layton-parfums-d-mari"
   },
   {
     "srNo": "211",
@@ -1896,7 +2106,8 @@ const data = [
     "designer": "JPG",
     "company": "GLOBAL HOUSE",
     "pack": "33,100/Kg",
-    "itemsArabic": "لی میل الیگزر"
+    "itemsArabic": "لی میل الیگزر",
+    "slug": "le-male-elixir-jpg"
   },
   {
     "srNo": "212",
@@ -1905,7 +2116,8 @@ const data = [
     "designer": "JPG",
     "company": "GLOBAL HOUSE",
     "pack": "33,100/Kg",
-    "itemsArabic": "لی میل الیگزر"
+    "itemsArabic": "لی میل الیگزر",
+    "slug": "le-male-elixir-jpg-212"
   },
   {
     "srNo": "213",
@@ -1914,7 +2126,8 @@ const data = [
     "designer": "JPG",
     "company": "GIVAUDAN",
     "pack": "31,100/Kg",
-    "itemsArabic": "لی میل مین"
+    "itemsArabic": "لی میل مین",
+    "slug": "le-male-man-jpg"
   },
   {
     "srNo": "214",
@@ -1923,7 +2136,8 @@ const data = [
     "designer": "MONT BLANC",
     "company": "GLOBAL HOUSE",
     "pack": "31,000/Kg",
-    "itemsArabic": "لیجینڈ بلو"
+    "itemsArabic": "لیجینڈ بلو",
+    "slug": "legend-blue-2024-mont-blanc"
   },
   {
     "srNo": "215",
@@ -1932,7 +2146,8 @@ const data = [
     "designer": "MONT BLANC",
     "company": "SELUZ",
     "pack": "27,000/Kg",
-    "itemsArabic": "ليجينڈ مين"
+    "itemsArabic": "ليجينڈ مين",
+    "slug": "legend-man-mont-blanc"
   },
   {
     "srNo": "216",
@@ -1941,7 +2156,8 @@ const data = [
     "designer": "YSL",
     "company": "GIVAUDAN",
     "pack": "23,300/Kg",
-    "itemsArabic": "لیبری انٹینس"
+    "itemsArabic": "لیبری انٹینس",
+    "slug": "libre-intense-ysl"
   },
   {
     "srNo": "217",
@@ -1950,7 +2166,8 @@ const data = [
     "designer": "AL REHAB TYPE",
     "company": "GIVAUDAN",
     "pack": "21,300/Kg",
-    "itemsArabic": "لورد"
+    "itemsArabic": "لورد",
+    "slug": "lord-il-al-rehab"
   },
   {
     "srNo": "218",
@@ -1959,7 +2176,8 @@ const data = [
     "designer": "ARABIAN OUD",
     "company": "GLOBAL HOUSE",
     "pack": "51,500/Kg",
-    "itemsArabic": "مداوى"
+    "itemsArabic": "مداوى",
+    "slug": "madawi-arabian-oud"
   },
   {
     "srNo": "219",
@@ -1968,7 +2186,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "17,500/Kg",
-    "itemsArabic": "مجموعہ"
+    "itemsArabic": "مجموعہ",
+    "slug": "majmua-96-arabic"
   },
   {
     "srNo": "220",
@@ -1977,7 +2196,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "21,000/Kg",
-    "itemsArabic": "مین ین گرین"
+    "itemsArabic": "مین ین گرین",
+    "slug": "man-in-green-arabic"
   },
   {
     "srNo": "221",
@@ -1986,7 +2206,8 @@ const data = [
     "designer": "AHMED AL MAGH",
     "company": "GLOBAL HOUSE",
     "pack": "50,000/Kg",
-    "itemsArabic": "مرج"
+    "itemsArabic": "مرج",
+    "slug": "marj-ahmed-al-magh"
   },
   {
     "srNo": "222",
@@ -1995,7 +2216,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "16,800/Kg",
-    "itemsArabic": "معشوقہ"
+    "itemsArabic": "معشوقہ",
+    "slug": "mashooqa-arabic"
   },
   {
     "srNo": "223",
@@ -2004,7 +2226,8 @@ const data = [
     "designer": "ARABIC",
     "company": "SELUZ",
     "pack": "43,600/Kg",
-    "itemsArabic": "مخلط البدر"
+    "itemsArabic": "مخلط البدر",
+    "slug": "mukhallat-badar-arabic"
   },
   {
     "srNo": "224",
@@ -2013,7 +2236,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "30,000/Kg",
-    "itemsArabic": "مخلط امارات"
+    "itemsArabic": "مخلط امارات",
+    "slug": "mukhallat-emarat-arabic"
   },
   {
     "srNo": "225",
@@ -2022,7 +2246,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "22,600/Kg",
-    "itemsArabic": "مخلط بند"
+    "itemsArabic": "مخلط بند",
+    "slug": "mukhallat-hind-arabic"
   },
   {
     "srNo": "226",
@@ -2031,7 +2256,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "110,000/Kg",
-    "itemsArabic": "مخلط مدینہ"
+    "itemsArabic": "مخلط مدینہ",
+    "slug": "mukhallat-madeena-arabic"
   },
   {
     "srNo": "227",
@@ -2040,7 +2266,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "110,000/Kg",
-    "itemsArabic": "مخلط عود دبئی"
+    "itemsArabic": "مخلط عود دبئی",
+    "slug": "mukhallat-oud-dubai-arabic"
   },
   {
     "srNo": "228",
@@ -2049,7 +2276,8 @@ const data = [
     "designer": "RASASI",
     "company": "GLOBAL HOUSE",
     "pack": "31,000/Kg",
-    "itemsArabic": "مخلط عود رصاصي"
+    "itemsArabic": "مخلط عود رصاصي",
+    "slug": "mukhallat-oud-rassasi-rasasi"
   },
   {
     "srNo": "229",
@@ -2058,7 +2286,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GIVAUDAN",
     "pack": "63,500/Kg",
-    "itemsArabic": "مشک الفاطمی"
+    "itemsArabic": "مشک الفاطمی",
+    "slug": "mushk-fat-arabic"
   },
   {
     "srNo": "230",
@@ -2067,7 +2296,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GIVAUDAN",
     "pack": "37,400/Kg",
-    "itemsArabic": "مشک کے ایل"
+    "itemsArabic": "مشک کے ایل",
+    "slug": "mushk-kl-arabic"
   },
   {
     "srNo": "231",
@@ -2076,7 +2306,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "35,000/Kg",
-    "itemsArabic": "مشک مطلوب"
+    "itemsArabic": "مشک مطلوب",
+    "slug": "mushk-matloob-arabic"
   },
   {
     "srNo": "232",
@@ -2085,7 +2316,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "20,242/Kg",
-    "itemsArabic": "مشک روز"
+    "itemsArabic": "مشک روز",
+    "slug": "mushk-rose-arabic"
   },
   {
     "srNo": "233",
@@ -2094,7 +2326,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "48,400/Kg",
-    "itemsArabic": "مسک الهند الهام"
+    "itemsArabic": "مسک الهند الهام",
+    "slug": "musk-al-hind-giv-arabic"
   },
   {
     "srNo": "234",
@@ -2103,7 +2336,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "17,900/Kg",
-    "itemsArabic": "مسک الهند"
+    "itemsArabic": "مسک الهند",
+    "slug": "musk-al-hind-arabic"
   },
   {
     "srNo": "235",
@@ -2112,7 +2346,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "70,000/Kg",
-    "itemsArabic": "مسک المدینہ"
+    "itemsArabic": "مسک المدینہ",
+    "slug": "musk-al-madeena-arabic"
   },
   {
     "srNo": "236",
@@ -2121,7 +2356,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GIVAUDAN",
     "pack": "23,300/Kg",
-    "itemsArabic": "مسک المصری"
+    "itemsArabic": "مسک المصری",
+    "slug": "musk-al-misri-arabic"
   },
   {
     "srNo": "237",
@@ -2130,7 +2366,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "28,800/Kg",
-    "itemsArabic": "مسک العود"
+    "itemsArabic": "مسک العود",
+    "slug": "musk-al-oud-arabic"
   },
   {
     "srNo": "238",
@@ -2139,7 +2376,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "35,500/Kg",
-    "itemsArabic": "مسک الريحان"
+    "itemsArabic": "مسک الريحان",
+    "slug": "musk-al-rehan-arabic"
   },
   {
     "srNo": "239",
@@ -2148,7 +2386,8 @@ const data = [
     "designer": "BVLGARI",
     "company": "SELUZ",
     "pack": "35,500/Kg",
-    "itemsArabic": "مین ان بلیک"
+    "itemsArabic": "مین ان بلیک",
+    "slug": "man-in-black-bvlgari"
   },
   {
     "srNo": "240",
@@ -2157,7 +2396,8 @@ const data = [
     "designer": "J. TYPE",
     "company": "GLOBAL HOUSE",
     "pack": "25,700/Kg",
-    "itemsArabic": "مرجان"
+    "itemsArabic": "مرجان",
+    "slug": "marjan-j"
   },
   {
     "srNo": "241",
@@ -2166,7 +2406,8 @@ const data = [
     "designer": "ARABIC",
     "company": "SELUZ",
     "pack": "14,300/Kg",
-    "itemsArabic": "میکسی"
+    "itemsArabic": "میکسی",
+    "slug": "maxi-arabic"
   },
   {
     "srNo": "242",
@@ -2175,7 +2416,8 @@ const data = [
     "designer": "LATTAFA",
     "company": "GLOBAL HOUSE",
     "pack": "35,900/Kg",
-    "itemsArabic": "معیار"
+    "itemsArabic": "معیار",
+    "slug": "mayar-lattafa"
   },
   {
     "srNo": "243",
@@ -2184,7 +2426,8 @@ const data = [
     "designer": "ORTO PARISI",
     "company": "GLOBAL HOUSE",
     "pack": "110,800/Kg",
-    "itemsArabic": "میگا مئیر"
+    "itemsArabic": "میگا مئیر",
+    "slug": "megamare-orto-parisi"
   },
   {
     "srNo": "244",
@@ -2193,7 +2436,8 @@ const data = [
     "designer": "C.DIOR",
     "company": "GIVAUDAN",
     "pack": "14,800/Kg",
-    "itemsArabic": "ميس ڈیور"
+    "itemsArabic": "ميس ڈیور",
+    "slug": "miss-dior-cdior"
   },
   {
     "srNo": "245",
@@ -2202,7 +2446,8 @@ const data = [
     "designer": "ESCENTRIC MOLE",
     "company": "SELUZ",
     "pack": "43,200/Kg",
-    "itemsArabic": "مولیکول گرین"
+    "itemsArabic": "مولیکول گرین",
+    "slug": "molecules-02-green-escentric-mole"
   },
   {
     "srNo": "246",
@@ -2211,7 +2456,8 @@ const data = [
     "designer": "ESCENTRIC MOLE",
     "company": "SELUZ",
     "pack": "41,000/Kg",
-    "itemsArabic": "مولیکیول 4"
+    "itemsArabic": "مولیکیول 4",
+    "slug": "molecules-04-yellow-escentric-mole"
   },
   {
     "srNo": "247",
@@ -2220,7 +2466,8 @@ const data = [
     "designer": "ESCENTRIC MOLE",
     "company": "GIVAUDAN",
     "pack": "80,800/Kg",
-    "itemsArabic": "مولیکیول 5"
+    "itemsArabic": "مولیکیول 5",
+    "slug": "molecules-5-escentric-mole"
   },
   {
     "srNo": "248",
@@ -2229,7 +2476,8 @@ const data = [
     "designer": "ORMONDE JAYNE",
     "company": "GLOBAL HOUSE",
     "pack": "65,500/Kg",
-    "itemsArabic": "مونتبيكو"
+    "itemsArabic": "مونتبيكو",
+    "slug": "montabacco-ormonde-jayne"
   },
   {
     "srNo": "249",
@@ -2238,7 +2486,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "15,600/Kg",
-    "itemsArabic": "مورينا"
+    "itemsArabic": "مورينا",
+    "slug": "morina-arabic"
   },
   {
     "srNo": "250",
@@ -2247,7 +2496,8 @@ const data = [
     "designer": "J. TYPE",
     "company": "GLOBAL HOUSE",
     "pack": "20,000/Kg",
-    "itemsArabic": "مسک شهیر"
+    "itemsArabic": "مسک شهیر",
+    "slug": "mushk-shaheer-j"
   },
   {
     "srNo": "251",
@@ -2256,7 +2506,8 @@ const data = [
     "designer": "ARMANI",
     "company": "GIVAUDAN",
     "pack": "19,300/Kg",
-    "itemsArabic": "مانی وی"
+    "itemsArabic": "مانی وی",
+    "slug": "my-way-armani"
   },
   {
     "srNo": "252",
@@ -2265,7 +2516,8 @@ const data = [
     "designer": "YSL",
     "company": "FIRMANICH",
     "pack": "49,900/Kg",
-    "itemsArabic": "مائے سیلف"
+    "itemsArabic": "مائے سیلف",
+    "slug": "myself-ysl"
   },
   {
     "srNo": "253",
@@ -2274,7 +2526,8 @@ const data = [
     "designer": "ORMONDE JAYNE",
     "company": "GLOBAL HOUSE",
     "pack": "99,000/Kg",
-    "itemsArabic": "نواب آف عود"
+    "itemsArabic": "نواب آف عود",
+    "slug": "nawab-of-oud-ormonde-jayne"
   },
   {
     "srNo": "254",
@@ -2283,7 +2536,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "32,800/Kg",
-    "itemsArabic": "اوپن"
+    "itemsArabic": "اوپن",
+    "slug": "open-arabic"
   },
   {
     "srNo": "255",
@@ -2292,7 +2546,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "110,000/Kg",
-    "itemsArabic": "عود الحبيب"
+    "itemsArabic": "عود الحبيب",
+    "slug": "oud-al-habib-arabic"
   },
   {
     "srNo": "256",
@@ -2301,7 +2556,8 @@ const data = [
     "designer": "ARABIAN OUD",
     "company": "GIVAUDAN",
     "pack": "21,800/Kg",
-    "itemsArabic": "عود اليل"
+    "itemsArabic": "عود اليل",
+    "slug": "oud-al-lail-arabian-oud"
   },
   {
     "srNo": "257",
@@ -2310,7 +2566,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "163,000/Kg",
-    "itemsArabic": "عود الشيخ"
+    "itemsArabic": "عود الشيخ",
+    "slug": "oud-al-sha-arabic"
   },
   {
     "srNo": "258",
@@ -2319,7 +2576,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "28,000/Kg",
-    "itemsArabic": "عود انڈیا"
+    "itemsArabic": "عود انڈیا",
+    "slug": "oud-india-arabic"
   },
   {
     "srNo": "259",
@@ -2328,7 +2586,8 @@ const data = [
     "designer": "RASASI",
     "company": "GLOBAL HOUSE",
     "pack": "47,200/Kg",
-    "itemsArabic": "عود مشالی"
+    "itemsArabic": "عود مشالی",
+    "slug": "oud-misali-rasasi"
   },
   {
     "srNo": "260",
@@ -2337,7 +2596,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "24,000/Kg",
-    "itemsArabic": "عود الشمس"
+    "itemsArabic": "عود الشمس",
+    "slug": "oud-shams-brown-arabic"
   },
   {
     "srNo": "261",
@@ -2346,7 +2606,8 @@ const data = [
     "designer": "J. TYPE",
     "company": "GLOBAL HOUSE",
     "pack": "34,000/Kg",
-    "itemsArabic": "عود جنيد"
+    "itemsArabic": "عود جنيد",
+    "slug": "oudh-juniad-j"
   },
   {
     "srNo": "262",
@@ -2355,7 +2616,8 @@ const data = [
     "designer": "JERAMY",
     "company": "GLOBAL HOUSE",
     "pack": "45,000/Kg",
-    "itemsArabic": "آفس مین"
+    "itemsArabic": "آفس مین",
+    "slug": "office-for-men-premiuim-jeramy"
   },
   {
     "srNo": "263",
@@ -2364,7 +2626,8 @@ const data = [
     "designer": "TOM FORD",
     "company": "FIRMANICH",
     "pack": "53,800/Kg",
-    "itemsArabic": "اومبر لیڈر"
+    "itemsArabic": "اومبر لیڈر",
+    "slug": "ombre-leather-tom-ford"
   },
   {
     "srNo": "264",
@@ -2373,7 +2636,8 @@ const data = [
     "designer": "LV",
     "company": "SELUZ",
     "pack": "65,000/Kg",
-    "itemsArabic": "اوبر نوماد"
+    "itemsArabic": "اوبر نوماد",
+    "slug": "ombre-nomad-lv"
   },
   {
     "srNo": "265",
@@ -2382,7 +2646,8 @@ const data = [
     "designer": "LV",
     "company": "GIVAUDAN",
     "pack": "42,900/Kg",
-    "itemsArabic": "آن دا بیچ"
+    "itemsArabic": "آن دا بیچ",
+    "slug": "on-the-beach-lv"
   },
   {
     "srNo": "266",
@@ -2391,7 +2656,8 @@ const data = [
     "designer": "ARABIC",
     "company": "FIRMANICH",
     "pack": "21,400/Kg",
-    "itemsArabic": "ون مین شو"
+    "itemsArabic": "ون مین شو",
+    "slug": "one-man-show-arabic"
   },
   {
     "srNo": "267",
@@ -2400,7 +2666,8 @@ const data = [
     "designer": "P.RABANNE",
     "company": "SELUZ",
     "pack": "18,800/Kg",
-    "itemsArabic": "ون ملين"
+    "itemsArabic": "ون ملين",
+    "slug": "one-million-prabanne"
   },
   {
     "srNo": "268",
@@ -2409,7 +2676,8 @@ const data = [
     "designer": "AL REHAB TYPE",
     "company": "GLOBAL HOUSE",
     "pack": "31,500/Kg",
-    "itemsArabic": "اوپن"
+    "itemsArabic": "اوپن",
+    "slug": "open-al-rehab"
   },
   {
     "srNo": "269",
@@ -2418,7 +2686,8 @@ const data = [
     "designer": "VAN CLEEF",
     "company": "FIRMANICH",
     "pack": "40,300/Kg",
-    "itemsArabic": "اورچڈ لیڈر"
+    "itemsArabic": "اورچڈ لیڈر",
+    "slug": "orchid-leather-van-cleef"
   },
   {
     "srNo": "270",
@@ -2427,7 +2696,8 @@ const data = [
     "designer": "INITIO",
     "company": "FIRMANICH",
     "pack": "24,000/Kg",
-    "itemsArabic": "عود گریتنس"
+    "itemsArabic": "عود گریتنس",
+    "slug": "oud-for-greatness-super-initio"
   },
   {
     "srNo": "271",
@@ -2436,7 +2706,8 @@ const data = [
     "designer": "INITIO",
     "company": "SELUZ",
     "pack": "87,500/Kg",
-    "itemsArabic": "عود گریتنس"
+    "itemsArabic": "عود گریتنس",
+    "slug": "oud-for-greatness-initio"
   },
   {
     "srNo": "272",
@@ -2445,7 +2716,8 @@ const data = [
     "designer": "C.DIOR",
     "company": "FIRMANICH",
     "pack": "50,100/Kg",
-    "itemsArabic": "عود اصفهان"
+    "itemsArabic": "عود اصفهان",
+    "slug": "oud-ispahan-cdior"
   },
   {
     "srNo": "273",
@@ -2454,7 +2726,8 @@ const data = [
     "designer": "MAISON CRIVELL",
     "company": "GLOBAL HOUSE",
     "pack": "128,000/Kg",
-    "itemsArabic": "عود ماراكوجا"
+    "itemsArabic": "عود ماراكوجا",
+    "slug": "oud-maracuja-maison-crivell"
   },
   {
     "srNo": "274",
@@ -2463,7 +2736,8 @@ const data = [
     "designer": "LATTAFA",
     "company": "GIVAUDAN",
     "pack": "27,700/Kg",
-    "itemsArabic": "عود مود"
+    "itemsArabic": "عود مود",
+    "slug": "oud-mood-lattafa"
   },
   {
     "srNo": "275",
@@ -2472,7 +2746,8 @@ const data = [
     "designer": "TOM FORD",
     "company": "GLOBAL HOUSE",
     "pack": "19,900/Kg",
-    "itemsArabic": "عود ود"
+    "itemsArabic": "عود ود",
+    "slug": "oud-wood-tom-ford"
   },
   {
     "srNo": "276",
@@ -2481,7 +2756,8 @@ const data = [
     "designer": "XERJOFF",
     "company": "GLOBAL HOUSE",
     "pack": "43,000/Kg",
-    "itemsArabic": "اورچر"
+    "itemsArabic": "اورچر",
+    "slug": "overture-xerjoff"
   },
   {
     "srNo": "277",
@@ -2490,7 +2766,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GIVAUDAN",
     "pack": "24,900/Kg",
-    "itemsArabic": "پیور عود"
+    "itemsArabic": "پیور عود",
+    "slug": "pure-oud-arabic"
   },
   {
     "srNo": "278",
@@ -2499,7 +2776,8 @@ const data = [
     "designer": "LV",
     "company": "GIVAUDAN",
     "pack": "60,400/Kg",
-    "itemsArabic": "پیسیفیک چل سپر"
+    "itemsArabic": "پیسیفیک چل سپر",
+    "slug": "pacific-chill-super-lv"
   },
   {
     "srNo": "279",
@@ -2508,7 +2786,8 @@ const data = [
     "designer": "PRADA",
     "company": "FIRMANICH",
     "pack": "27,500/Kg",
-    "itemsArabic": "پیراڈوکس"
+    "itemsArabic": "پیراڈوکس",
+    "slug": "paradoxe-prada"
   },
   {
     "srNo": "280",
@@ -2517,7 +2796,8 @@ const data = [
     "designer": "GLOBAL HOUSE",
     "company": "GIVAUDAN",
     "pack": "99,000/Kg",
-    "itemsArabic": "پارٹی ٹائپ"
+    "itemsArabic": "پارٹی ٹائپ",
+    "slug": "party-global-house"
   },
   {
     "srNo": "281",
@@ -2526,7 +2806,8 @@ const data = [
     "designer": "PARFUMS D MARI",
     "company": "SELUZ",
     "pack": "30,000/Kg",
-    "itemsArabic": "پگاسس"
+    "itemsArabic": "پگاسس",
+    "slug": "pegasus-parfums-d-mari"
   },
   {
     "srNo": "282",
@@ -2535,7 +2816,8 @@ const data = [
     "designer": "LANCOME",
     "company": "GIVAUDAN",
     "pack": "15,300/Kg",
-    "itemsArabic": "پونم"
+    "itemsArabic": "پونم",
+    "slug": "poeme-lancome"
   },
   {
     "srNo": "283",
@@ -2544,7 +2826,8 @@ const data = [
     "designer": "C.DIOR",
     "company": "FIRMANICH",
     "pack": "27,100/Kg",
-    "itemsArabic": "پوئزن"
+    "itemsArabic": "پوئزن",
+    "slug": "poison-cdior"
   },
   {
     "srNo": "284",
@@ -2553,7 +2836,8 @@ const data = [
     "designer": "INITIO",
     "company": "GLOBAL HOUSE",
     "pack": "51,200/Kg",
-    "itemsArabic": "سائیکیڈلک لو"
+    "itemsArabic": "سائیکیڈلک لو",
+    "slug": "psychedelic-love-initio"
   },
   {
     "srNo": "285",
@@ -2562,7 +2846,8 @@ const data = [
     "designer": "P.RABANNE",
     "company": "SELUZ",
     "pack": "21,000/Kg",
-    "itemsArabic": "پیور ایکسس"
+    "itemsArabic": "پیور ایکسس",
+    "slug": "pure-xs-prabanne"
   },
   {
     "srNo": "286",
@@ -2571,7 +2856,8 @@ const data = [
     "designer": "C.DIOR",
     "company": "GIVAUDAN",
     "pack": "29,800/Kg",
-    "itemsArabic": "پرپل عود"
+    "itemsArabic": "پرپل عود",
+    "slug": "purple-oud-cdior"
   },
   {
     "srNo": "287",
@@ -2580,7 +2866,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "34,000/Kg",
-    "itemsArabic": "قبلته الوفا"
+    "itemsArabic": "قبلته الوفا",
+    "slug": "qiblatul-wafa-arabic"
   },
   {
     "srNo": "288",
@@ -2589,7 +2876,8 @@ const data = [
     "designer": "",
     "company": "GLOBAL HOUSE",
     "pack": "16,000/Kg",
-    "itemsArabic": ""
+    "itemsArabic": "",
+    "slug": "rasha"
   },
   {
     "srNo": "289",
@@ -2598,7 +2886,8 @@ const data = [
     "designer": "LATTAFA",
     "company": "GLOBAL HOUSE",
     "pack": "50,000/Kg",
-    "itemsArabic": "رائد"
+    "itemsArabic": "رائد",
+    "slug": "raeed-lattafa"
   },
   {
     "srNo": "290",
@@ -2607,7 +2896,8 @@ const data = [
     "designer": "ARABIC",
     "company": "PREMIUM",
     "pack": "60,000/Kg",
-    "itemsArabic": "عطر گل"
+    "itemsArabic": "عطر گل",
+    "slug": "rain-drops-arabic"
   },
   {
     "srNo": "291",
@@ -2616,7 +2906,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "14,300/Kg",
-    "itemsArabic": "رشيقه يلو"
+    "itemsArabic": "رشيقه يلو",
+    "slug": "rasheeqa-yellow-arabic"
   },
   {
     "srNo": "292",
@@ -2625,7 +2916,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "50,000/Kg",
-    "itemsArabic": "ريف 33"
+    "itemsArabic": "ريف 33",
+    "slug": "reef-33-arabic"
   },
   {
     "srNo": "293",
@@ -2634,7 +2926,8 @@ const data = [
     "designer": "ARABIAN OUD",
     "company": "SELUZ",
     "pack": "35,500/Kg",
-    "itemsArabic": "رسالہ"
+    "itemsArabic": "رسالہ",
+    "slug": "resala-arabian-oud"
   },
   {
     "srNo": "294",
@@ -2643,7 +2936,8 @@ const data = [
     "designer": "RASASI",
     "company": "GLOBAL HOUSE",
     "pack": "12,500/Kg",
-    "itemsArabic": "روومانس رصاصی"
+    "itemsArabic": "روومانس رصاصی",
+    "slug": "romance-rassati-rasasi"
   },
   {
     "srNo": "295",
@@ -2652,7 +2946,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "101,500/Kg",
-    "itemsArabic": "رومانٹک کافی"
+    "itemsArabic": "رومانٹک کافی",
+    "slug": "romentic-coffee-arabic"
   },
   {
     "srNo": "296",
@@ -2661,7 +2956,8 @@ const data = [
     "designer": "ARABIC",
     "company": "SELUZ",
     "pack": "22,200/Kg",
-    "itemsArabic": "رائل ميراج"
+    "itemsArabic": "رائل ميراج",
+    "slug": "royal-miragw-arabic"
   },
   {
     "srNo": "297",
@@ -2670,7 +2966,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "95,000/Kg",
-    "itemsArabic": "رباب ایکس"
+    "itemsArabic": "رباب ایکس",
+    "slug": "rubab-exp-arabic"
   },
   {
     "srNo": "298",
@@ -2679,7 +2976,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "24,000/Kg",
-    "itemsArabic": "رباب"
+    "itemsArabic": "رباب",
+    "slug": "rubab-arabic"
   },
   {
     "srNo": "299",
@@ -2688,7 +2986,8 @@ const data = [
     "designer": "MANCERA",
     "company": "GIVAUDAN",
     "pack": "13,900/Kg",
-    "itemsArabic": ""
+    "itemsArabic": "",
+    "slug": "red-tobacco-super-mancera"
   },
   {
     "srNo": "300",
@@ -2697,7 +2996,8 @@ const data = [
     "designer": "TOM FORD",
     "company": "SELUZ",
     "pack": "40,000/Kg",
-    "itemsArabic": "ریڈ ٹوبیکو"
+    "itemsArabic": "ریڈ ٹوبیکو",
+    "slug": "red-tobacco-tom-ford"
   },
   {
     "srNo": "301",
@@ -2706,7 +3006,8 @@ const data = [
     "designer": "DAVID BECKHAM",
     "company": "SELUZ",
     "pack": "18,800/Kg",
-    "itemsArabic": "رسپیکٹ ڈیوڈ بیکهم"
+    "itemsArabic": "رسپیکٹ ڈیوڈ بیکهم",
+    "slug": "respect-by-david-bekhum-david-beckham"
   },
   {
     "srNo": "302",
@@ -2715,7 +3016,8 @@ const data = [
     "designer": "CREED",
     "company": "SELUZ",
     "pack": "67,200/Kg",
-    "itemsArabic": "رائل عود"
+    "itemsArabic": "رائل عود",
+    "slug": "royal-oud-creed"
   },
   {
     "srNo": "303",
@@ -2724,7 +3026,8 @@ const data = [
     "designer": "CREED",
     "company": "SELUZ",
     "pack": "15,000/Kg",
-    "itemsArabic": "رائل واثر"
+    "itemsArabic": "رائل واثر",
+    "slug": "royal-water-creed"
   },
   {
     "srNo": "304",
@@ -2733,7 +3036,8 @@ const data = [
     "designer": "CREED",
     "company": "SELUZ",
     "pack": "15,000/Kg",
-    "itemsArabic": "رائل واثر"
+    "itemsArabic": "رائل واثر",
+    "slug": "royal-water-creed-304"
   },
   {
     "srNo": "305",
@@ -2742,7 +3046,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GIVAUDAN",
     "pack": "20,200/Kg",
-    "itemsArabic": "صبايا"
+    "itemsArabic": "صبايا",
+    "slug": "sabaya-il-arabic"
   },
   {
     "srNo": "306",
@@ -2751,7 +3056,8 @@ const data = [
     "designer": "AL REHAB TYPE",
     "company": "SELUZ",
     "pack": "20,700/Kg",
-    "itemsArabic": "صبايا"
+    "itemsArabic": "صبايا",
+    "slug": "sabaya-al-rehab"
   },
   {
     "srNo": "307",
@@ -2760,7 +3066,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "50,000/Kg",
-    "itemsArabic": "سلطنت عود"
+    "itemsArabic": "سلطنت عود",
+    "slug": "saltan-e-oud-arabic"
   },
   {
     "srNo": "308",
@@ -2769,7 +3076,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "24,000/Kg",
-    "itemsArabic": "صنل فائزه"
+    "itemsArabic": "صنل فائزه",
+    "slug": "sandal-faiza-arabic"
   },
   {
     "srNo": "309",
@@ -2778,7 +3086,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "40,000/Kg",
-    "itemsArabic": "صحرة العرب"
+    "itemsArabic": "صحرة العرب",
+    "slug": "sehratul-arab-arabic"
   },
   {
     "srNo": "310",
@@ -2787,7 +3096,8 @@ const data = [
     "designer": "ARABIC",
     "company": "SELUZ",
     "pack": "23,000/Kg",
-    "itemsArabic": "شاده کریم"
+    "itemsArabic": "شاده کریم",
+    "slug": "shada-cream-arabic"
   },
   {
     "srNo": "311",
@@ -2796,7 +3106,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "13,500/Kg",
-    "itemsArabic": "شاده"
+    "itemsArabic": "شاده",
+    "slug": "shada-arabic"
   },
   {
     "srNo": "312",
@@ -2805,7 +3116,8 @@ const data = [
     "designer": "SWISS ARABIAN",
     "company": "SELUZ",
     "pack": "40,000/Kg",
-    "itemsArabic": "شغف عود"
+    "itemsArabic": "شغف عود",
+    "slug": "shagaf-oud-swiss-arabian"
   },
   {
     "srNo": "313",
@@ -2814,7 +3126,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "15,000/Kg",
-    "itemsArabic": "شيخ الشيوخ"
+    "itemsArabic": "شيخ الشيوخ",
+    "slug": "shaikh-al-shuyukh-arabic"
   },
   {
     "srNo": "314",
@@ -2823,7 +3136,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "19,500/Kg",
-    "itemsArabic": "شمسہ ترکی"
+    "itemsArabic": "شمسہ ترکی",
+    "slug": "shamsa-turkey-arabic"
   },
   {
     "srNo": "315",
@@ -2832,7 +3146,8 @@ const data = [
     "designer": "RASASI",
     "company": "GLOBAL HOUSE",
     "pack": "35,000/Kg",
-    "itemsArabic": "شهره"
+    "itemsArabic": "شهره",
+    "slug": "shuhrah-rasasi"
   },
   {
     "srNo": "316",
@@ -2841,7 +3156,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "30,000/Kg",
-    "itemsArabic": "شيوخ"
+    "itemsArabic": "شيوخ",
+    "slug": "shuyukh-arabic"
   },
   {
     "srNo": "317",
@@ -2850,7 +3166,8 @@ const data = [
     "designer": "AJMAL",
     "company": "GIVAUDAN",
     "pack": "146,400/Kg",
-    "itemsArabic": "سلک مسک"
+    "itemsArabic": "سلک مسک",
+    "slug": "silk-musk-ajmal"
   },
   {
     "srNo": "318",
@@ -2859,7 +3176,8 @@ const data = [
     "designer": "AJMAL",
     "company": "GIVAUDAN",
     "pack": "56,400/Kg",
-    "itemsArabic": "سیلکی اجمال"
+    "itemsArabic": "سیلکی اجمال",
+    "slug": "silky-ajmal-ajmal"
   },
   {
     "srNo": "319",
@@ -2868,7 +3186,8 @@ const data = [
     "designer": "ARABIC",
     "company": "GLOBAL HOUSE",
     "pack": "20,200/Kg",
-    "itemsArabic": "سیلکی وائث مسک"
+    "itemsArabic": "سیلکی وائث مسک",
+    "slug": "silky-white-musk-super-arabic"
   },
   {
     "srNo": "320",
@@ -2877,7 +3196,8 @@ const data = [
     "designer": "ARABIC",
     "company": "SELUZ",
     "pack": "20,600/Kg",
-    "itemsArabic": "سو عود"
+    "itemsArabic": "سو عود",
+    "slug": "so-oud-arabic"
   },
   {
     "srNo": "321",
@@ -2886,7 +3206,8 @@ const data = [
     "designer": "AL REHAB TYPE",
     "company": "GIVAUDAN",
     "pack": "19,200/Kg",
-    "itemsArabic": "سوفت"
+    "itemsArabic": "سوفت",
+    "slug": "soft-al-rehab"
   },
   {
     "srNo": "322",
@@ -2895,7 +3216,8 @@ const data = [
     "designer": "AL REHAB TYPE",
     "company": "FIRMANICH",
     "pack": "21,500/Kg",
-    "itemsArabic": "سلطان"
+    "itemsArabic": "سلطان",
+    "slug": "sultan-if-al-rehab"
   },
   {
     "srNo": "323",
@@ -2904,7 +3226,8 @@ const data = [
     "designer": "AL REHAB TYPE",
     "company": "GIVAUDAN",
     "pack": "57,500/Kg",
-    "itemsArabic": "سپر سلطان"
+    "itemsArabic": "سپر سلطان",
+    "slug": "super-sultan-al-rehab"
   },
   {
     "srNo": "324",
@@ -2913,7 +3236,8 @@ const data = [
     "designer": "LE LABO",
     "company": "SELUZ",
     "pack": "47,200/Kg",
-    "itemsArabic": "صينثل 33"
+    "itemsArabic": "صينثل 33",
+    "slug": "santal-33-le-labo"
   },
   {
     "srNo": "325",
@@ -2922,12 +3246,8 @@ const data = [
     "designer": "C.DIOR",
     "company": "GIVAUDAN",
     "pack": "19,200/Kg",
-    "itemsArabic": "سواج الیگزر سپر"
-  },
-  // {
-  //   "srNo": "326",
-  //   "code": "IP230",
-  //   "items":  
-  // }
+    "itemsArabic": "سواج الیگزر سپر",
+    "slug": "sauvage-elixir-super-cdior"
+  }
 ];
 export { data as products };

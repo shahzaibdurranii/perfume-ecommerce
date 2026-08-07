@@ -1,127 +1,111 @@
-"use client";
-import { useState } from "react";
 import Link from "next/link";
-import { Mail, Instagram, Facebook, Twitter, Linkedin } from "lucide-react";
+import Image from "next/image";
 
 export default function Footer() {
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState("idle");
-
-  function handleSubmit(e) {
-    e.preventDefault();
-    if (!email) return;
-    setStatus("sent");
-    setEmail("");
-    setTimeout(() => setStatus("idle"), 2500);
-  }
-
   const quickLinks = [
     { label: "Home", href: "/" },
-    { label: "Products", href: "/products" },
-    { label: "Mens", href: "/mens" },
-    { label: "Womens", href: "/womens" },
-    { label: "Unisex", href: "/unisex" },
-    { label: "About", href: "/about" },
+    { label: "All Products", href: "/products" },
+    { label: "Men's Perfumes", href: "/mens" },
+    { label: "Women's Perfumes", href: "/womens" },
+    { label: "Unisex Perfumes", href: "/unisex" },
+    { label: "About Us", href: "/about" },
     { label: "Contact", href: "/contact" },
   ];
 
-  const supportLinks = [
-    { label: "Shipping & Delivery", href: "/shipping" },
-    { label: "Returns & Refunds", href: "/returns" },
+  const resourceLinks = [
+    { label: "Visit Our Store", href: "/store" },
+    { label: "Perfume Blog", href: "/blog" },
     { label: "FAQ", href: "/faq" },
-    { label: "Privacy Policy", href: "/privacy" },
-    { label: "Terms of Service", href: "/terms" },
-    { label: "Careers", href: "/careers" },
+    { label: "Authenticity Guarantee", href: "/authenticity-guarantee" },
+    { label: "Delivery Information", href: "/delivery-information" },
+    { label: "Gift Perfumes", href: "/gift-perfumes" },
+  ];
+
+  const guideLinks = [
+    { label: "Attar vs Perfume Guide", href: "/blog/difference-between-attar-and-perfume" },
+    { label: "Fragrance Notes Guide", href: "/blog/top-fragrance-notes-and-what-they-mean" },
+    { label: "Why Bottle Gali?", href: "/blog/why-bottle-gali-is-famous-for-perfumes" },
+    { label: "How to Apply Perfume", href: "/blog/how-to-apply-perfume-properly" },
+    { label: "Shop by Brand", href: "/brands" },
   ];
 
   return (
-    <footer className="bg-black text-white mt-16 border-t border-gray-800">
-      {/* Newsletter */}
-      <div className="max-w-7xl mx-auto px-6 py-12">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+    <footer className="bg-[var(--color-charcoal)] text-white mt-0 border-t border-[var(--color-gold)]/20">
+      {/* WhatsApp CTA strip */}
+      <div className="border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
-            <h3 className="text-2xl font-semibold">Join our newsletter</h3>
-            <p className="text-sm text-gray-400 mt-1 max-w-xl">
-              Get exclusive offers, new arrivals and fragrance tips — delivered
-              straight to your inbox.
+            <h3 className="text-xl font-serif font-light mb-1">Order via WhatsApp</h3>
+            <p className="text-sm text-gray-400 max-w-md">
+              Browse our collection and send your order directly. Fast response guaranteed.
             </p>
           </div>
-
-          <form
-            onSubmit={handleSubmit}
-            className="flex items-center gap-3 w-full md:w-[480px]"
+          <a
+            href="https://wa.me/923322510815"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-luxury !bg-[var(--color-whatsapp)] !border-[var(--color-whatsapp)] !text-white hover:!bg-green-700 hover:!border-green-700 shrink-0"
           >
-            <div className="relative flex-1">
-              <Mail className="absolute left-3 top-3 text-gray-400" size={18} />
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                placeholder="Enter your email address"
-                className="w-full pl-10 pr-4 py-3 rounded-full bg-[#0f0f0f] border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-400"
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="whitespace-nowrap bg-white text-black px-5 py-3 rounded-full text-sm font-medium hover:bg-gray-200 transition"
-            >
-              {status === "sent" ? "Subscribed" : "Subscribe"}
-            </button>
-          </form>
+            Chat on WhatsApp
+          </a>
         </div>
-
-        {status === "sent" && (
-          <p className="mt-4 text-sm text-green-400">
-            Thanks — you're subscribed!
-          </p>
-        )}
       </div>
 
       {/* Links grid */}
-      <div className="max-w-7xl mx-auto px-6 py-10">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+      <div className="max-w-7xl mx-auto px-6 py-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div>
-            <Link
-              href="/"
-              className="text-2xl font-display font-semibold tracking-wide"
-            >
-              <img src="/images/textonlylogo.png" alt="logo" className="w-auto h-22 "/>
+            <Link href="/" className="inline-block mb-4">
+              <Image
+                src="/images/textonlylogo.png"
+                alt="Premium Perfume Store"
+                width={160}
+                height={64}
+                className="w-auto h-16"
+              />
             </Link>
-            <p className="text-sm text-gray-400 mt-3 max-w-[320px]">
-              Curated luxury fragrances. Authentic products, fast delivery, and
-              premium service.
+            <p className="text-sm text-gray-400 leading-relaxed mb-3">
+              Karachi&apos;s trusted destination for 325+ authentic perfume oils
+              &amp; attar. Located in Bottle Gali, Saddar.
             </p>
-            <div className="flex items-center gap-4 mt-6">
-              <a href="#" className="text-gray-400 hover:text-white transition">
-                <Instagram size={18} />
+            <p className="text-xs text-gray-500">
+              Shop No 12, Narain wal ji street,<br />
+              Lawyers chamber, Bottle Gali, Seari Quarters,<br />
+              Karachi, 74200, Pakistan
+            </p>
+            <div className="flex items-center gap-4 mt-5">
+              <a
+                href="https://www.tiktok.com/@premiumperfumestore"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-500 hover:text-[var(--color-gold)] transition-colors text-sm"
+                aria-label="Follow us on TikTok"
+              >
+                TikTok
               </a>
-              <a href="#" className="text-gray-400 hover:text-white transition">
-                <Facebook size={18} />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white transition">
-                <Twitter size={18} />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white transition">
-                <Linkedin size={18} />
+              <span className="text-gray-700">·</span>
+              <a
+                href="https://wa.me/923322510815"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-500 hover:text-[var(--color-gold)] transition-colors text-sm"
+                aria-label="Contact on WhatsApp"
+              >
+                WhatsApp
               </a>
             </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-sm font-semibold mb-4 text-gray-200">
+            <h4 className="text-xs font-semibold tracking-[0.2em] uppercase text-[var(--color-gold)] mb-5">
               Quick Links
             </h4>
-            <ul className="space-y-2 text-sm text-gray-400">
+            <ul className="space-y-2.5 text-sm text-gray-400">
               {quickLinks.map((l) => (
                 <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    className="hover:text-white transition-colors"
-                  >
+                  <Link href={l.href} className="hover:text-white transition-colors">
                     {l.label}
                   </Link>
                 </li>
@@ -129,18 +113,31 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Support */}
+          {/* Resources */}
           <div>
-            <h4 className="text-sm font-semibold mb-4 text-gray-200">
-              Support
+            <h4 className="text-xs font-semibold tracking-[0.2em] uppercase text-[var(--color-gold)] mb-5">
+              Resources
             </h4>
-            <ul className="space-y-2 text-sm text-gray-400">
-              {supportLinks.map((l) => (
+            <ul className="space-y-2.5 text-sm text-gray-400">
+              {resourceLinks.map((l) => (
                 <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    className="hover:text-white transition-colors"
-                  >
+                  <Link href={l.href} className="hover:text-white transition-colors">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Guides */}
+          <div>
+            <h4 className="text-xs font-semibold tracking-[0.2em] uppercase text-[var(--color-gold)] mb-5">
+              Guides
+            </h4>
+            <ul className="space-y-2.5 text-sm text-gray-400">
+              {guideLinks.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="hover:text-white transition-colors">
                     {l.label}
                   </Link>
                 </li>
@@ -151,10 +148,10 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-gray-800">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row items-center justify-between text-sm text-gray-500">
-          <div>© {new Date().getFullYear()} PERFUME — All rights reserved.</div>
-         
+      <div className="border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-6 py-5 text-center text-xs text-gray-600">
+          &copy; {new Date().getFullYear()} Premium Perfume Store &mdash; Bottle
+          Gali, Saddar, Karachi. All rights reserved.
         </div>
       </div>
     </footer>

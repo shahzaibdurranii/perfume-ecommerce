@@ -1,0 +1,158 @@
+import { products } from "@/data/products";
+import { slugify } from "@/lib/utils";
+
+export default function sitemap() {
+  const baseUrl = "https://www.premiumperfumestore.com";
+  const now = new Date().toISOString();
+
+  // Static pages
+  const staticPages = [
+    {
+      url: baseUrl,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/products`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/mens`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/womens`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/unisex`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/brands`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/perfume-oils-karachi`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/wholesale-perfume-oils-karachi`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/gift-perfumes`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/long-lasting-perfumes`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/about`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${baseUrl}/contact`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/store`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/faq`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/blog`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/authenticity-guarantee`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${baseUrl}/delivery-information`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+  ];
+
+  // Blog posts with their actual published dates
+  const blogPosts = [
+    { slug: "best-perfumes-for-men-in-pakistan", date: "2026-07-15T00:00:00.000Z" },
+    { slug: "best-perfumes-for-women-in-pakistan", date: "2026-07-20T00:00:00.000Z" },
+    { slug: "how-to-choose-authentic-perfume-in-karachi", date: "2026-08-01T00:00:00.000Z" },
+    { slug: "difference-between-attar-and-perfume", date: "2026-07-25T00:00:00.000Z" },
+    { slug: "top-fragrance-notes-and-what-they-mean", date: "2026-07-28T00:00:00.000Z" },
+    { slug: "why-bottle-gali-is-famous-for-perfumes", date: "2026-08-05T00:00:00.000Z" },
+    { slug: "dior-vs-chanel-perfumes-pakistan", date: "2026-08-01T00:00:00.000Z" },
+    { slug: "creed-vs-tom-ford-comparison", date: "2026-08-01T00:00:00.000Z" },
+    { slug: "attar-vs-branded-perfume-which-to-buy", date: "2026-07-20T00:00:00.000Z" },
+    { slug: "best-long-lasting-perfumes-karachi", date: "2026-08-04T00:00:00.000Z" },
+    { slug: "mens-vs-womens-perfume-notes", date: "2026-08-04T00:00:00.000Z" },
+    { slug: "budget-vs-luxury-perfume-oils", date: "2026-08-04T00:00:00.000Z" },
+    { slug: "best-designer-perfume-alternatives-karachi", date: "2026-08-04T00:00:00.000Z" },
+    { slug: "how-to-apply-perfume-properly", date: "2026-08-04T00:00:00.000Z" },
+    { slug: "how-to-store-perfume-karachi-climate", date: "2026-08-04T00:00:00.000Z" },
+    { slug: "summer-winter-fragrance-notes", date: "2026-08-04T00:00:00.000Z" },
+  ];
+
+  const blogPages = blogPosts.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: post.date,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  // Dynamic product pages
+  const productPages = products.map((product) => ({
+    url: `${baseUrl}/product/${product.slug}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.7,
+  }));
+
+  const uniqueDesigners = [...new Set(products.map((p) => p.designer).filter(Boolean))];
+  const brandPages = uniqueDesigners.map((designer) => ({
+    url: `${baseUrl}/brands/${slugify(designer)}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  return [...staticPages, ...blogPages, ...productPages, ...brandPages];
+}
