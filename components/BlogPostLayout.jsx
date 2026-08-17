@@ -4,7 +4,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { generateBlogPostingSchema } from "@/lib/seo";
 
 /**
- * Shared layout for all blog posts.
+ * Sh ared layout for all blog posts.
  * Provides consistent styling, breadcrumbs, sidebar, and CTA.
  */
 export default function BlogPostLayout({
