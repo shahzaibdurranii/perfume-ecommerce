@@ -18,7 +18,7 @@ export default function ContactPage() {
   return (
     <main className="bg-[var(--color-ivory)]">
       <Breadcrumbs items={breadcrumbItems} />
-      
+
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="text-center mb-16">
           <p className="text-[var(--color-gold)] text-xs tracking-[0.25em] uppercase mb-4 font-medium">
@@ -29,26 +29,33 @@ export default function ContactPage() {
           </h1>
           <div className="luxury-divider" />
           <p className="text-[var(--color-text-secondary)] mt-4 max-w-2xl mx-auto">
-            Whether you have a question about a fragrance, need wholesale pricing, or want to track an order, we're here to assist you.
+            Whether you have a question about a fragrance, need wholesale
+            pricing, or want to track an order, we're here to assist you.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start">
-          
           <div className="space-y-8">
             <h2 className="text-2xl font-serif font-light text-[var(--color-text)] border-b border-[var(--color-border)] pb-4">
               Contact Information
             </h2>
-            
+
             <div className="flex items-start gap-4">
               <div className="mt-1 flex-shrink-0">
-                <MapPin className="h-6 w-6 text-[var(--color-gold)]" strokeWidth={1.5} />
+                <MapPin
+                  className="h-6 w-6 text-[var(--color-gold)]"
+                  strokeWidth={1.5}
+                />
               </div>
               <div>
-                <h3 className="text-lg font-medium text-[var(--color-text)] mb-1">Visit Our Store</h3>
+                <h3 className="text-lg font-medium text-[var(--color-text)] mb-1">
+                  Visit Our Store
+                </h3>
                 <p className="text-[var(--color-text-secondary)]">
-                  Shop No 12, Narain wal ji street,<br />
-                  Lawyers chamber, Bottle Gali, Seari Quarters,<br />
+                  Shop No 12, Narain wal ji street,
+                  <br />
+                  Lawyers chamber, Bottle Gali, Seari Quarters,
+                  <br />
                   Karachi, 74200, Pakistan
                 </p>
               </div>
@@ -56,14 +63,24 @@ export default function ContactPage() {
 
             <div className="flex items-start gap-4">
               <div className="mt-1 flex-shrink-0">
-                <MessageCircle className="h-6 w-6 text-[var(--color-whatsapp)]" strokeWidth={1.5} />
+                <MessageCircle
+                  className="h-6 w-6 text-[var(--color-whatsapp)]"
+                  strokeWidth={1.5}
+                />
               </div>
               <div>
-                <h3 className="text-lg font-medium text-[var(--color-text)] mb-1">WhatsApp (Fastest Response)</h3>
+                <h3 className="text-lg font-medium text-[var(--color-text)] mb-1">
+                  WhatsApp (Fastest Response)
+                </h3>
                 <p className="text-[var(--color-text-secondary)] mb-2">
                   For orders, recommendations, and wholesale inquiries.
                 </p>
-                <a href="https://wa.me/923322510815" target="_blank" rel="noopener noreferrer" className="text-[var(--color-gold)] hover:underline font-medium">
+                <a
+                  href="https://wa.me/923322510815"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--color-gold)] hover:underline font-medium"
+                >
                   +92 332 2510815
                 </a>
               </div>
@@ -71,11 +88,19 @@ export default function ContactPage() {
 
             <div className="flex items-start gap-4">
               <div className="mt-1 flex-shrink-0">
-                <Phone className="h-6 w-6 text-[var(--color-gold)]" strokeWidth={1.5} />
+                <Phone
+                  className="h-6 w-6 text-[var(--color-gold)]"
+                  strokeWidth={1.5}
+                />
               </div>
               <div>
-                <h3 className="text-lg font-medium text-[var(--color-text)] mb-1">Call Us</h3>
-                <a href="tel:+923322510815" className="text-[var(--color-text-secondary)] hover:text-[var(--color-gold)] transition-colors">
+                <h3 className="text-lg font-medium text-[var(--color-text)] mb-1">
+                  Call Us
+                </h3>
+                <a
+                  href="tel:+923322510815"
+                  className="text-[var(--color-text-secondary)] hover:text-[var(--color-gold)] transition-colors"
+                >
                   +92 332 2510815
                 </a>
               </div>
@@ -83,11 +108,19 @@ export default function ContactPage() {
 
             <div className="flex items-start gap-4">
               <div className="mt-1 flex-shrink-0">
-                <Mail className="h-6 w-6 text-[var(--color-gold)]" strokeWidth={1.5} />
+                <Mail
+                  className="h-6 w-6 text-[var(--color-gold)]"
+                  strokeWidth={1.5}
+                />
               </div>
               <div>
-                <h3 className="text-lg font-medium text-[var(--color-text)] mb-1">Email</h3>
-                <a href="mailto:info@premiumperfumestore.com" className="text-[var(--color-text-secondary)] hover:text-[var(--color-gold)] transition-colors">
+                <h3 className="text-lg font-medium text-[var(--color-text)] mb-1">
+                  Email
+                </h3>
+                <a
+                  href="mailto:info@premiumperfumestore.com"
+                  className="text-[var(--color-text-secondary)] hover:text-[var(--color-gold)] transition-colors"
+                >
                   info@premiumperfumestore.com
                 </a>
               </div>
@@ -99,34 +132,28 @@ export default function ContactPage() {
               Store Hours
             </h2>
             <ul className="space-y-4 text-[var(--color-text-secondary)]">
-              <li className="flex justify-between">
-                <span>Monday - Thursday</span>
-                <span className="font-medium text-[var(--color-text)]">11:00 AM - 8:00 PM</span>
-              </li>
-              <li className="flex justify-between">
-                <span>Friday</span>
-                <span className="font-medium text-[var(--color-text)]">3:00 PM - 8:00 PM</span>
-              </li>
-              <li className="flex justify-between">
-                <span>Saturday</span>
-                <span className="font-medium text-[var(--color-text)]">11:00 AM - 8:00 PM</span>
-              </li>
-              <li className="flex justify-between text-[var(--color-text-muted)]">
-                <span>Sunday</span>
-                <span>Closed</span>
+              <li className="flex justify-between items-center gap-4">
+                <span>Timing</span>
+                <span className="font-medium text-[var(--color-text)]">
+                  9:00 AM - 6:00 PM
+                </span>
               </li>
             </ul>
             <div className="mt-8 pt-8 border-t border-[var(--color-border)]">
               <p className="text-sm text-[var(--color-text-muted)] mb-4">
                 Note: WhatsApp support is available 7 days a week.
               </p>
-              <a href="https://wa.me/923322510815" target="_blank" rel="noopener noreferrer" className="w-full btn-luxury !bg-[var(--color-whatsapp)] !border-[var(--color-whatsapp)] !text-white hover:!bg-green-700 hover:!border-green-700">
+              <a
+                href="https://wa.me/923322510815"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full btn-luxury !bg-[var(--color-whatsapp)] !border-[var(--color-whatsapp)] !text-white hover:!bg-green-700 hover:!border-green-700"
+              >
                 <MessageCircle size={18} />
                 Message on WhatsApp
               </a>
             </div>
           </div>
-
         </div>
       </div>
     </main>
