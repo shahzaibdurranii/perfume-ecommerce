@@ -28,35 +28,46 @@ export default function AuthenticityGuaranteePage() {
 
         <div className="prose prose-lg max-w-none text-[var(--color-text-secondary)] space-y-8">
           <p className="text-xl text-center font-serif text-[var(--color-text)]">
-            At Premium Perfume Store, we take the purity and authenticity of our fragrances very seriously.
+            At Premium Perfume Store, we take supplier transparency and the
+            authenticity of our fragrance oils seriously.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 !mt-16">
             <div>
-              <h2 className="text-2xl font-serif font-light text-[var(--color-text)] mb-4">Direct Sourcing</h2>
+              <h2 className="text-2xl font-serif font-light text-[var(--color-text)] mb-4">
+                Direct Sourcing
+              </h2>
               <p>
-                The perfume industry is plagued by cheap counterfeits and diluted oils. We bypass the gray market entirely. 
-                Every perfume oil (attar) we stock is sourced directly from internationally recognized, IFRA-compliant fragrance 
-                manufacturing houses located in France, Switzerland, and Turkey (including industry leaders like Givaudan, 
-                Firmenich, and Seluz).
+                We identify the supplier shown on each product page and source
+                fragrance oils through established perfume trade channels.
+                Product names containing TYPE or referencing a designer scent
+                describe an impression or inspired-by composition; they are not
+                claims that the item is an original designer bottle.
               </p>
             </div>
             <div>
-              <h2 className="text-2xl font-serif font-light text-[var(--color-text)] mb-4">No Dilution Policy</h2>
+              <h2 className="text-2xl font-serif font-light text-[var(--color-text)] mb-4">
+                No Dilution Policy
+              </h2>
               <p>
-                A common practice in local markets is to take a good quality oil and dilute it with cheap carrier oils 
-                (like white oil or DPG) to increase profit margins. <strong>We strictly prohibit this.</strong> The oil you 
-                purchase from us is 100% pure, undiluted fragrance concentrate, ensuring maximum longevity and the true 
-                olfactory profile intended by the perfumer.
+                Concentration, carrier materials, and performance can vary by
+                supplier and product. We do not promise a fixed longevity
+                figure; ask us about the exact item, test it on skin where
+                possible, and compare the product code and pack information
+                before buying.
               </p>
             </div>
           </div>
 
           <div className="bg-[var(--color-cream)] p-8 mt-12 border border-[var(--color-border)] text-center">
-            <h3 className="text-xl font-serif text-[var(--color-text)] mb-4">Shop with Confidence</h3>
+            <h3 className="text-xl font-serif text-[var(--color-text)] mb-4">
+              Shop with Confidence
+            </h3>
             <p className="mb-6">
-              When you purchase from Premium Perfume Store—whether online or at our physical shop in Bottle Gali—you are 
-              guaranteed a premium, skin-safe, and authentic fragrance experience.
+              When you purchase from Premium Perfume Store—whether online or at
+              our physical shop in Bottle Gali—you are can ask questions about
+              the supplier, product code, pack, and whether a fragrance is an
+              impression before ordering.
             </p>
             <Link href="/products" className="btn-luxury btn-luxury-dark">
               Explore Our Collection

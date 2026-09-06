@@ -1,20 +1,21 @@
 import ProductGrid from "@/components/ProductGrid";
 import Image from "next/image";
+import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import VisitStoreCTA from "@/components/VisitStoreCTA";
 import { SITE_CONFIG } from "@/lib/seo";
 
 export const metadata = {
-  title: "Unisex Perfumes — Gender-Neutral Fragrances in Karachi",
+  title: "Unisex Perfume Price in Pakistan | Long Lasting Impressions",
   description:
-    "Browse our curated unisex perfume collection at Premium Perfume Store in Bottle Gali, Saddar, Karachi. Authentic gender-neutral fragrance oils for everyone. Order via WhatsApp.",
+    "Browse unisex perfume price in Pakistan, long lasting perfume oils, attar and designer impressions at Premium Perfume Store Bottle Gali Saddar Karachi.",
   alternates: {
     canonical: `${SITE_CONFIG.domain}/unisex`,
   },
   openGraph: {
-    title: "Unisex Perfume Collection | Premium Perfume Store Karachi",
+    title: "Unisex Perfume Impressions & Attar | Karachi",
     description:
-      "Discover versatile, modern unisex fragrances at Bottle Gali, Saddar, Karachi. Authentic perfume oils for everyone.",
+      "Shop gender-neutral perfume oils, clone fragrances and attar for daily wear, gifting and special occasions. Nationwide delivery from Karachi.",
     url: `${SITE_CONFIG.domain}/unisex`,
   },
 };
@@ -68,11 +69,50 @@ export default function UnisexPage() {
           </p>
           <p className="text-[var(--color-text-secondary)] leading-relaxed">
             Visit{" "}
-            <strong className="text-[var(--color-text)]">Premium Perfume Store</strong> in{" "}
-            <strong className="text-[var(--color-text)]">Bottle Gali, Saddar, Karachi</strong> to
-            explore our gender-neutral collection in person, or order via WhatsApp.
+            <strong className="text-[var(--color-text)]">
+              Premium Perfume Store
+            </strong>{" "}
+            in{" "}
+            <strong className="text-[var(--color-text)]">
+              Bottle Gali, Saddar, Karachi
+            </strong>{" "}
+            to explore our gender-neutral collection in person, or order via
+            WhatsApp.
           </p>
         </div>
+      </section>
+
+      <section className="max-w-3xl mx-auto px-6 py-12 text-center">
+        <h2 className="text-2xl font-serif font-light text-[var(--color-text)] mb-4">
+          Unisex Impressions, Clone Oils and Attar
+        </h2>
+        <p className="text-[var(--color-text-secondary)] leading-relaxed">
+          Unisex shoppers can compare fresh, musk, oud, woody and modern
+          fragrance directions without limiting the choice to a men&apos;s or
+          women&apos;s label. The{" "}
+          <Link
+            href="/best-attar-pakistan"
+            className="text-[var(--color-gold)] hover:underline"
+          >
+            best attar in Pakistan guide
+          </Link>{" "}
+          is useful for buyers comparing Arabic oils, oud and musk, while the{" "}
+          <Link
+            href="/original-vs-clone-perfume-pakistan"
+            className="text-[var(--color-gold)] hover:underline"
+          >
+            original vs clone perfume guide
+          </Link>{" "}
+          explains what an impression means before you compare price in
+          Pakistan. For modern designer-style options, browse the{" "}
+          <Link
+            href="/creed-impression-price-pakistan"
+            className="text-[var(--color-gold)] hover:underline"
+          >
+            Creed impression guide
+          </Link>{" "}
+          and check the exact product name, company and pack.
+        </p>
       </section>
     </div>
   );

@@ -29,13 +29,15 @@ const ProductCard = ({ product, priority }) => {
             priority={priority}
           />
         </div>
-        
+
         <div className="p-3 space-y-1.5 flex flex-col flex-1">
-          <span className="text-xs uppercase font-medium text-gray-500">{product.designer}</span>
+          <span className="text-xs uppercase font-medium text-gray-500">
+            {product.designer}
+          </span>
           <h3 className="font-semibold text-gray-900 truncate mt-0.5">
             {product.items}
           </h3>
-          <div className="flex-1"></div> 
+          <div className="flex-1"></div>
         </div>
       </Link>
     </div>
@@ -57,13 +59,16 @@ export default function ProductsPageClient() {
 
   const allCategories = useMemo(() => [], []);
   const allBrands = useMemo(
-    () => [...new Set(allProducts.map((p) => p.designer))].sort(),
-    []
+    () =>
+      [...new Set(allProducts.map((p) => p.designer))]
+        .filter((brand) => typeof brand === "string" && brand.trim())
+        .sort(),
+    [],
   );
   const allSizes = useMemo(() => [], []);
   const allTypes = useMemo(
     () => [...new Set(allProducts.map((p) => p.company))].sort(),
-    []
+    [],
   );
 
   useEffect(() => {
@@ -73,19 +78,19 @@ export default function ProductsPageClient() {
       processedProducts = processedProducts.filter(
         (p) =>
           p.items.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          p.designer.toLowerCase().includes(searchTerm.toLowerCase())
+          p.designer.toLowerCase().includes(searchTerm.toLowerCase()),
       );
     }
 
     if (selectedBrands.length > 0) {
       processedProducts = processedProducts.filter((p) =>
-        selectedBrands.includes(p.designer)
+        selectedBrands.includes(p.designer),
       );
     }
 
     if (selectedTypes.length > 0) {
       processedProducts = processedProducts.filter((p) =>
-        selectedTypes.includes(p.company)
+        selectedTypes.includes(p.company),
       );
     }
 
@@ -134,7 +139,7 @@ export default function ProductsPageClient() {
     setters[filterType]((prev) =>
       prev.includes(value)
         ? prev.filter((item) => item !== value)
-        : [...prev, value]
+        : [...prev, value],
     );
   };
 
@@ -202,7 +207,8 @@ export default function ProductsPageClient() {
           All Perfumes — 325+ Authentic Fragrances
         </h1>
         <p className="text-lg text-gray-600 mt-2">
-          Browse our complete collection of authentic perfume oils, attar, and branded fragrances. Available at Bottle Gali, Saddar, Karachi.
+          Browse our complete collection of authentic perfume oils, attar, and
+          branded fragrances. Available at Bottle Gali, Saddar, Karachi.
         </p>
       </div>
 
@@ -258,9 +264,10 @@ export default function ProductsPageClient() {
               <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
             </div>
           </div>
-          
+
           <div className="text-sm text-gray-600 mb-4">
-            Showing {paginatedProducts.length} of {filteredProducts.length} products (Page {currentPage} of {totalPages})
+            Showing {paginatedProducts.length} of {filteredProducts.length}{" "}
+            products (Page {currentPage} of {totalPages})
           </div>
 
           {paginatedProducts.length > 0 ? (
@@ -288,7 +295,7 @@ export default function ProductsPageClient() {
               </button>
             </div>
           )}
-          
+
           {totalPages > 1 && (
             <div className="flex justify-center items-center gap-3 mt-8">
               <button

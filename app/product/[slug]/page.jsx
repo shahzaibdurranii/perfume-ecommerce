@@ -5,6 +5,7 @@ import {
   SITE_CONFIG,
   generateProductSchema,
   generateBreadcrumbSchema,
+  generateFAQSchema,
 } from "@/lib/seo";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
@@ -77,12 +78,34 @@ export default async function ProductDetailPage({ params }) {
     { name: product.items },
   ];
 
+  const productFaqs = [
+    {
+      question: `Is ${product.items} an original/authentic fragrance?`,
+      answer: `${product.items} is a genuine perfume oil supplied by ${product.company}. If the name includes TYPE or refers to a designer fragrance, it should be understood as an impression or inspired-by composition rather than an original designer bottle. We can explain the scent profile and let you test it in store before purchase.`,
+    },
+    {
+      question: "How can I order this perfume?",
+      answer:
+        "You can order via WhatsApp by clicking the green 'Order on WhatsApp' button above. Alternatively, visit our shop at Bottle Gali, Saddar, Karachi to test and purchase in person.",
+    },
+    {
+      question: "Do you deliver across Pakistan?",
+      answer:
+        "Yes, we offer nationwide delivery across Pakistan via reliable courier services. Standard delivery takes 2-3 business days within Karachi and 3-5 business days to other cities.",
+    },
+    {
+      question: "What is the return policy?",
+      answer:
+        "We accept returns within 3 days of delivery if the product is unused and in its original packaging. Contact us on WhatsApp for return requests.",
+    },
+  ];
+
   // Find related products (same designer or company)
   const relatedProducts = products
     .filter(
       (p) =>
         p.slug !== product.slug &&
-        (p.designer === product.designer || p.company === product.company)
+        (p.designer === product.designer || p.company === product.company),
     )
     .slice(0, 6);
 
@@ -95,14 +118,23 @@ export default async function ProductDetailPage({ params }) {
           __html: JSON.stringify(productSchema),
         }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(generateBreadcrumbSchema(breadcrumbItems)),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(generateFAQSchema(productFaqs)),
+        }}
+      />
 
       <Breadcrumbs items={breadcrumbItems} />
 
       {/* Pass product + related products to client component */}
-      <ProductPageClient
-        product={product}
-        relatedProducts={relatedProducts}
-      />
+      <ProductPageClient product={product} relatedProducts={relatedProducts} />
     </>
   );
 }

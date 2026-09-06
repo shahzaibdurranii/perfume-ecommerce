@@ -61,12 +61,15 @@ export default function ProductGrid({ defaultCategory }) {
   const itemsPerPage = 20;
 
   const allBrands = useMemo(
-    () => [...new Set(initialProducts.map((p) => p.designer))].sort(),
-    [initialProducts]
+    () =>
+      [...new Set(initialProducts.map((p) => p.designer))]
+        .filter((brand) => typeof brand === "string" && brand.trim())
+        .sort(),
+    [initialProducts],
   );
   const allTypes = useMemo(
     () => [...new Set(initialProducts.map((p) => p.company))].sort(),
-    [initialProducts]
+    [initialProducts],
   );
 
   useEffect(() => {
@@ -76,19 +79,19 @@ export default function ProductGrid({ defaultCategory }) {
       processedProducts = processedProducts.filter(
         (p) =>
           p.items.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          p.designer.toLowerCase().includes(searchTerm.toLowerCase())
+          p.designer.toLowerCase().includes(searchTerm.toLowerCase()),
       );
     }
 
     if (selectedBrands.length > 0) {
       processedProducts = processedProducts.filter((p) =>
-        selectedBrands.includes(p.designer)
+        selectedBrands.includes(p.designer),
       );
     }
 
     if (selectedTypes.length > 0) {
       processedProducts = processedProducts.filter((p) =>
-        selectedTypes.includes(p.company)
+        selectedTypes.includes(p.company),
       );
     }
 
@@ -128,7 +131,7 @@ export default function ProductGrid({ defaultCategory }) {
     setters[filterType]((prev) =>
       prev.includes(value)
         ? prev.filter((item) => item !== value)
-        : [...prev, value]
+        : [...prev, value],
     );
   };
 
@@ -165,7 +168,9 @@ export default function ProductGrid({ defaultCategory }) {
                 onChange={() => handleCheckboxChange("brands", brand)}
                 className="rounded-none border-[var(--color-border)] text-[var(--color-gold)] focus:ring-[var(--color-gold)]"
               />
-              <span className="text-[var(--color-text-secondary)]">{brand}</span>
+              <span className="text-[var(--color-text-secondary)]">
+                {brand}
+              </span>
             </label>
           ))}
         </div>
@@ -256,8 +261,8 @@ export default function ProductGrid({ defaultCategory }) {
           </div>
 
           <div className="text-xs text-[var(--color-text-muted)] mb-4 tracking-wide">
-            Showing {paginatedProducts.length} of {filteredProducts.length} products
-            &middot; Page {currentPage} of {totalPages}
+            Showing {paginatedProducts.length} of {filteredProducts.length}{" "}
+            products &middot; Page {currentPage} of {totalPages}
           </div>
 
           {paginatedProducts.length > 0 ? (
@@ -272,8 +277,13 @@ export default function ProductGrid({ defaultCategory }) {
             </div>
           ) : (
             <div className="text-center py-20">
-              <LayoutGrid size={48} className="mx-auto text-[var(--color-border)] mb-4" />
-              <h3 className="text-lg font-serif text-[var(--color-text)]">No Products Found</h3>
+              <LayoutGrid
+                size={48}
+                className="mx-auto text-[var(--color-border)] mb-4"
+              />
+              <h3 className="text-lg font-serif text-[var(--color-text)]">
+                No Products Found
+              </h3>
               <p className="text-[var(--color-text-muted)] mt-2 text-sm">
                 Try adjusting your search or filters.
               </p>
@@ -323,8 +333,13 @@ export default function ProductGrid({ defaultCategory }) {
           ${mobileFilterOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
         <div className="flex justify-between items-center p-5 border-b border-[var(--color-border)]">
-          <h2 className="text-sm font-semibold tracking-[0.15em] uppercase">Filters</h2>
-          <X className="cursor-pointer text-[var(--color-text-muted)]" onClick={() => setMobileFilterOpen(false)} />
+          <h2 className="text-sm font-semibold tracking-[0.15em] uppercase">
+            Filters
+          </h2>
+          <X
+            className="cursor-pointer text-[var(--color-text-muted)]"
+            onClick={() => setMobileFilterOpen(false)}
+          />
         </div>
         <div className="flex-1 overflow-y-auto p-6">
           <FilterSidebar />

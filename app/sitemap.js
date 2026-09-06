@@ -109,25 +109,106 @@ export default function sitemap() {
       changeFrequency: "monthly",
       priority: 0.6,
     },
+    {
+      url: `${baseUrl}/best-lattafa-perfume-pakistan`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/best-rasasi-perfume-price-pakistan`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/long-lasting-perfume-men-pakistan`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/long-lasting-perfume-women-pakistan`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/chanel-impression-clone-pakistan`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/creed-impression-price-pakistan`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/original-vs-clone-perfume-pakistan`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/best-attar-pakistan`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
   ];
 
   // Blog posts with their actual published dates
   const blogPosts = [
-    { slug: "best-perfumes-for-men-in-pakistan", date: "2026-07-15T00:00:00.000Z" },
-    { slug: "best-perfumes-for-women-in-pakistan", date: "2026-07-20T00:00:00.000Z" },
-    { slug: "how-to-choose-authentic-perfume-in-karachi", date: "2026-08-01T00:00:00.000Z" },
-    { slug: "difference-between-attar-and-perfume", date: "2026-07-25T00:00:00.000Z" },
-    { slug: "top-fragrance-notes-and-what-they-mean", date: "2026-07-28T00:00:00.000Z" },
-    { slug: "why-bottle-gali-is-famous-for-perfumes", date: "2026-08-05T00:00:00.000Z" },
-    { slug: "dior-vs-chanel-perfumes-pakistan", date: "2026-08-01T00:00:00.000Z" },
+    {
+      slug: "best-perfumes-for-men-in-pakistan",
+      date: "2026-07-15T00:00:00.000Z",
+    },
+    {
+      slug: "best-perfumes-for-women-in-pakistan",
+      date: "2026-07-20T00:00:00.000Z",
+    },
+    {
+      slug: "how-to-choose-authentic-perfume-in-karachi",
+      date: "2026-08-01T00:00:00.000Z",
+    },
+    {
+      slug: "difference-between-attar-and-perfume",
+      date: "2026-07-25T00:00:00.000Z",
+    },
+    {
+      slug: "top-fragrance-notes-and-what-they-mean",
+      date: "2026-07-28T00:00:00.000Z",
+    },
+    {
+      slug: "why-bottle-gali-is-famous-for-perfumes",
+      date: "2026-08-05T00:00:00.000Z",
+    },
+    {
+      slug: "dior-vs-chanel-perfumes-pakistan",
+      date: "2026-08-01T00:00:00.000Z",
+    },
     { slug: "creed-vs-tom-ford-comparison", date: "2026-08-01T00:00:00.000Z" },
-    { slug: "attar-vs-branded-perfume-which-to-buy", date: "2026-07-20T00:00:00.000Z" },
-    { slug: "best-long-lasting-perfumes-karachi", date: "2026-08-04T00:00:00.000Z" },
+    {
+      slug: "attar-vs-branded-perfume-which-to-buy",
+      date: "2026-07-20T00:00:00.000Z",
+    },
+    {
+      slug: "best-long-lasting-perfumes-karachi",
+      date: "2026-08-04T00:00:00.000Z",
+    },
     { slug: "mens-vs-womens-perfume-notes", date: "2026-08-04T00:00:00.000Z" },
     { slug: "budget-vs-luxury-perfume-oils", date: "2026-08-04T00:00:00.000Z" },
-    { slug: "best-designer-perfume-alternatives-karachi", date: "2026-08-04T00:00:00.000Z" },
+    {
+      slug: "best-designer-perfume-alternatives-karachi",
+      date: "2026-08-04T00:00:00.000Z",
+    },
     { slug: "how-to-apply-perfume-properly", date: "2026-08-04T00:00:00.000Z" },
-    { slug: "how-to-store-perfume-karachi-climate", date: "2026-08-04T00:00:00.000Z" },
+    {
+      slug: "how-to-store-perfume-karachi-climate",
+      date: "2026-08-04T00:00:00.000Z",
+    },
     { slug: "summer-winter-fragrance-notes", date: "2026-08-04T00:00:00.000Z" },
   ];
 
@@ -146,7 +227,9 @@ export default function sitemap() {
     priority: 0.7,
   }));
 
-  const uniqueDesigners = [...new Set(products.map((p) => p.designer).filter(Boolean))];
+  const uniqueDesigners = [
+    ...new Set(products.map((p) => p.designer).filter(Boolean)),
+  ];
   const brandPages = uniqueDesigners.map((designer) => ({
     url: `${baseUrl}/brands/${slugify(designer)}`,
     lastModified: now,

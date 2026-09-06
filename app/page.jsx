@@ -10,18 +10,16 @@ import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/seo";
 
 export const metadata = {
-  title:
-    "Premium Perfume Store | Buy Authentic Perfumes & Attar in Bottle Gali, Saddar, Karachi",
+  title: "Perfume Price in Pakistan | Original & Impression Perfumes Karachi",
   description:
-    "Shop 325+ authentic perfume oils, attar & branded fragrances at Premium Perfume Store in Bottle Gali, Saddar, Karachi. Original scents from Dior, Chanel, Versace, Lattafa & more. Order via WhatsApp or visit our shop.",
+    "Check perfume price in Pakistan for original-style scents, impressions, clone perfumes and attar at Premium Perfume Store, Bottle Gali Saddar Karachi. Buy for men, women and unisex wear via WhatsApp.",
   alternates: {
     canonical: SITE_CONFIG.domain,
   },
   openGraph: {
-    title:
-      "Premium Perfume Store — Authentic Perfumes in Bottle Gali, Saddar, Karachi",
+    title: "Perfume Price in Pakistan | Premium Perfume Store Karachi",
     description:
-      "Karachi's most trusted perfume shop with 325+ original fragrances. Located in the famous Bottle Gali, Saddar. Men's, women's & unisex collections available.",
+      "Compare original-style perfume oils, impressions, clone fragrances and attar for men and women in Karachi. Visit Bottle Gali Saddar or order across Pakistan.",
     url: SITE_CONFIG.domain,
     type: "website",
   },
@@ -49,28 +47,119 @@ export default function Home() {
         <p className="text-[var(--color-text-secondary)] max-w-2xl mx-auto leading-relaxed">
           Your trusted destination for original perfume oils, attar, and branded
           fragrances in{" "}
-          <strong className="text-[var(--color-text)]">Bottle Gali, Saddar, Karachi</strong>.
-          Browse our curated collection of over 325 premium scents from
+          <strong className="text-[var(--color-text)]">
+            Bottle Gali, Saddar, Karachi
+          </strong>
+          . Browse our curated collection of over 325 premium scents from
           world-renowned designers including Dior, Chanel, Versace, Tom Ford,
           and many more. Whether you&apos;re looking for a{" "}
-          <Link href="/mens" className="text-[var(--color-gold)] hover:underline">
+          <Link
+            href="/mens"
+            className="text-[var(--color-gold)] hover:underline"
+          >
             bold men&apos;s fragrance
           </Link>
           , an{" "}
-          <Link href="/womens" className="text-[var(--color-gold)] hover:underline">
+          <Link
+            href="/womens"
+            className="text-[var(--color-gold)] hover:underline"
+          >
             elegant women&apos;s perfume
           </Link>
           , or a{" "}
-          <Link href="/unisex" className="text-[var(--color-gold)] hover:underline">
+          <Link
+            href="/unisex"
+            className="text-[var(--color-gold)] hover:underline"
+          >
             versatile unisex scent
           </Link>
           , we have something for every taste and occasion.
         </p>
       </section>
 
+      <section className="max-w-4xl mx-auto px-6 pb-14 text-center">
+        <h2 className="text-2xl font-serif font-light text-[var(--color-text)] mb-4">
+          Find the Right Perfume Price in Pakistan
+        </h2>
+        <p className="text-[var(--color-text-secondary)] leading-relaxed">
+          If you are comparing the best Lattafa perfume in Pakistan, start with
+          our{" "}
+          <Link
+            href="/best-lattafa-perfume-pakistan"
+            className="text-[var(--color-gold)] hover:underline"
+          >
+            Lattafa perfume guide
+          </Link>{" "}
+          for oud, sweet and long-lasting options. Our{" "}
+          <Link
+            href="/best-rasasi-perfume-price-pakistan"
+            className="text-[var(--color-gold)] hover:underline"
+          >
+            Rasasi price guide
+          </Link>{" "}
+          helps compare fresh, Arabic and oud-style scents. Men looking for a
+          long lasting perfume can compare the{" "}
+          <Link
+            href="/long-lasting-perfume-men-pakistan"
+            className="text-[var(--color-gold)] hover:underline"
+          >
+            men&apos;s perfume collection
+          </Link>
+          , while women can browse the{" "}
+          <Link
+            href="/long-lasting-perfume-women-pakistan"
+            className="text-[var(--color-gold)] hover:underline"
+          >
+            long-lasting women&apos;s perfume guide
+          </Link>
+          .
+        </p>
+        <p className="text-[var(--color-text-secondary)] leading-relaxed mt-4">
+          For shoppers searching for a Chanel or Creed impression price in
+          Pakistan, explore our{" "}
+          <Link
+            href="/chanel-impression-clone-pakistan"
+            className="text-[var(--color-gold)] hover:underline"
+          >
+            Chanel impression guide
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/creed-impression-price-pakistan"
+            className="text-[var(--color-gold)] hover:underline"
+          >
+            Creed impression guide
+          </Link>
+          . If you are unsure whether to buy an original bottle or a clone, read
+          the{" "}
+          <Link
+            href="/original-vs-clone-perfume-pakistan"
+            className="text-[var(--color-gold)] hover:underline"
+          >
+            original vs impression perfume guide
+          </Link>
+          . Traditional oud, musk and floral buyers can also compare the{" "}
+          <Link
+            href="/best-attar-pakistan"
+            className="text-[var(--color-gold)] hover:underline"
+          >
+            best attar in Pakistan
+          </Link>{" "}
+          before ordering.
+        </p>
+      </section>
+
       <PerfumeSection title="Men's Perfumes" items={menPerfumes} href="/mens" />
-      <PerfumeSection title="Women's Perfumes" items={womenPerfumes} href="/womens" />
-      <PerfumeSection title="Unisex Perfumes" items={unisexPerfumes} href="/unisex" />
+      <PerfumeSection
+        title="Women's Perfumes"
+        items={womenPerfumes}
+        href="/womens"
+      />
+      <PerfumeSection
+        title="Unisex Perfumes"
+        items={unisexPerfumes}
+        href="/unisex"
+      />
 
       <PromoBanner />
       <WhyChooseUs />
