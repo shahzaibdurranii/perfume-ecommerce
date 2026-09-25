@@ -1,8 +1,10 @@
+import { Suspense } from "react";
 import { Inter, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import StickyWhatsApp from "@/components/StickyWhatsApp";
+import StoreLayoutWrapper from "@/components/StoreLayoutWrapper";
+import { CartProvider } from "@/components/CartProvider";
+import TopProgressBar from "@/components/TopProgressBar";
+import { getStoreSettingsAction } from "@/app/actions/settings.actions";
 import { SITE_CONFIG, generateOrganizationSchema, generateWebSiteSchema } from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -19,7 +21,7 @@ export const metadata = {
     template: "%s | Premium Perfume Store Karachi",
   },
   description:
-    "Buy authentic perfumes, attar & branded fragrances at Premium Perfume Store in Bottle Gali, Saddar, Karachi. 325+ original perfume oils from top designers — Dior, Versace, Chanel & more. Order via WhatsApp or visit our shop.",
+    "Buy authentic perfumes, attar & branded fragrances at Premium Perfume Store in Bottle Gali, Saddar, Karachi. Original perfume oils, custom glass bottles, and packaging. Order via WhatsApp or online with nationwide Cash on Delivery.",
   keywords: [
     "perfume shop Karachi",
     "perfume Bottle Gali",
@@ -52,7 +54,7 @@ export const metadata = {
     siteName: "Premium Perfume Store",
     title: "Premium Perfume Store | Authentic Perfumes & Attar in Karachi",
     description:
-      "Karachi's trusted destination for 325+ authentic perfume oils & attar. Located in Bottle Gali, Saddar. Shop branded fragrances from Dior, Versace, Chanel & more.",
+      "Karachi's trusted destination for authentic perfume oils & attar. Located in Bottle Gali, Saddar. Shop branded fragrances, packaging, and custom bottles.",
     images: [
       {
         url: "/images/premium-perfumes.JPG",
@@ -66,7 +68,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Premium Perfume Store | Authentic Perfumes in Karachi",
     description:
-      "325+ authentic perfume oils & attar at Bottle Gali, Saddar, Karachi. Order via WhatsApp or visit our store.",
+      "Authentic perfume oils, bottles & attar at Bottle Gali, Saddar, Karachi. Order online or visit our store.",
     images: ["/images/premium-perfumes.JPG"],
   },
   robots: {
@@ -86,8 +88,15 @@ export const metadata = {
   category: "Shopping",
 };
 
-export default function RootLayout({ children }) {
-  const organizationSchema = generateOrganizationSchema();
+export default async function RootLayout({ children }) {
+  let settings = null;
+  try {
+    settings = await getStoreSettingsAction();
+  } catch {
+    // Graceful fallback if database is unreachable
+  }
+
+  const organizationSchema = generateOrganizationSchema(settings);
   const websiteSchema = generateWebSiteSchema();
 
   return (
@@ -116,10 +125,12 @@ export default function RootLayout({ children }) {
       <body
         className={`${inter.variable} ${cormorant.variable} font-sans antialiased`}
       >
-        <Navbar />
-        <main className="min-h-screen pt-[72px] md:pt-[76px]">{children}</main>
-        <Footer />
-        <StickyWhatsApp />
+        <Suspense fallback={null}>
+          <TopProgressBar />
+        </Suspense>
+        <CartProvider>
+          <StoreLayoutWrapper initialSettings={settings}>{children}</StoreLayoutWrapper>
+        </CartProvider>
       </body>
     </html>
   );

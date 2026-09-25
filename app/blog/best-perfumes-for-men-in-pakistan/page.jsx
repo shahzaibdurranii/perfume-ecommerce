@@ -58,7 +58,7 @@ export default function BestMensPerfumes() {
         is a fresh, spicy, and woody scent that works beautifully in
         Pakistan&apos;s climate. Its bergamot and pepper opening makes it perfect
         for both office wear and evening events. Available in our{" "}
-        <Link href="/mens">men&apos;s collection</Link>.
+        <Link href="/products">products collection</Link>.
       </p>
 
       <h3>2. Bleu de Chanel Type</h3>

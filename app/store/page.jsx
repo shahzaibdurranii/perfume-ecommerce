@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { MapPin, Clock, MessageCircle, Phone } from "lucide-react";
+import { MapPin, Clock, Phone } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/seo";
+import { getStoreSettingsAction } from "@/app/actions/settings.actions";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Visit Our Store in Bottle Gali | Premium Perfume Store Karachi",
@@ -12,15 +15,23 @@ export const metadata = {
   },
 };
 
-export default function StorePage() {
+export default async function StorePage() {
   const breadcrumbItems = [{ name: "Home", href: "/" }, { name: "Our Store" }];
+
+  let settings = null;
+  try {
+    settings = await getStoreSettingsAction();
+  } catch {}
+
+  const address = settings?.address || "Shop No 12, Narain wal ji street, Lawyers chamber, Bottle Gali, Seari Quarters, Karachi, 74200, Pakistan";
+  const storeName = settings?.storeName || "Premium Perfume Store";
 
   return (
     <main className="bg-[var(--color-ivory)]">
       <section className="relative h-[40vh] min-h-[300px] flex items-center justify-center text-center text-white bg-[var(--color-charcoal)]">
         <Image
-          src="/images/premium-perfumes.JPG" // Reusing image
-          alt="Premium Perfume Store located in Bottle Gali, Saddar, Karachi"
+          src="/images/premium-perfumes.JPG"
+          alt={`${storeName} located in Bottle Gali, Saddar, Karachi`}
           fill
           className="z-0 opacity-30 object-cover"
           priority
@@ -60,14 +71,10 @@ export default function StorePage() {
                 <MapPin className="text-[var(--color-gold)]" size={20} />
                 Location
               </h3>
-              <p className="text-[var(--color-text-secondary)] mb-6">
-                <strong>Premium Perfume Store</strong>
+              <p className="text-[var(--color-text-secondary)] mb-6 whitespace-pre-line leading-relaxed">
+                <strong>{storeName}</strong>
                 <br />
-                Shop No 12, Narain wal ji street,
-                <br />
-                Lawyers chamber, Bottle Gali, Seari Quarters,
-                <br />
-                Karachi, 74200, Pakistan
+                {address}
               </p>
 
               <div className="flex flex-col gap-3">
@@ -108,8 +115,7 @@ export default function StorePage() {
               allowFullScreen=""
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Premium Perfume Store Location Map"
-            ></iframe>
+            />
           </div>
         </div>
       </div>

@@ -167,7 +167,7 @@ export const seoLandingPages = {
     description:
       "Find a long lasting perfume for men in Pakistan, including oud, fresh, woody and designer impressions. Compare real product options and order from Karachi.",
     relatedLinks: [
-      { label: "men's collection", href: "/mens" },
+      { label: "all perfumes & oils", href: "/products" },
       { label: "Rasasi perfume options", href: "/brands/rasasi" },
     ],
     intro: [
@@ -244,7 +244,7 @@ export const seoLandingPages = {
     description:
       "Shop long lasting perfume for women in Pakistan, including floral, fruity, sweet and designer impressions. Compare actual perfume oils and order from Karachi.",
     relatedLinks: [
-      { label: "women's collection", href: "/womens" },
+      { label: "all perfumes & oils", href: "/products" },
       { label: "Chanel perfume options", href: "/brands/chanel" },
     ],
     intro: [

@@ -75,7 +75,7 @@ export default function MensVsWomensNotesPage() {
           <p>
             The line between men's and women's fragrances is increasingly blurred. Niche perfume houses were the first to 
             reject gender labels, focusing instead on the art of the scent itself. Ingredients like oud, citrus, and musk 
-            are universally loved and form the basis of our popular <Link href="/unisex" className="text-[var(--color-gold)] hover:underline">Unisex Collection</Link>.
+            are universally loved and form the basis of our popular <Link href="/products" className="text-[var(--color-gold)] hover:underline">Fragrance Collection</Link>.
           </p>
           <p>
             A woman can confidently wear a woody, spicy scent, just as a man can pull off a sophisticated rose-based fragrance. 
@@ -84,11 +84,11 @@ export default function MensVsWomensNotesPage() {
 
           <div className="bg-[var(--color-cream)] p-6 mt-8 border border-[var(--color-border)]">
             <h3 className="text-xl font-serif text-[var(--color-text)] mb-3">Explore Our Collections</h3>
-            <p className="mb-4">Whether you prefer traditional profiles or want to explore gender-neutral scents, we have over 325 authentic perfume oils.</p>
-            <div className="flex gap-4">
-              <Link href="/mens" className="text-[var(--color-gold)] hover:underline">Shop Men's</Link>
-              <Link href="/womens" className="text-[var(--color-gold)] hover:underline">Shop Women's</Link>
-              <Link href="/unisex" className="text-[var(--color-gold)] hover:underline">Shop Unisex</Link>
+            <p className="mb-4">Whether you prefer traditional profiles or want to explore gender-neutral scents, we have authentic artisanal perfume oils.</p>
+            <div className="flex flex-wrap gap-4 text-sm font-medium">
+              <Link href="/products" className="text-[var(--color-gold)] hover:underline">Explore All Products &rarr;</Link>
+              <Link href="/brands" className="text-[var(--color-gold)] hover:underline">Shop by Brand</Link>
+              <Link href="/store" className="text-[var(--color-gold)] hover:underline">Visit Store</Link>
             </div>
           </div>
         </div>

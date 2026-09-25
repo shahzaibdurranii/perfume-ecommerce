@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import ProductGrid from "@/components/ProductGrid";
+import VisitStoreCTA from "@/components/VisitStoreCTA";
 import { SITE_CONFIG } from "@/lib/seo";
 
 export const metadata = {
@@ -21,7 +21,7 @@ export default function GiftPerfumesPage() {
     <main>
       <section className="relative h-[45vh] min-h-[350px] flex items-center justify-center text-center text-white bg-[var(--color-charcoal)]">
         <Image
-          src="/images/unisex.jpg" // Reusing an image
+          src="/images/unisex.jpg"
           alt="Luxury Perfume Gifts in Karachi"
           fill
           className="z-0 opacity-40 object-cover"
@@ -47,17 +47,30 @@ export default function GiftPerfumesPage() {
       <section className="max-w-4xl mx-auto px-6 py-12 text-center">
         <p className="text-[var(--color-text-secondary)] leading-relaxed mb-6">
           A fine fragrance is one of the most intimate and memorable gifts you can give. 
-          Whether it's for a wedding, an anniversary, Eid, or a birthday, our collection of 
+          Whether it&apos;s for a wedding, an anniversary, Eid, or a birthday, our collection of 
           authentic designer-inspired perfume oils offers a luxurious experience. 
         </p>
-        <p className="text-[var(--color-text-secondary)] leading-relaxed">
-          Not sure what to choose? We recommend exploring our <Link href="/unisex" className="text-[var(--color-gold)] hover:underline">Unisex Collection</Link> for 
-          versatile crowd-pleasers, or sticking to legendary classics from our <Link href="/mens" className="text-[var(--color-gold)] hover:underline">Men's</Link> and <Link href="/womens" className="text-[var(--color-gold)] hover:underline">Women's</Link> collections.
+        <p className="text-[var(--color-text-secondary)] leading-relaxed mb-8">
+          Not sure what to choose? We recommend exploring our complete collection of crowd-pleasers, or selecting celebrated designer impressions and concentrated attars from Bottle Gali, Karachi.
         </p>
+
+        <div className="flex flex-wrap items-center justify-center gap-4">
+          <Link
+            href="/products"
+            className="btn-luxury btn-luxury-gold shadow-md"
+          >
+            Explore All Gift Fragrances &rarr;
+          </Link>
+          <Link
+            href="/brands"
+            className="btn-luxury btn-luxury-outline"
+          >
+            Browse by Brand
+          </Link>
+        </div>
       </section>
 
-      <ProductGrid />
-
+      <VisitStoreCTA />
     </main>
   );
 }

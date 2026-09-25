@@ -1,24 +1,29 @@
 import Link from "next/link";
 import Image from "next/image";
 
-export default function Footer() {
+export default function Footer({ initialSettings = null }) {
+  const whatsappNum = initialSettings?.whatsappNumber || "923322510815";
+  const addressText = initialSettings?.address || "Shop No 12, Narain wal ji street, Lawyers chamber, Bottle Gali, Seari Quarters, Karachi, 74200, Pakistan";
+  const storeTitle = initialSettings?.storeName || "Premium Perfume Store";
+
   const quickLinks = [
     { label: "Home", href: "/" },
     { label: "All Products", href: "/products" },
-    { label: "Men's Perfumes", href: "/mens" },
-    { label: "Women's Perfumes", href: "/womens" },
-    { label: "Unisex Perfumes", href: "/unisex" },
+    { label: "New Arrivals", href: "/new-arrivals" },
+    { label: "Shop by Brand", href: "/brands" },
+    { label: "Visit Our Store", href: "/store" },
+    { label: "Track Your Order", href: "/track-order" },
     { label: "About Us", href: "/about" },
     { label: "Contact", href: "/contact" },
   ];
 
   const resourceLinks = [
-    { label: "Visit Our Store", href: "/store" },
     { label: "Perfume Blog", href: "/blog" },
     { label: "FAQ", href: "/faq" },
     { label: "Authenticity Guarantee", href: "/authenticity-guarantee" },
     { label: "Delivery Information", href: "/delivery-information" },
-    { label: "Gift Perfumes", href: "/gift-perfumes" },
+    { label: "Refund & Exchange Policy", href: "/refund-policy" },
+    { label: "Bottle Gali Heritage", href: "/blog/why-bottle-gali-is-famous-for-perfumes" },
   ];
 
   const guideLinks = [
@@ -41,7 +46,7 @@ export default function Footer() {
             </p>
           </div>
           <a
-            href="https://wa.me/923322510815"
+            href={`https://wa.me/${whatsappNum}`}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-luxury !bg-[var(--color-whatsapp)] !border-[var(--color-whatsapp)] !text-white hover:!bg-green-700 hover:!border-green-700 shrink-0"
@@ -59,7 +64,7 @@ export default function Footer() {
             <Link href="/" className="inline-block mb-4">
               <Image
                 src="/images/textonlylogo.png"
-                alt="Premium Perfume Store"
+                alt={storeTitle}
                 width={160}
                 height={64}
                 className="w-auto h-16"
@@ -69,10 +74,8 @@ export default function Footer() {
               Karachi&apos;s trusted destination for 325+ authentic perfume oils
               &amp; attar. Located in Bottle Gali, Saddar.
             </p>
-            <p className="text-xs text-gray-500">
-              Shop No 12, Narain wal ji street,<br />
-              Lawyers chamber, Bottle Gali, Seari Quarters,<br />
-              Karachi, 74200, Pakistan
+            <p className="text-xs text-gray-500 whitespace-pre-line leading-relaxed">
+              {addressText}
             </p>
             <div className="flex items-center gap-4 mt-5">
               <a
@@ -86,7 +89,7 @@ export default function Footer() {
               </a>
               <span className="text-gray-700">·</span>
               <a
-                href="https://wa.me/923322510815"
+                href={`https://wa.me/${whatsappNum}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-500 hover:text-[var(--color-gold)] transition-colors text-sm"

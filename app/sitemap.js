@@ -1,11 +1,12 @@
-import { products } from "@/data/products";
-import { slugify } from "@/lib/utils";
+import { prisma } from "@/lib/prisma";
 
-export default function sitemap() {
-  const baseUrl = "https://www.premiumperfumestore.com";
+export const dynamic = "force-dynamic";
+
+export default async function sitemap() {
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.premiumperfumestore.com";
   const now = new Date().toISOString();
 
-  // Static pages
+  // Static informational and landing pages
   const staticPages = [
     {
       url: baseUrl,
@@ -20,22 +21,10 @@ export default function sitemap() {
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/mens`,
+      url: `${baseUrl}/new-arrivals`,
       lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/womens`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/unisex`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.8,
+      changeFrequency: "daily",
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/brands`,
@@ -110,6 +99,12 @@ export default function sitemap() {
       priority: 0.6,
     },
     {
+      url: `${baseUrl}/refund-policy`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: `${baseUrl}/best-lattafa-perfume-pakistan`,
       lastModified: now,
       changeFrequency: "weekly",
@@ -159,8 +154,8 @@ export default function sitemap() {
     },
   ];
 
-  // Blog posts with their actual published dates
-  const blogPosts = [
+  // Preserved static guide blog posts
+  const staticBlogPosts = [
     {
       slug: "best-perfumes-for-men-in-pakistan",
       date: "2026-07-15T00:00:00.000Z",
@@ -212,30 +207,87 @@ export default function sitemap() {
     { slug: "summer-winter-fragrance-notes", date: "2026-08-04T00:00:00.000Z" },
   ];
 
-  const blogPages = blogPosts.map((post) => ({
+  const staticBlogPages = staticBlogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: post.date,
     changeFrequency: "monthly",
     priority: 0.6,
   }));
 
-  // Dynamic product pages
-  const productPages = products.map((product) => ({
-    url: `${baseUrl}/product/${product.slug}`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.7,
-  }));
+  // Dynamic entities from Prisma database
+  let dynamicCategoryPages = [];
+  let dynamicProductPages = [];
+  let dynamicBrandPages = [];
+  let dynamicBlogPages = [];
 
-  const uniqueDesigners = [
-    ...new Set(products.map((p) => p.designer).filter(Boolean)),
+  try {
+    const [categories, products, brands, blogPosts] = await Promise.all([
+      prisma.category.findMany({
+        where: { isActive: true },
+        select: { slug: true, updatedAt: true },
+      }),
+      prisma.product.findMany({
+        where: { status: "PUBLISHED", isActive: true },
+        select: { slug: true, updatedAt: true },
+      }),
+      prisma.brand.findMany({
+        where: { isActive: true },
+        select: { slug: true, updatedAt: true },
+      }),
+      prisma.blogPost.findMany({
+        where: { status: "PUBLISHED" },
+        select: { slug: true, updatedAt: true, publishedAt: true },
+      }),
+    ]);
+
+    dynamicCategoryPages = categories.map((cat) => ({
+      url: `${baseUrl}/categories/${cat.slug}`,
+      lastModified: cat.updatedAt ? new Date(cat.updatedAt).toISOString() : now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    }));
+
+    dynamicProductPages = products.map((prod) => ({
+      url: `${baseUrl}/product/${prod.slug}`,
+      lastModified: prod.updatedAt ? new Date(prod.updatedAt).toISOString() : now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    }));
+
+    dynamicBrandPages = brands.map((brand) => ({
+      url: `${baseUrl}/brands/${brand.slug}`,
+      lastModified: brand.updatedAt ? new Date(brand.updatedAt).toISOString() : now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    }));
+
+    dynamicBlogPages = blogPosts.map((post) => ({
+      url: `${baseUrl}/blog/${post.slug}`,
+      lastModified: post.updatedAt
+        ? new Date(post.updatedAt).toISOString()
+        : post.publishedAt
+        ? new Date(post.publishedAt).toISOString()
+        : now,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    }));
+  } catch (error) {
+    console.error("Failed to generate dynamic sitemap entries from Prisma:", error);
+  }
+
+  // Deduplicate by URL
+  const allPages = [
+    ...staticPages,
+    ...staticBlogPages,
+    ...dynamicCategoryPages,
+    ...dynamicBrandPages,
+    ...dynamicProductPages,
+    ...dynamicBlogPages,
   ];
-  const brandPages = uniqueDesigners.map((designer) => ({
-    url: `${baseUrl}/brands/${slugify(designer)}`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
 
-  return [...staticPages, ...blogPages, ...productPages, ...brandPages];
+  const uniquePages = Array.from(
+    new Map(allPages.map((item) => [item.url, item])).values()
+  );
+
+  return uniquePages;
 }

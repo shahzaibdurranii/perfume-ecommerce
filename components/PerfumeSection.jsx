@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, MessageCircle } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 const PerfumeCard = ({ product, priority }) => {
   const handleOrderOnWhatsApp = (e) => {
@@ -40,7 +41,7 @@ const PerfumeCard = ({ product, priority }) => {
             className="mt-3 w-full flex items-center justify-center text-xs font-medium py-2 px-3 transition-colors duration-200 bg-[var(--color-whatsapp)] text-white hover:bg-green-700 tracking-wide"
             aria-label="Order on WhatsApp"
           >
-            <MessageCircle size={14} className="mr-1.5" />
+            <WhatsAppIcon size={14} className="mr-1.5" />
             Order on WhatsApp
           </button>
         </div>

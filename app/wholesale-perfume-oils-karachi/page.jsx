@@ -2,6 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { SITE_CONFIG } from "@/lib/seo";
+import { getStoreSettingsAction } from "@/app/actions/settings.actions";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Wholesale Perfume Oils & Attar in Karachi",
@@ -10,11 +13,18 @@ export const metadata = {
   alternates: { canonical: `${SITE_CONFIG.domain}/wholesale-perfume-oils-karachi` },
 };
 
-export default function WholesalePerfumeOilsPage() {
+export default async function WholesalePerfumeOilsPage() {
   const breadcrumbItems = [
     { name: "Home", href: "/" },
     { name: "Wholesale Perfume Oils" },
   ];
+
+  let settings = null;
+  try {
+    settings = await getStoreSettingsAction();
+  } catch {}
+
+  const whatsappNum = settings?.whatsappNumber || "923322510815";
 
   return (
     <main>
@@ -74,7 +84,7 @@ export default function WholesalePerfumeOilsPage() {
             <p className="mb-6">
               Contact our B2B team via WhatsApp to discuss minimum order quantities, pricing, and shipping logistics.
             </p>
-            <a href="https://wa.me/923322510815" target="_blank" rel="noopener noreferrer" className="btn-luxury btn-luxury-dark">
+            <a href={`https://wa.me/${whatsappNum}`} target="_blank" rel="noopener noreferrer" className="btn-luxury btn-luxury-dark">
               Message us on WhatsApp
             </a>
           </div>

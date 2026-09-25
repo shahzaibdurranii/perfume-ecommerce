@@ -1,87 +1,69 @@
-import { SITE_CONFIG } from "@/lib/seo";
-import Breadcrumbs from "@/components/Breadcrumbs";
+import prisma from "@/lib/prisma";
 import ProductsPageClient from "./ProductsPageClient";
-import Link from "next/link";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { SITE_CONFIG } from "@/lib/seo";
+import { serialize } from "@/lib/utils";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "All Perfumes Price in Pakistan | Impressions, Clone & Attar",
+  title: "All Perfumes, Oils & Bottles in Karachi | Buy Online Pakistan",
   description:
-    "Browse perfume price in Pakistan across 325+ perfume oils, attar, designer impressions and clone fragrances. Filter by brand and company, then order from Karachi via WhatsApp.",
+    "Browse our dynamic catalog of authentic perfume oils, impressions, glass bottles, and packaging at Premium Perfume Store in Bottle Gali, Saddar, Karachi.",
   alternates: {
     canonical: `${SITE_CONFIG.domain}/products`,
   },
-  openGraph: {
-    title: "Browse Perfume Oils, Attar & Impressions | Pakistan",
-    description:
-      "Search 325+ men's, women's and unisex perfume oils by designer or company. Compare impressions, attar and original-style scents for delivery across Pakistan.",
-    url: `${SITE_CONFIG.domain}/products`,
-  },
 };
 
-export default function ProductsPage() {
-  const breadcrumbItems = [
+export default async function ProductsPage() {
+  const [products, categories] = await Promise.all([
+    prisma.product.findMany({
+      where: { status: "PUBLISHED", isActive: true },
+      orderBy: { createdAt: "desc" },
+      include: {
+        category: { select: { id: true, name: true, slug: true } },
+        brand: { select: { id: true, name: true, slug: true } },
+        images: { orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }] },
+        variants: { where: { isActive: true } },
+        reviews: { where: { status: "APPROVED" }, select: { rating: true } },
+      },
+    }),
+    prisma.category.findMany({
+      where: { isActive: true },
+      orderBy: { sortOrder: "asc" },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        parentId: true,
+        parent: { select: { id: true, name: true, slug: true } },
+        children: { where: { isActive: true }, select: { id: true } },
+      },
+    }),
+  ]);
+
+  const breadcrumbs = [
     { name: "Home", href: "/" },
     { name: "All Products" },
   ];
 
   return (
-    <>
-      <Breadcrumbs items={breadcrumbItems} />
-      <ProductsPageClient />
-      <section className="max-w-4xl mx-auto px-6 pb-14 text-center">
-        <h2 className="text-2xl font-serif font-light text-[var(--color-text)] mb-4">
-          Browse Perfume Price and Impression Guides
-        </h2>
-        <p className="text-[var(--color-text-secondary)] leading-relaxed">
-          Use the collection to compare product names, companies and pack
-          information, then explore focused buying guides for the search you
-          have in mind. Find the{" "}
-          <Link
-            href="/best-lattafa-perfume-pakistan"
-            className="text-[var(--color-gold)] hover:underline"
-          >
-            best Lattafa perfume in Pakistan
-          </Link>
-          , compare
-          <Link
-            href="/best-rasasi-perfume-price-pakistan"
-            className="text-[var(--color-gold)] hover:underline"
-          >
-            {" "}
-            Rasasi perfume price
-          </Link>
-          , or choose a{" "}
-          <Link
-            href="/best-attar-pakistan"
-            className="text-[var(--color-gold)] hover:underline"
-          >
-            traditional attar
-          </Link>
-          . Men and women can read the relevant{" "}
-          <Link
-            href="/long-lasting-perfume-men-pakistan"
-            className="text-[var(--color-gold)] hover:underline"
-          >
-            long-lasting men&apos;s guide
-          </Link>{" "}
-          or{" "}
-          <Link
-            href="/long-lasting-perfume-women-pakistan"
-            className="text-[var(--color-gold)] hover:underline"
-          >
-            women&apos;s guide
-          </Link>{" "}
-          before ordering. If you are comparing an original bottle with a copy
-          or impression, use the{" "}
-          <Link
-            href="/original-vs-clone-perfume-pakistan"
-            className="text-[var(--color-gold)] hover:underline"
-          >
-            original vs clone guide
-          </Link>{" "}
-          and ask for the current PKR price.
-        </p>
-      </section>
-    </>
+    <main className="bg-[var(--color-ivory)] min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto space-y-6">
+        <Breadcrumbs items={breadcrumbs} />
+
+        <div className="text-center max-w-2xl mx-auto space-y-2">
+          <p className="text-xs uppercase tracking-[0.25em] text-[var(--color-gold)] font-medium">
+            Curated Fragrances &amp; Packaging
+          </p>
+          <h1 className="text-3xl md:text-4xl font-serif font-light text-[var(--color-text)]">
+            Our Complete Collection
+          </h1>
+          <div className="luxury-divider" />
+        </div>
+
+        <ProductsPageClient initialProducts={serialize(products)} categories={serialize(categories)} />
+      </div>
+    </main>
   );
 }

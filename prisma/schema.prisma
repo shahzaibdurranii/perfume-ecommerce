@@ -1,0 +1,474 @@
+// Prisma Schema for Dynamic E-Commerce Platform
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ==========================================
+// ENUMS
+// ==========================================
+
+enum AttributeType {
+  TEXT
+  NUMBER
+  BOOLEAN
+  SELECT
+  MULTI_SELECT
+}
+
+enum ProductStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum PaymentMethod {
+  COD
+  BANK_TRANSFER
+}
+
+enum PaymentStatus {
+  PENDING
+  AWAITING_VERIFICATION
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  PACKED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  RETURN_REQUESTED
+  RETURNED
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum NotificationType {
+  NEW_ORDER
+  NEW_REVIEW
+}
+
+// ==========================================
+// CATEGORIES & ATTRIBUTES
+// ==========================================
+
+model Category {
+  id             String              @id @default(cuid())
+  name           String
+  slug           String              @unique
+  description    String?             @db.Text
+  image          String?
+  parentId       String?
+  parent         Category?           @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children       Category[]          @relation("CategoryHierarchy")
+  isActive       Boolean             @default(true)
+  featured       Boolean             @default(false)
+  sortOrder      Int                 @default(0)
+  seoTitle       String?
+  seoDescription String?             @db.Text
+  attributes     CategoryAttribute[]
+  products       Product[]
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  @@index([slug])
+  @@index([parentId])
+  @@index([isActive, sortOrder])
+  @@index([featured, sortOrder])
+}
+
+model CategoryAttribute {
+  id         String                    @id @default(cuid())
+  categoryId String
+  category   Category                  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  name       String
+  type       AttributeType             @default(TEXT)
+  isRequired Boolean                   @default(false)
+  sortOrder  Int                       @default(0)
+  options    CategoryAttributeOption[]
+  values     ProductAttributeValue[]
+  createdAt  DateTime                  @default(now())
+  updatedAt  DateTime                  @updatedAt
+
+  @@index([categoryId])
+}
+
+model CategoryAttributeOption {
+  id          String            @id @default(cuid())
+  attributeId String
+  attribute   CategoryAttribute @relation(fields: [attributeId], references: [id], onDelete: Cascade)
+  value       String
+
+  @@index([attributeId])
+}
+
+// ==========================================
+// BRANDS
+// ==========================================
+
+model Brand {
+  id             String    @id @default(cuid())
+  name           String
+  slug           String    @unique
+  description    String?   @db.Text
+  logo           String?
+  storagePath    String?
+  featured       Boolean   @default(false)
+  isActive       Boolean   @default(true)
+  sortOrder      Int       @default(0)
+  seoTitle       String?
+  seoDescription String?   @db.Text
+  products       Product[]
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([slug])
+  @@index([isActive, sortOrder])
+  @@index([featured])
+}
+
+// ==========================================
+// PRODUCTS & VARIANTS
+// ==========================================
+
+model Product {
+  id                String                  @id @default(cuid())
+  name              String
+  slug              String                  @unique
+  sku               String?
+  shortDescription  String?                 @db.Text
+  description       String?                 @db.Text
+  categoryId        String?
+  category          Category?               @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  brandId           String?
+  brand             Brand?                  @relation(fields: [brandId], references: [id], onDelete: SetNull)
+  status            ProductStatus           @default(PUBLISHED)
+  featured          Boolean                 @default(false)
+  isBestSeller      Boolean                 @default(false)
+  isNewArrival      Boolean                 @default(false)
+  basePrice         Decimal                 @default(0) @db.Decimal(10, 2)
+  compareAtPrice    Decimal?                @db.Decimal(10, 2)
+  stock             Int                     @default(0)
+  lowStockThreshold Int                     @default(5)
+  weight            Float?
+  minimumQuantity   Int                     @default(1)
+  quantityIncrement Int                     @default(1)
+  unitOfMeasure     String?                 @default("Piece")
+  allowCustomQuantity Boolean               @default(true)
+  unitsPerPack      Int?
+  unitsPerCarton    Int?
+  isActive          Boolean                 @default(true)
+  seoTitle          String?
+  seoDescription    String?                 @db.Text
+  images            ProductImage[]
+  attributeValues   ProductAttributeValue[]
+  options           ProductOption[]
+  variants          ProductVariant[]
+  reviews           Review[]
+  createdAt         DateTime                @default(now())
+  updatedAt         DateTime                @updatedAt
+
+  @@index([slug])
+  @@index([categoryId])
+  @@index([brandId])
+  @@index([status, isActive])
+  @@index([featured])
+  @@index([isBestSeller])
+  @@index([isNewArrival])
+  @@index([createdAt])
+}
+
+model ProductImage {
+  id          String   @id @default(cuid())
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url         String
+  storagePath String?
+  altText     String?
+  sortOrder   Int      @default(0)
+  isPrimary   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([productId])
+}
+
+model ProductAttributeValue {
+  id             String            @id @default(cuid())
+  productId      String
+  product        Product           @relation(fields: [productId], references: [id], onDelete: Cascade)
+  attributeId    String
+  attribute      CategoryAttribute @relation(fields: [attributeId], references: [id], onDelete: Cascade)
+  textValue      String?           @db.Text
+  numberValue    Float?
+  booleanValue   Boolean?
+  selectedValues String?           @db.Text
+  createdAt      DateTime          @default(now())
+
+  @@unique([productId, attributeId])
+  @@index([productId])
+  @@index([attributeId])
+}
+
+model ProductOption {
+  id        String               @id @default(cuid())
+  productId String
+  product   Product              @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name      String
+  position  Int                  @default(0)
+  values    ProductOptionValue[]
+
+  @@index([productId])
+}
+
+model ProductOptionValue {
+  id            String               @id @default(cuid())
+  optionId      String
+  option        ProductOption        @relation(fields: [optionId], references: [id], onDelete: Cascade)
+  name          String
+  variantValues VariantOptionValue[]
+
+  @@index([optionId])
+}
+
+model ProductVariant {
+  id             String               @id @default(cuid())
+  productId      String
+  product        Product              @relation(fields: [productId], references: [id], onDelete: Cascade)
+  title          String
+  sku            String?
+  price          Decimal              @db.Decimal(10, 2)
+  compareAtPrice Decimal?             @db.Decimal(10, 2)
+  stock          Int                  @default(0)
+  weight         Float?
+  minimumQuantity   Int?
+  quantityIncrement Int?
+  unitOfMeasure     String?
+  isActive       Boolean              @default(true)
+  optionValues   VariantOptionValue[]
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+
+  @@index([productId])
+  @@index([sku])
+}
+
+model VariantOptionValue {
+  id            String             @id @default(cuid())
+  variantId     String
+  variant       ProductVariant     @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  optionValueId String
+  optionValue   ProductOptionValue @relation(fields: [optionValueId], references: [id], onDelete: Cascade)
+
+  @@unique([variantId, optionValueId])
+  @@index([variantId])
+  @@index([optionValueId])
+}
+
+// ==========================================
+// ORDERS & CHECKOUT
+// ==========================================
+
+model Order {
+  id            String          @id @default(cuid())
+  orderNumber   String          @unique
+  customerName  String
+  phone         String
+  email         String?
+  address       String          @db.Text
+  city          String
+  postalCode    String?
+  notes         String?         @db.Text
+  paymentMethod PaymentMethod   @default(COD)
+  paymentStatus PaymentStatus   @default(PENDING)
+  orderStatus   OrderStatus     @default(PENDING)
+  subtotal      Decimal         @db.Decimal(10, 2)
+  shipping      Decimal         @default(0) @db.Decimal(10, 2)
+  discount      Decimal         @default(0) @db.Decimal(10, 2)
+  total         Decimal         @db.Decimal(10, 2)
+  items         OrderItem[]
+  timeline      OrderTimeline[]
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@index([orderNumber])
+  @@index([orderStatus])
+  @@index([paymentStatus])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id          String   @id @default(cuid())
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   String?
+  variantId   String?
+  productName String
+  variantName String?
+  sku         String?
+  unitPrice   Decimal  @db.Decimal(10, 2)
+  quantity    Int
+  totalPrice  Decimal  @db.Decimal(10, 2)
+  imageUrl    String?
+
+  @@index([orderId])
+}
+
+model OrderTimeline {
+  id          String   @id @default(cuid())
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status      String
+  title       String
+  description String?  @db.Text
+  createdAt   DateTime @default(now())
+
+  @@index([orderId])
+}
+
+// ==========================================
+// REVIEWS & TESTIMONIALS
+// ==========================================
+
+model Review {
+  id           String       @id @default(cuid())
+  productId    String
+  product      Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  customerName String
+  rating       Int          @default(5)
+  title        String?
+  comment      String       @db.Text
+  images       String?      @db.Text
+  status       ReviewStatus @default(PENDING)
+  createdAt    DateTime     @default(now())
+
+  @@index([productId])
+  @@index([status])
+}
+
+model Testimonial {
+  id          String   @id @default(cuid())
+  name        String
+  designation String?
+  company     String?
+  image       String?
+  content     String   @db.Text
+  rating      Int      @default(5)
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+}
+
+// ==========================================
+// BLOG
+// ==========================================
+
+model BlogPost {
+  id             String     @id @default(cuid())
+  title          String
+  slug           String     @unique
+  excerpt        String?    @db.Text
+  content        String     @db.Text
+  featuredImage  String?
+  author         String     @default("Premium Perfume Store")
+  category       String     @default("Fragrance Guide")
+  readTime       String     @default("5 min read")
+  status         PostStatus @default(PUBLISHED)
+  publishedAt    DateTime?  @default(now())
+  seoTitle       String?
+  seoDescription String?    @db.Text
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  @@index([slug])
+  @@index([status])
+}
+
+// ==========================================
+// STORE SETTINGS & NOTIFICATIONS
+// ==========================================
+
+model StoreSettings {
+  id                   String   @id @default("default")
+  storeName            String   @default("Premium Perfume Store")
+  contactPhone         String   @default("+92 332 2510815")
+  whatsappNumber       String   @default("923322510815")
+  email                String?  @default("info@premiumperfumestore.com")
+  address              String?  @db.Text
+  deliveryFee          Decimal  @default(250) @db.Decimal(10, 2)
+  freeDeliveryThreshold Decimal @default(5000) @db.Decimal(10, 2)
+  bankName             String?  @default("Meezan Bank")
+  accountTitle         String?  @default("Premium Perfume Store")
+  accountNumber        String?  @default("01020304050607")
+  iban                 String?  @default("PK00MEZN0000000102030405")
+  bankInstructions     String?  @db.Text
+  paymentWhatsappNumber String? @default("923322510815")
+  // Top Announcement Bar
+  announcementEnabled  Boolean  @default(true)
+  announcementText     String?  @default("Complimentary Express Delivery Across Pakistan on Orders Over PKR 5,000 | Order Direct via WhatsApp")
+  announcementLink     String?  @default("/products")
+  announcementLinkText String?  @default("Shop Now")
+  refundPolicy         String?  @db.Text
+  updatedAt            DateTime @updatedAt
+}
+
+// ==========================================
+// HERO CAROUSEL BANNERS
+// ==========================================
+
+model HeroSlide {
+  id               String   @id @default(cuid())
+  title            String
+  subtitle         String?
+  description      String?  @db.Text
+  badgeText        String?  @default("Pure Artisanal Essences")
+  image            String
+  mobileImage      String?
+  storagePath      String?
+  ctaText          String   @default("Explore Collection")
+  ctaLink          String   @default("/products")
+  secondaryCtaText String?
+  secondaryCtaLink String?
+  isActive         Boolean  @default(true)
+  sortOrder        Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+}
+
+model AdminNotification {
+  id        String           @id @default(cuid())
+  type      NotificationType
+  title     String
+  message   String
+  link      String?
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  @@index([isRead])
+}

@@ -1,0 +1,5 @@
+import AdminFormSkeleton from "@/components/skeletons/AdminFormSkeleton";
+
+export default function AdminNewProductLoading() {
+  return <AdminFormSkeleton />;
+}

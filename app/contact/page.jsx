@@ -1,7 +1,11 @@
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { MessageCircle, MapPin, Phone, Mail } from "lucide-react";
+import { MapPin, Phone, Mail } from "lucide-react";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { SITE_CONFIG } from "@/lib/seo";
+import { getStoreSettingsAction } from "@/app/actions/settings.actions";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Contact Us | Premium Perfume Store Karachi",
@@ -12,8 +16,19 @@ export const metadata = {
   },
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
   const breadcrumbItems = [{ name: "Home", href: "/" }, { name: "Contact Us" }];
+
+  let settings = null;
+  try {
+    settings = await getStoreSettingsAction();
+  } catch {}
+
+  const address = settings?.address || "Shop No 12, Narain wal ji street, Lawyers chamber, Bottle Gali, Seari Quarters, Karachi, 74200, Pakistan";
+  const whatsappNum = settings?.whatsappNumber || "923322510815";
+  const contactPhone = settings?.contactPhone || "+92 332 2510815";
+  const email = settings?.email || "info@premiumperfumestore.com";
+  const storeName = settings?.storeName || "Premium Perfume Store";
 
   return (
     <main className="bg-[var(--color-ivory)]">
@@ -51,21 +66,16 @@ export default function ContactPage() {
                 <h3 className="text-lg font-medium text-[var(--color-text)] mb-1">
                   Visit Our Store
                 </h3>
-                <p className="text-[var(--color-text-secondary)]">
-                  Shop No 12, Narain wal ji street,
-                  <br />
-                  Lawyers chamber, Bottle Gali, Seari Quarters,
-                  <br />
-                  Karachi, 74200, Pakistan
+                <p className="text-[var(--color-text-secondary)] whitespace-pre-line leading-relaxed">
+                  {address}
                 </p>
               </div>
             </div>
 
             <div className="flex items-start gap-4">
               <div className="mt-1 flex-shrink-0">
-                <MessageCircle
+                <WhatsAppIcon
                   className="h-6 w-6 text-[var(--color-whatsapp)]"
-                  strokeWidth={1.5}
                 />
               </div>
               <div>
@@ -76,12 +86,12 @@ export default function ContactPage() {
                   For orders, recommendations, and wholesale inquiries.
                 </p>
                 <a
-                  href="https://wa.me/923322510815"
+                  href={`https://wa.me/${whatsappNum}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[var(--color-gold)] hover:underline font-medium"
                 >
-                  +92 332 2510815
+                  +{whatsappNum}
                 </a>
               </div>
             </div>
@@ -98,10 +108,10 @@ export default function ContactPage() {
                   Call Us
                 </h3>
                 <a
-                  href="tel:+923322510815"
+                  href={`tel:${contactPhone.replace(/\s+/g, "")}`}
                   className="text-[var(--color-text-secondary)] hover:text-[var(--color-gold)] transition-colors"
                 >
-                  +92 332 2510815
+                  {contactPhone}
                 </a>
               </div>
             </div>
@@ -118,10 +128,10 @@ export default function ContactPage() {
                   Email
                 </h3>
                 <a
-                  href="mailto:info@premiumperfumestore.com"
+                  href={`mailto:${email}`}
                   className="text-[var(--color-text-secondary)] hover:text-[var(--color-gold)] transition-colors"
                 >
-                  info@premiumperfumestore.com
+                  {email}
                 </a>
               </div>
             </div>
@@ -144,12 +154,12 @@ export default function ContactPage() {
                 Note: WhatsApp support is available 7 days a week.
               </p>
               <a
-                href="https://wa.me/923322510815"
+                href={`https://wa.me/${whatsappNum}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full btn-luxury !bg-[var(--color-whatsapp)] !border-[var(--color-whatsapp)] !text-white hover:!bg-green-700 hover:!border-green-700"
               >
-                <MessageCircle size={18} />
+                <WhatsAppIcon size={18} />
                 Message on WhatsApp
               </a>
             </div>

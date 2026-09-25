@@ -2,12 +2,13 @@ import Link from "next/link";
 import Image from "next/image";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { generateBlogPostingSchema } from "@/lib/seo";
+import { getStoreSettingsAction } from "@/app/actions/settings.actions";
 
 /**
- * Sh ared layout for all blog posts.
+ * Shared layout for all blog posts.
  * Provides consistent styling, breadcrumbs, sidebar, and CTA.
  */
-export default function BlogPostLayout({
+export default async function BlogPostLayout({
   title,
   description,
   slug,
@@ -19,6 +20,14 @@ export default function BlogPostLayout({
   children,
   breadcrumbItems,
 }) {
+  let settings = null;
+  try {
+    settings = await getStoreSettingsAction();
+  } catch {}
+
+  const whatsappNum = settings?.whatsappNumber || "923322510815";
+  const storeName = settings?.storeName || "Premium Perfume Store";
+
   const blogPostingSchema = generateBlogPostingSchema({
     title,
     description,
@@ -89,11 +98,11 @@ export default function BlogPostLayout({
         {/* Author / Store Info */}
         <div className="mt-12 p-8 bg-[var(--color-cream)] rounded-none border border-[var(--color-border)] text-center">
           <p className="text-sm text-[var(--color-text-secondary)]">
-            <strong className="text-[var(--color-text)]">Written by the team at Premium Perfume Store</strong> —
+            <strong className="text-[var(--color-text)]">Written by the team at {storeName}</strong> —
             Karachi&apos;s trusted destination for authentic perfumes and attar,
             located in Bottle Gali, Saddar. Visit us or order via WhatsApp at{" "}
-            <a href="tel:+923322510815" className="text-[var(--color-gold)] hover:underline">
-              +92 332 2510815
+            <a href={`https://wa.me/${whatsappNum}`} target="_blank" rel="noopener noreferrer" className="text-[var(--color-gold)] hover:underline">
+              +{whatsappNum}
             </a>
             .
           </p>

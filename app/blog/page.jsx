@@ -1,6 +1,9 @@
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import prisma from "@/lib/prisma";
 import { SITE_CONFIG } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Perfume Blog | Fragrance Guides & Comparisons",
@@ -11,10 +14,15 @@ export const metadata = {
   },
 };
 
-export default function BlogIndexPage() {
+export default async function BlogIndexPage() {
+  const dynamicPosts = await prisma.blogPost.findMany({
+    where: { status: "PUBLISHED" },
+    orderBy: { publishedAt: "desc" },
+  });
+
   const breadcrumbItems = [{ name: "Home", href: "/" }, { name: "Blog" }];
 
-  const categories = [
+  const staticCategories = [
     {
       title: "Comparisons & Reviews",
       posts: [
@@ -55,16 +63,53 @@ export default function BlogIndexPage() {
       <div className="max-w-5xl mx-auto px-6 py-16">
         <div className="text-center mb-16">
           <p className="text-[var(--color-gold)] text-xs tracking-[0.25em] uppercase mb-4 font-medium">
-            Education & Inspiration
+            Education &amp; Inspiration
           </p>
           <h1 className="text-3xl md:text-5xl font-serif font-light text-[var(--color-text)] mb-6">
-            Perfume Blog & Guides
+            Perfume Blog &amp; Guides
           </h1>
           <div className="luxury-divider" />
         </div>
 
         <div className="space-y-16">
-          {categories.map((category) => (
+          {/* Dynamic DB Articles */}
+          {dynamicPosts.length > 0 && (
+            <section>
+              <h2 className="text-2xl font-serif font-light text-[var(--color-text)] border-b border-[var(--color-border)] pb-3 mb-6">
+                Latest Publications
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {dynamicPosts.map((post) => (
+                  <Link
+                    key={post.id}
+                    href={`/blog/${post.slug}`}
+                    className="group bg-white border border-[var(--color-border)] p-6 hover:border-[var(--color-gold)] transition-colors flex flex-col justify-between space-y-3"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between text-xs text-[var(--color-text-muted)] mb-2 uppercase tracking-wider">
+                        <span>{post.category}</span>
+                        <span>{post.readTime}</span>
+                      </div>
+                      <h3 className="text-lg font-medium text-[var(--color-text)] group-hover:text-[var(--color-gold)] transition-colors line-clamp-2">
+                        {post.title}
+                      </h3>
+                      {post.excerpt && (
+                        <p className="text-xs text-[var(--color-text-secondary)] mt-2 line-clamp-2">
+                          {post.excerpt}
+                        </p>
+                      )}
+                    </div>
+                    <span className="text-[11px] text-[var(--color-gold)] font-medium">
+                      Read Article &rarr;
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Static Legacy Articles */}
+          {staticCategories.map((category) => (
             <section key={category.title}>
               <h2 className="text-2xl font-serif font-light text-[var(--color-text)] border-b border-[var(--color-border)] pb-3 mb-6">
                 {category.title}
