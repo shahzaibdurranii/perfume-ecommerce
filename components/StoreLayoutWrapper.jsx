@@ -13,11 +13,15 @@ import ScrollRevealObserver from "@/components/ScrollRevealObserver";
  * on public customer routes, while completely hiding them on all /admin pages (dashboard, login, products, etc.)
  * so the admin panel has its own dedicated, unencumbered full-screen workspace.
  */
-export default function StoreLayoutWrapper({ children, initialSettings = null }) {
+export default function StoreLayoutWrapper({
+  children,
+  initialSettings = null,
+  isMaintenanceMode = false,
+}) {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith("/admin");
 
-  if (isAdmin) {
+  if (isAdmin || isMaintenanceMode) {
     return <main className="min-h-screen">{children}</main>;
   }
 

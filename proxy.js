@@ -3,16 +3,37 @@ import { jwtVerify } from "jose";
 
 const SESSION_COOKIE_NAME = "admin_session";
 
+function isMaintenanceModeEnabled() {
+  return process.env.MAINTENANCE_MODE?.toLowerCase() === "true";
+}
+
 function getSecretKey() {
-  const secret = process.env.ADMIN_SESSION_SECRET || "fallback-secret-key-at-least-32-chars-long";
+  const secret =
+    process.env.ADMIN_SESSION_SECRET ||
+    "fallback-secret-key-at-least-32-chars-long";
   return new TextEncoder().encode(secret);
 }
 
 export async function proxy(request) {
   const { pathname } = request.nextUrl;
 
-  // Only run on /admin routes
-  if (!pathname.startsWith("/admin")) {
+  const isAdminRoute = pathname.startsWith("/admin");
+
+  if (!isAdminRoute && isMaintenanceModeEnabled()) {
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set("x-maintenance-mode", "true");
+
+    if (pathname === "/maintenance") {
+      return NextResponse.next({ request: { headers: requestHeaders } });
+    }
+
+    return NextResponse.rewrite(new URL("/maintenance", request.url), {
+      request: { headers: requestHeaders },
+    });
+  }
+
+  // Only authenticate /admin routes.
+  if (!isAdminRoute) {
     return NextResponse.next();
   }
 
@@ -50,5 +71,7 @@ export async function proxy(request) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: [
+    "/((?!_next/static|_next/image|favicon.ico|images|robots.txt|sitemap.xml).*)",
+  ],
 };

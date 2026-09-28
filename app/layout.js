@@ -1,11 +1,16 @@
 import { Suspense } from "react";
 import { Inter, Cormorant_Garamond } from "next/font/google";
+import { headers } from "next/headers";
 import "./globals.css";
 import StoreLayoutWrapper from "@/components/StoreLayoutWrapper";
 import { CartProvider } from "@/components/CartProvider";
 import TopProgressBar from "@/components/TopProgressBar";
 import { getStoreSettingsAction } from "@/app/actions/settings.actions";
-import { SITE_CONFIG, generateOrganizationSchema, generateWebSiteSchema } from "@/lib/seo";
+import {
+  SITE_CONFIG,
+  generateOrganizationSchema,
+  generateWebSiteSchema,
+} from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const cormorant = Cormorant_Garamond({
@@ -17,7 +22,8 @@ const cormorant = Cormorant_Garamond({
 export const metadata = {
   metadataBase: new URL(SITE_CONFIG.domain),
   title: {
-    default: "Premium Perfume Store | Authentic Perfumes & Attar in Bottle Gali, Saddar, Karachi",
+    default:
+      "Premium Perfume Store | Authentic Perfumes & Attar in Bottle Gali, Saddar, Karachi",
     template: "%s | Premium Perfume Store Karachi",
   },
   description:
@@ -89,11 +95,16 @@ export const metadata = {
 };
 
 export default async function RootLayout({ children }) {
+  const requestHeaders = await headers();
+  const isMaintenanceMode = requestHeaders.get("x-maintenance-mode") === "true";
+
   let settings = null;
-  try {
-    settings = await getStoreSettingsAction();
-  } catch {
-    // Graceful fallback if database is unreachable
+  if (!isMaintenanceMode) {
+    try {
+      settings = await getStoreSettingsAction();
+    } catch {
+      // Graceful fallback if database is unreachable
+    }
   }
 
   const organizationSchema = generateOrganizationSchema(settings);
@@ -129,7 +140,12 @@ export default async function RootLayout({ children }) {
           <TopProgressBar />
         </Suspense>
         <CartProvider>
-          <StoreLayoutWrapper initialSettings={settings}>{children}</StoreLayoutWrapper>
+          <StoreLayoutWrapper
+            initialSettings={settings}
+            isMaintenanceMode={isMaintenanceMode}
+          >
+            {children}
+          </StoreLayoutWrapper>
         </CartProvider>
       </body>
     </html>
