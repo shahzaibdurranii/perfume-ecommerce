@@ -4,7 +4,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { SITE_CONFIG } from "@/lib/seo";
 import { serialize } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata = {
   title: "All Perfumes, Oils & Bottles in Karachi | Buy Online Pakistan",

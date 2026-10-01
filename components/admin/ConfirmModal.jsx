@@ -6,24 +6,35 @@ import { AlertTriangle, Trash2, Info, CheckCircle2, Loader2, X } from "lucide-re
 export default function ConfirmModal({
   isOpen,
   onClose,
+  onCancel,
   onConfirm,
   title = "Are you sure?",
   message = "This action cannot be undone.",
   confirmText = "Delete",
   cancelText = "Cancel",
   variant = "danger",
+  isDestructive = false,
   loading = false,
+  isLoading = false,
 }) {
+  const handleClose = () => {
+    if (typeof onClose === "function") onClose();
+    else if (typeof onCancel === "function") onCancel();
+  };
+
+  const isBusy = Boolean(loading || isLoading);
+  const activeVariant = isDestructive ? "danger" : variant;
+
   // ESC key to close
   useEffect(() => {
     function handleKeyDown(e) {
-      if (e.key === "Escape" && isOpen && !loading) {
-        onClose();
+      if (e.key === "Escape" && isOpen && !isBusy) {
+        handleClose();
       }
     }
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, loading, onClose]);
+  }, [isOpen, isBusy, onClose, onCancel]);
 
   if (!isOpen) return null;
 
@@ -48,7 +59,7 @@ export default function ConfirmModal({
       btn: "!bg-emerald-600 hover:!bg-emerald-700 !border-emerald-600 text-white",
       icon: CheckCircle2,
     },
-  }[variant] || {
+  }[activeVariant] || {
     bg: "bg-red-50 text-red-600 border border-red-200",
     btn: "!bg-red-600 hover:!bg-red-700 !border-red-600 text-white",
     icon: Trash2,
@@ -62,7 +73,7 @@ export default function ConfirmModal({
       <div
         className="fixed inset-0"
         onClick={() => {
-          if (!loading) onClose();
+          if (!isBusy) handleClose();
         }}
       />
 
@@ -71,9 +82,9 @@ export default function ConfirmModal({
         <button
           type="button"
           onClick={() => {
-            if (!loading) onClose();
+            if (!isBusy) handleClose();
           }}
-          disabled={loading}
+          disabled={isBusy}
           className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors p-1"
           aria-label="Close"
         >
@@ -99,8 +110,8 @@ export default function ConfirmModal({
         <div className="flex items-center justify-end gap-3 pt-3 border-t border-gray-100">
           <button
             type="button"
-            disabled={loading}
-            onClick={onClose}
+            disabled={isBusy}
+            onClick={handleClose}
             className="px-4 py-2 text-xs font-medium text-gray-700 hover:text-gray-900 border border-gray-300 hover:bg-gray-50 rounded-xs transition-colors disabled:opacity-50"
           >
             {cancelText}
@@ -108,11 +119,11 @@ export default function ConfirmModal({
 
           <button
             type="button"
-            disabled={loading}
+            disabled={isBusy}
             onClick={onConfirm}
             className={`btn-luxury !py-2 !px-4 text-xs font-medium tracking-wide flex items-center justify-center gap-2 rounded-xs shadow-xs disabled:opacity-60 ${iconConfig.btn}`}
           >
-            {loading ? (
+            {isBusy ? (
               <>
                 <Loader2 size={14} className="animate-spin" />
                 <span>Processing...</span>

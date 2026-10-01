@@ -41,51 +41,38 @@ export default function ProductGridSkeleton({
           {Array.from({ length: cardCount }).map((_, i) => (
             <div
               key={i}
-              className="luxury-card flex flex-col overflow-hidden bg-white border border-[var(--color-border)] shadow-2xs"
+              className="flex flex-col bg-white border border-gray-150 rounded-lg overflow-hidden h-full shadow-2xs"
             >
               {/* Aspect Square Image container */}
               <div className="relative aspect-square w-full bg-gray-100 overflow-hidden skeleton-shimmer">
-                {/* Simulated badge placeholders */}
-                <div className="absolute top-2.5 left-2.5 h-4 w-14 rounded-2xs bg-gray-200/80" />
-                <div className="absolute top-2.5 right-2.5 h-4 w-9 rounded-2xs bg-gray-200/80" />
+                {/* Single minimal badge placeholder */}
+                <div className="absolute top-2.5 left-2.5 h-4 w-12 rounded-full bg-gray-200/80" />
               </div>
 
               {/* Card Details */}
-              <div className="p-3.5 sm:p-4 flex flex-col flex-1 justify-between space-y-2.5">
-                <div className="space-y-2">
-                  {/* Brand & Category row */}
-                  <div className="flex items-center gap-1.5">
-                    <div className="h-3.5 w-14 rounded-2xs skeleton-shimmer" />
-                    <div className="h-3 w-16 rounded-2xs skeleton-shimmer" />
-                  </div>
+              <div className="p-3.5 sm:p-4 flex flex-col flex-1 justify-between space-y-2">
+                <div className="space-y-1.5">
+                  {/* Category/brand subtitle */}
+                  <div className="h-3 w-20 rounded-xs skeleton-shimmer" />
 
                   {/* Title */}
-                  <div className="space-y-1">
-                    <div className="h-4 w-4/5 rounded-xs skeleton-shimmer" />
-                    <div className="h-4 w-3/5 rounded-xs skeleton-shimmer" />
-                  </div>
+                  <div className="h-4 w-4/5 rounded-xs skeleton-shimmer mt-1" />
 
                   {/* Star Rating line */}
-                  <div className="flex items-center gap-1.5 pt-0.5">
-                    <div className="flex gap-1">
+                  <div className="flex items-center gap-1 pt-0.5">
+                    <div className="flex gap-0.5">
                       {[1, 2, 3, 4, 5].map((s) => (
                         <div key={s} className="w-2.5 h-2.5 rounded-2xs bg-amber-200" />
                       ))}
                     </div>
-                    <div className="h-3 w-5 rounded-2xs skeleton-shimmer" />
-                    <div className="h-3 w-14 rounded-2xs skeleton-shimmer" />
+                    <div className="h-2.5 w-6 rounded-xs skeleton-shimmer" />
                   </div>
                 </div>
 
-                {/* Pricing, Discount & MOQ Footer */}
-                <div className="pt-2.5 border-t border-[var(--color-border-light)] space-y-1">
-                  <div className="flex items-baseline justify-between gap-1">
-                    <div className="flex items-baseline gap-1.5">
-                      <div className="h-4 w-20 rounded-xs skeleton-shimmer" />
-                      <div className="h-3 w-12 rounded-xs skeleton-shimmer" />
-                    </div>
-                    <div className="h-3.5 w-16 rounded-2xs skeleton-shimmer" />
-                  </div>
+                {/* Pricing & CTA placeholder */}
+                <div className="pt-2 border-t border-gray-100 space-y-2.5">
+                  <div className="h-4 w-24 rounded-xs skeleton-shimmer" />
+                  <div className="h-8 w-full rounded-md skeleton-shimmer" />
                 </div>
               </div>
             </div>

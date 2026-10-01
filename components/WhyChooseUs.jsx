@@ -25,33 +25,32 @@ export default function WhyChooseUs() {
   ];
 
   return (
-    <section className="bg-[var(--color-cream-light)] py-14 sm:py-18 px-4 sm:px-6 lg:px-8 border-y border-[var(--color-border)]">
+    <section className="bg-gray-50/60 py-8 sm:py-14 px-4 sm:px-6 lg:px-8 border-y border-gray-150">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-12 scroll-reveal">
-          <p className="text-[var(--color-gold)] text-xs tracking-[0.25em] uppercase mb-2.5 font-semibold">
+        <div className="text-center mb-6 sm:mb-10">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#1f3c2a] block">
             The Premium Standard
-          </p>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-light text-[var(--color-text)]">
-            Why Discerning Fragrance Lovers Choose Us
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900 mt-1">
+            Why Customers Choose Us
           </h2>
-          <div className="luxury-divider !my-4 !w-20 mx-auto" />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 scroll-reveal-group">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {features.map((feature, index) => {
             const Icon = feature.icon;
             return (
               <div
                 key={index}
-                className="bg-white border border-[var(--color-border)] rounded-xs p-6 sm:p-7 text-center shadow-2xs hover:border-[var(--color-gold)] hover:shadow-md transition-all duration-300 flex flex-col items-center"
+                className="bg-white border border-gray-150 rounded-lg p-6 text-center shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col items-center"
               >
-                <div className="inline-flex items-center justify-center w-13 h-13 border border-[var(--color-gold)]/60 bg-[var(--color-ivory)] rounded-full mb-4.5 text-[var(--color-gold)]">
+                <div className="inline-flex items-center justify-center w-12 h-12 bg-emerald-50 text-[#1f3c2a] rounded-full mb-3.5">
                   <Icon className="w-5 h-5" strokeWidth={1.75} />
                 </div>
-                <h3 className="font-serif text-base font-medium text-[var(--color-text)] mb-2 tracking-wide">
+                <h3 className="text-sm font-semibold text-gray-900 mb-1.5">
                   {feature.title}
                 </h3>
-                <p className="text-[var(--color-text-secondary)] text-xs leading-relaxed font-light">
+                <p className="text-xs text-gray-500 leading-relaxed font-normal">
                   {feature.desc}
                 </p>
               </div>

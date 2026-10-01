@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { X, Upload, Loader2, Image as ImageIcon, Trash2 } from "lucide-react";
+import { X, Upload, Loader2, Image as ImageIcon, Trash2, Link as LinkIcon } from "lucide-react";
 import Image from "next/image";
 import { createHeroSlideAction, updateHeroSlideAction } from "@/app/actions/hero.actions";
 import { uploadMediaAction } from "@/app/actions/media.actions";
@@ -11,23 +11,15 @@ export default function HeroSlideModal({ slide, isOpen, onClose, onSuccess }) {
   const isEditing = Boolean(slide);
 
   const [title, setTitle] = useState(slide?.title || "");
-  const [subtitle, setSubtitle] = useState(slide?.subtitle || "");
-  const [description, setDescription] = useState(slide?.description || "");
-  const [badgeText, setBadgeText] = useState(slide?.badgeText || "Pure Artisanal Essences");
   const [image, setImage] = useState(slide?.image || "");
-  const [mobileImage, setMobileImage] = useState(slide?.mobileImage || "");
   const [storagePath, setStoragePath] = useState(slide?.storagePath || "");
-  const [ctaText, setCtaText] = useState(slide?.ctaText || "Explore Collection");
-  const [ctaLink, setCtaLink] = useState(slide?.ctaLink || "/products");
-  const [secondaryCtaText, setSecondaryCtaText] = useState(slide?.secondaryCtaText || "");
-  const [secondaryCtaLink, setSecondaryCtaLink] = useState(slide?.secondaryCtaLink || "");
+  const [ctaLink, setCtaLink] = useState(slide?.ctaLink || "");
   const [isActive, setIsActive] = useState(slide ? Boolean(slide.isActive) : true);
   const [sortOrder, setSortOrder] = useState(slide?.sortOrder ?? 0);
 
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [mediaModalOpen, setMediaModalOpen] = useState(false);
-  const [mediaModalTarget, setMediaModalTarget] = useState("desktop");
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -35,39 +27,36 @@ export default function HeroSlideModal({ slide, isOpen, onClose, onSuccess }) {
 
     if (slide) {
       setTitle(slide.title || "");
-      setSubtitle(slide.subtitle || "");
-      setDescription(slide.description || "");
-      setBadgeText(slide.badgeText || "Pure Artisanal Essences");
       setImage(slide.image || "");
-      setMobileImage(slide.mobileImage || "");
       setStoragePath(slide.storagePath || "");
-      setCtaText(slide.ctaText || "Explore Collection");
-      setCtaLink(slide.ctaLink || "/products");
-      setSecondaryCtaText(slide.secondaryCtaText || "");
-      setSecondaryCtaLink(slide.secondaryCtaLink || "");
+      setCtaLink(slide.ctaLink || "");
       setIsActive(Boolean(slide.isActive));
       setSortOrder(slide.sortOrder ?? 0);
     } else {
       setTitle("");
-      setSubtitle("");
-      setDescription("");
-      setBadgeText("Pure Artisanal Essences");
       setImage("");
-      setMobileImage("");
       setStoragePath("");
-      setCtaText("Explore Collection");
-      setCtaLink("/products");
-      setSecondaryCtaText("");
-      setSecondaryCtaLink("");
+      setCtaLink("");
       setIsActive(true);
       setSortOrder(0);
     }
     setError("");
   }, [slide, isOpen]);
 
+  // ESC key to close
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (e.key === "Escape" && isOpen && !loading && !uploading && !mediaModalOpen) {
+        onClose();
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, loading, uploading, mediaModalOpen, onClose]);
+
   if (!isOpen) return null;
 
-  async function handleImageUpload(e, isMobile = false) {
+  async function handleImageUpload(e) {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -86,12 +75,8 @@ export default function HeroSlideModal({ slide, isOpen, onClose, onSuccess }) {
 
       const res = await uploadMediaAction(formData);
       if (res.success) {
-        if (isMobile) {
-          setMobileImage(res.url);
-        } else {
-          setImage(res.url);
-          if (res.storagePath) setStoragePath(res.storagePath);
-        }
+        setImage(res.url);
+        if (res.storagePath) setStoragePath(res.storagePath);
       } else {
         setError(res.error || "Failed to upload image.");
       }
@@ -104,12 +89,8 @@ export default function HeroSlideModal({ slide, isOpen, onClose, onSuccess }) {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    if (!title.trim()) {
-      setError("Slide title is required.");
-      return;
-    }
     if (!image.trim()) {
-      setError("Slide background image is required.");
+      setError("Please provide or upload a banner image.");
       return;
     }
 
@@ -117,17 +98,10 @@ export default function HeroSlideModal({ slide, isOpen, onClose, onSuccess }) {
     setError("");
 
     const payload = {
-      title,
-      subtitle,
-      description,
-      badgeText,
-      image,
-      mobileImage,
+      title: title.trim() || "Hero Banner",
+      image: image.trim(),
       storagePath,
-      ctaText,
-      ctaLink,
-      secondaryCtaText,
-      secondaryCtaLink,
+      ctaLink: ctaLink ? ctaLink.trim() : "",
       isActive,
       sortOrder: Number(sortOrder) || 0,
     };
@@ -155,17 +129,26 @@ export default function HeroSlideModal({ slide, isOpen, onClose, onSuccess }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
-      <div className="relative w-full max-w-2xl bg-white rounded-lg shadow-2xl border border-gray-200 my-8 overflow-hidden">
+      {/* Backdrop click to close */}
+      <div
+        className="fixed inset-0"
+        onClick={() => {
+          if (!loading && !uploading && !mediaModalOpen) onClose();
+        }}
+      />
+      <div className="relative w-full max-w-xl bg-white rounded-lg shadow-2xl border border-gray-200 my-8 overflow-hidden z-10">
         {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50/50">
           <div className="flex items-center gap-2.5">
             <ImageIcon className="w-5 h-5 text-[var(--color-gold)]" />
             <h3 className="text-base font-serif font-semibold text-gray-900">
-              {isEditing ? "Edit Hero Banner Slide" : "Create New Hero Banner Slide"}
+              {isEditing ? "Edit Hero Banner Image" : "Upload New Hero Banner"}
             </h3>
           </div>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close modal"
             className="p-1.5 text-gray-400 hover:text-gray-700 rounded-md hover:bg-gray-100 transition-colors"
           >
             <X size={18} />
@@ -180,79 +163,30 @@ export default function HeroSlideModal({ slide, isOpen, onClose, onSuccess }) {
             </div>
           )}
 
-          {/* Slide Title & Subtitle */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
-                Headline / Title *
-              </label>
-              <input
-                type="text"
-                required
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder="e.g. Royal Oud & French Florals"
-                className="w-full px-3 py-2 border border-gray-300 rounded-sm text-xs focus:border-[var(--color-gold)] focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
-                Badge / Tagline
-              </label>
-              <input
-                type="text"
-                value={badgeText}
-                onChange={(e) => setBadgeText(e.target.value)}
-                placeholder="e.g. Pure Artisanal Essences"
-                className="w-full px-3 py-2 border border-gray-300 rounded-sm text-xs focus:border-[var(--color-gold)] focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
-                Subtitle
-              </label>
-              <input
-                type="text"
-                value={subtitle}
-                onChange={(e) => setSubtitle(e.target.value)}
-                placeholder="e.g. Handcrafted Artisan Perfumery"
-                className="w-full px-3 py-2 border border-gray-300 rounded-sm text-xs focus:border-[var(--color-gold)] focus:outline-none"
-              />
-            </div>
-          </div>
-
-          {/* Description */}
+          {/* Main Banner Image */}
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
-              Description Body
-            </label>
-            <textarea
-              rows={2}
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder="e.g. Experience timeless elegance distilled into pure, concentrated perfume oils and signature creations."
-              className="w-full px-3 py-2 border border-gray-300 rounded-sm text-xs focus:border-[var(--color-gold)] focus:outline-none"
-            />
-          </div>
-
-          {/* Main Background Image */}
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
-              Desktop Background Image *
-            </label>
+            <div className="flex items-center justify-between mb-1.5">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700">
+                Hero Banner Image *
+              </label>
+              <span className="text-[11px] text-gray-400">
+                Recommended: 16:5 ratio (e.g. 3168x1344 or 1920x600)
+              </span>
+            </div>
 
             {image ? (
-              <div className="relative h-44 w-full border border-gray-200 rounded-sm overflow-hidden bg-gray-900 group mb-2">
+              <div className="relative aspect-[16/5] w-full border border-gray-200 rounded-sm overflow-hidden bg-gray-900 group mb-2 shadow-xs">
                 <Image
                   src={image}
-                  alt="Slide preview"
+                  alt={title || "Slide preview"}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-300 opacity-85"
+                  unoptimized
+                  className="object-cover object-center group-hover:scale-102 transition-transform duration-300"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-3">
-                  <span className="text-white text-[11px] font-medium truncate">{title || "Slide Preview"}</span>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-3">
+                  <span className="text-white text-xs font-medium truncate">
+                    {title || "Active Banner Preview"}
+                  </span>
                 </div>
                 <button
                   type="button"
@@ -267,14 +201,11 @@ export default function HeroSlideModal({ slide, isOpen, onClose, onSuccess }) {
                 </button>
               </div>
             ) : (
-              <div className="border-2 border-dashed border-gray-300 rounded-sm p-4 text-center hover:border-[var(--color-gold)] transition-colors mb-2 space-y-3">
+              <div className="border-2 border-dashed border-gray-300 rounded-sm p-6 text-center hover:border-[var(--color-gold)] transition-colors mb-2 space-y-3">
                 <div className="flex items-center justify-center gap-2">
                   <button
                     type="button"
-                    onClick={() => {
-                      setMediaModalTarget("desktop");
-                      setMediaModalOpen(true);
-                    }}
+                    onClick={() => setMediaModalOpen(true)}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--color-gold)] text-black text-xs font-semibold rounded-xs hover:bg-[var(--color-gold-light)] transition-colors shadow-xs"
                   >
                     <ImageIcon size={14} />
@@ -286,7 +217,7 @@ export default function HeroSlideModal({ slide, isOpen, onClose, onSuccess }) {
                   type="file"
                   id="hero-img-upload"
                   accept="image/*"
-                  onChange={(e) => handleImageUpload(e, false)}
+                  onChange={handleImageUpload}
                   className="hidden"
                 />
                 <label
@@ -294,12 +225,12 @@ export default function HeroSlideModal({ slide, isOpen, onClose, onSuccess }) {
                   className="cursor-pointer flex flex-col items-center gap-1 text-gray-500 hover:text-gray-900"
                 >
                   {uploading ? (
-                    <Loader2 size={20} className="animate-spin text-[var(--color-gold)]" />
+                    <Loader2 size={22} className="animate-spin text-[var(--color-gold)]" />
                   ) : (
-                    <Upload size={20} className="text-gray-400" />
+                    <Upload size={22} className="text-gray-400" />
                   )}
                   <span className="text-xs font-medium">
-                    {uploading ? "Uploading image..." : "Upload Slide Image (1920x800 recommended)"}
+                    {uploading ? "Uploading image..." : "Click to select banner image"}
                   </span>
                   <span className="text-[10px] text-gray-400">JPG, PNG, WEBP up to 25MB</span>
                 </label>
@@ -315,132 +246,105 @@ export default function HeroSlideModal({ slide, isOpen, onClose, onSuccess }) {
             />
           </div>
 
-          {/* Primary CTA */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-gray-50/70 p-3.5 rounded-sm border border-gray-200/80">
+          {/* Banner Label & Click Link */}
+          <div className="space-y-3 pt-2 border-t border-gray-150">
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Primary Button Text
+                Banner Name / Alt Text (Optional)
               </label>
               <input
                 type="text"
-                value={ctaText}
-                onChange={(e) => setCtaText(e.target.value)}
-                placeholder="e.g. Explore Collection"
-                className="w-full px-3 py-1.5 border border-gray-300 rounded-sm text-xs focus:border-[var(--color-gold)] focus:outline-none bg-white"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="e.g. 300+ Premium Perfume Oils Available"
+                className="w-full px-3 py-2 border border-gray-300 rounded-sm text-xs focus:border-[var(--color-gold)] focus:outline-none"
               />
+              <p className="text-[11px] text-gray-400 mt-0.5">
+                Used as image alt text for SEO &amp; Google Image search.
+              </p>
             </div>
+
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">
-                Primary Button Link
+              <label className="block text-xs font-medium text-gray-700 mb-1 flex items-center gap-1">
+                <LinkIcon size={12} className="text-gray-500" />
+                <span>Click Destination Link (Optional)</span>
               </label>
               <input
                 type="text"
                 value={ctaLink}
                 onChange={(e) => setCtaLink(e.target.value)}
-                placeholder="e.g. /products or /store"
-                className="w-full px-3 py-1.5 border border-gray-300 rounded-sm text-xs font-mono focus:border-[var(--color-gold)] focus:outline-none bg-white"
+                placeholder="e.g. /products or /store (Leave blank for non-clickable)"
+                className="w-full px-3 py-2 border border-gray-300 rounded-sm text-xs font-mono focus:border-[var(--color-gold)] focus:outline-none"
               />
-            </div>
-          </div>
-
-          {/* Secondary CTA */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-gray-50/70 p-3.5 rounded-sm border border-gray-200/80">
-            <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">
-                Secondary Button Text (Optional)
-              </label>
-              <input
-                type="text"
-                value={secondaryCtaText}
-                onChange={(e) => setSecondaryCtaText(e.target.value)}
-                placeholder="e.g. Discover Brands"
-                className="w-full px-3 py-1.5 border border-gray-300 rounded-sm text-xs focus:border-[var(--color-gold)] focus:outline-none bg-white"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">
-                Secondary Button Link (Optional)
-              </label>
-              <input
-                type="text"
-                value={secondaryCtaLink}
-                onChange={(e) => setSecondaryCtaLink(e.target.value)}
-                placeholder="e.g. /brands or /contact"
-                className="w-full px-3 py-1.5 border border-gray-300 rounded-sm text-xs font-mono focus:border-[var(--color-gold)] focus:outline-none bg-white"
-              />
+              <p className="text-[11px] text-gray-400 mt-0.5">
+                When a customer clicks the banner on the homepage, where should it take them?
+              </p>
             </div>
           </div>
 
           {/* Sort Order & Status */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center pt-2 border-t border-gray-150">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
+              <label className="block text-xs font-medium text-gray-700 mb-1">
                 Display Order (Lowest first)
               </label>
               <input
                 type="number"
                 value={sortOrder}
                 onChange={(e) => setSortOrder(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-sm text-xs font-semibold focus:border-[var(--color-gold)] focus:outline-none"
+                className="w-full px-3 py-1.5 border border-gray-300 rounded-sm text-xs focus:border-[var(--color-gold)] focus:outline-none"
               />
             </div>
 
-            <div className="pt-4 sm:pt-0">
-              <label className="flex items-center gap-2 cursor-pointer select-none">
+            <div className="flex items-center gap-3 pt-4 sm:pt-3">
+              <label className="relative inline-flex items-center cursor-pointer">
                 <input
                   type="checkbox"
                   checked={isActive}
                   onChange={(e) => setIsActive(e.target.checked)}
-                  className="w-4 h-4 accent-[var(--color-gold)] rounded cursor-pointer"
+                  className="sr-only peer"
                 />
-                <span className="text-xs font-semibold text-gray-800">
-                  Slide Active &amp; Live on Homepage
+                <div className="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+                <span className="ml-2.5 text-xs font-medium text-gray-700">
+                  {isActive ? "Live on Storefront" : "Draft / Hidden"}
                 </span>
               </label>
-              <span className="text-[10px] text-gray-400 block ml-6">
-                Uncheck to hide slide without deleting it.
-              </span>
             </div>
           </div>
 
-          {/* Modal Footer */}
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100">
+          {/* Form Actions */}
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-150">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-medium text-gray-600 hover:text-gray-900 transition-colors"
+              className="px-4 py-2 text-xs font-medium text-gray-600 hover:text-gray-900 border border-gray-200 rounded-sm hover:bg-gray-50 transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading || uploading}
-              className="inline-flex items-center gap-2 px-5 py-2 bg-[var(--color-charcoal)] hover:bg-[var(--color-gold)] text-white text-xs font-semibold uppercase tracking-wider transition-colors rounded-sm shadow-xs disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2 bg-[#1f3c2a] hover:bg-[#162c1f] text-white text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors shadow-xs disabled:opacity-50"
             >
-              {loading && <Loader2 size={14} className="animate-spin" />}
-              <span>{isEditing ? "Save Changes" : "Create Slide"}</span>
+              {loading && <Loader2 size={13} className="animate-spin" />}
+              <span>{isEditing ? "Update Banner" : "Save Banner"}</span>
             </button>
           </div>
         </form>
       </div>
 
-      <MediaLibraryModal
-        isOpen={mediaModalOpen}
-        onClose={() => setMediaModalOpen(false)}
-        onSelect={(item) => {
-          if (item?.url) {
-            if (mediaModalTarget === "mobile") {
-              setMobileImage(item.url);
-            } else {
-              setImage(item.url);
-              setStoragePath(item.storagePath || "");
-            }
-          }
-        }}
-        multiple={false}
-        initialBucket="product-images"
-        title="Select Hero Slide Image"
-      />
+      {/* Media Library Selector */}
+      {mediaModalOpen && (
+        <MediaLibraryModal
+          isOpen={mediaModalOpen}
+          onClose={() => setMediaModalOpen(false)}
+          onSelect={(media) => {
+            setImage(media.url);
+            if (media.storagePath) setStoragePath(media.storagePath);
+            setMediaModalOpen(false);
+          }}
+        />
+      )}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import prisma from "@/lib/prisma";
 import ProductPageClient from "./ProductPageClient";
 import { notFound } from "next/navigation";
@@ -5,18 +6,68 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { SITE_CONFIG } from "@/lib/seo";
 import { serialize } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
+
+// Pre-render published products at build time for instant loads with zero latency
+export async function generateStaticParams() {
+  try {
+    const products = await prisma.product.findMany({
+      where: { status: "PUBLISHED", isActive: true },
+      select: { slug: true },
+    });
+    return products.map((p) => ({ slug: p.slug }));
+  } catch (err) {
+    console.error("Error generating static params for products:", err);
+    return [];
+  }
+}
+
+// Memoized query using React cache: deduplicates between generateMetadata and ProductDetailPage
+const getProductBySlug = cache(async (slug) => {
+  return prisma.product.findUnique({
+    where: { slug },
+    include: {
+      category: {
+        include: {
+          attributes: {
+            include: { options: true },
+          },
+        },
+      },
+      images: {
+        orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }],
+      },
+      attributeValues: {
+        include: { attribute: true },
+      },
+      options: {
+        orderBy: { position: "asc" },
+        include: { values: true },
+      },
+      variants: {
+        where: { isActive: true },
+        orderBy: { price: "asc" },
+        include: {
+          optionValues: {
+            include: {
+              optionValue: {
+                include: { option: true },
+              },
+            },
+          },
+        },
+      },
+      reviews: {
+        where: { status: "APPROVED" },
+        orderBy: { createdAt: "desc" },
+      },
+    },
+  });
+});
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-
-  const product = await prisma.product.findUnique({
-    where: { slug },
-    include: {
-      category: { select: { name: true } },
-      images: { orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }], take: 1 },
-    },
-  });
+  const product = await getProductBySlug(slug);
 
   if (!product || product.status !== "PUBLISHED" || !product.isActive) {
     return {
@@ -64,74 +115,35 @@ export async function generateMetadata({ params }) {
 
 export default async function ProductDetailPage({ params }) {
   const { slug } = await params;
-
-  const [product, settings] = await Promise.all([
-    prisma.product.findUnique({
-      where: { slug },
-      include: {
-        category: {
-          include: {
-            attributes: {
-              include: { options: true },
-            },
-          },
-        },
-        images: {
-          orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }],
-        },
-        attributeValues: {
-          include: { attribute: true },
-        },
-        options: {
-          orderBy: { position: "asc" },
-          include: { values: true },
-        },
-        variants: {
-          where: { isActive: true },
-          orderBy: { price: "asc" },
-          include: {
-            optionValues: {
-              include: {
-                optionValue: {
-                  include: { option: true },
-                },
-              },
-            },
-          },
-        },
-        reviews: {
-          where: { status: "APPROVED" },
-          orderBy: { createdAt: "desc" },
-        },
-      },
-    }),
-    prisma.storeSettings.findFirst(),
-  ]);
+  const product = await getProductBySlug(slug);
 
   if (!product || product.status !== "PUBLISHED" || !product.isActive) {
     notFound();
   }
 
-  // Related products from same category
-  const relatedProducts = product.categoryId
-    ? await prisma.product.findMany({
-        where: {
-          categoryId: product.categoryId,
-          id: { not: product.id },
-          status: "PUBLISHED",
-          isActive: true,
-        },
-        take: 6,
-        include: {
-          images: {
-            orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }],
+  // Fetch settings and related products in parallel
+  const [settings, relatedProducts] = await Promise.all([
+    prisma.storeSettings.findFirst(),
+    product.categoryId
+      ? prisma.product.findMany({
+          where: {
+            categoryId: product.categoryId,
+            id: { not: product.id },
+            status: "PUBLISHED",
+            isActive: true,
           },
-          category: { select: { id: true, name: true, slug: true } },
-          brand: { select: { id: true, name: true, slug: true } },
-          reviews: { where: { status: "APPROVED" }, select: { rating: true } },
-        },
-      })
-    : [];
+          take: 6,
+          include: {
+            images: {
+              orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }],
+            },
+            category: { select: { id: true, name: true, slug: true } },
+            brand: { select: { id: true, name: true, slug: true } },
+            reviews: { where: { status: "APPROVED" }, select: { rating: true } },
+          },
+        })
+      : Promise.resolve([]),
+  ]);
 
   const breadcrumbs = [
     { name: "Home", href: "/" },

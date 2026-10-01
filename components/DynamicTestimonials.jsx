@@ -7,22 +7,21 @@ export default function DynamicTestimonials({ testimonials = [] }) {
   }
 
   return (
-    <section className="py-16 px-6 max-w-7xl mx-auto bg-white/40 my-8 rounded-xs border border-[var(--color-border)]">
-      <div className="text-center mb-12 scroll-reveal">
-        <p className="text-[var(--color-gold)] text-xs tracking-[0.25em] uppercase mb-2 font-medium">
+    <section className="py-6 sm:py-14 px-4 sm:px-6 max-w-7xl mx-auto my-3 sm:my-8 rounded-lg border border-gray-150 bg-gray-50/50">
+      <div className="text-center mb-5 sm:mb-8">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-[#1f3c2a] block">
           Voices of Distinction
-        </p>
-        <h2 className="text-3xl md:text-4xl font-serif font-light text-[var(--color-text)]">
+        </span>
+        <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900 mt-1">
           Customer Testimonials
         </h2>
-        <div className="luxury-divider" />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 scroll-reveal-group">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
         {testimonials.map((t) => (
           <div
             key={t.id}
-            className="p-6 bg-white border border-[var(--color-border)] shadow-xs rounded-xs flex flex-col justify-between hover:border-[var(--color-gold)] transition-colors"
+            className="p-6 bg-white border border-gray-150 shadow-2xs rounded-lg flex flex-col justify-between hover:shadow-md transition-all duration-300"
           >
             <div>
               <div className="flex items-center justify-between mb-4">

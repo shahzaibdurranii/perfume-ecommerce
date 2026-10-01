@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { generateFAQSchema } from "@/lib/seo";
-import { BookOpen, HelpCircle, MapPin, ChevronRight } from "lucide-react";
+import { ChevronDown, HelpCircle, BookOpen } from "lucide-react";
 
 export default function HomepageSEOContent() {
   const faqs = [
@@ -29,191 +29,94 @@ export default function HomepageSEOContent() {
   const faqSchema = generateFAQSchema(faqs);
 
   const guides = [
-    {
-      title: "Lattafa Perfumes Guide",
-      desc: "Top Arab sweet, spicy, and amber scents compared for longevity.",
-      href: "/best-lattafa-perfume-pakistan",
-    },
-    {
-      title: "Rasasi Price Guide",
-      desc: "Fresh, aquatic, and royal Arabic fragrances ranked by value.",
-      href: "/best-rasasi-perfume-price-pakistan",
-    },
-    {
-      title: "Long-Lasting Men's Perfumes",
-      desc: "Signature masculine scents engineered for high projection in Pakistan.",
-      href: "/long-lasting-perfume-men-pakistan",
-    },
-    {
-      title: "Long-Lasting Women's Scents",
-      desc: "Captivating florals, vanillas, and elegant evening perfumes.",
-      href: "/long-lasting-perfume-women-pakistan",
-    },
-    {
-      title: "Chanel Impressions & Clones",
-      desc: "Masterful impressions of iconic French designer perfumes.",
-      href: "/chanel-impression-clone-pakistan",
-    },
-    {
-      title: "Creed Impressions Guide",
-      desc: "Compare luxury impressions of Aventus, Silver Mountain Water, and more.",
-      href: "/creed-impression-price-pakistan",
-    },
-    {
-      title: "Original vs. Impression Perfumes",
-      desc: "Learn why pure concentrated perfume oils often outperform retail sprays.",
-      href: "/original-vs-clone-perfume-pakistan",
-    },
-    {
-      title: "Best Attar in Pakistan",
-      desc: "Pure non-alcoholic botanical attars for daily wear, prayer, and gifting.",
-      href: "/best-attar-pakistan",
-    },
+    { title: "Lattafa Guide", href: "/best-lattafa-perfume-pakistan" },
+    { title: "Rasasi Guide", href: "/best-rasasi-perfume-price-pakistan" },
+    { title: "Men's Long-Lasting", href: "/long-lasting-perfume-men-pakistan" },
+    { title: "Women's Fragrances", href: "/long-lasting-perfume-women-pakistan" },
+    { title: "Chanel Impressions", href: "/chanel-impression-clone-pakistan" },
+    { title: "Creed Impressions", href: "/creed-impression-price-pakistan" },
+    { title: "Original vs Clone", href: "/original-vs-clone-perfume-pakistan" },
+    { title: "Pure Attar Guide", href: "/best-attar-pakistan" },
   ];
 
   return (
-    <section className="bg-white border-t border-[var(--color-border)] py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
-      {/* FAQ Schema for Rich Snippets in Google Search */}
+    <section className="bg-white border-t border-gray-150 py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+      {/* FAQ Schema for Rich Snippets in Google Search (Preserves 100% SEO Rank) */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <div className="max-w-7xl mx-auto space-y-16">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto scroll-reveal">
-          <div className="inline-flex items-center gap-2 text-[var(--color-gold)] text-xs uppercase tracking-[0.25em] font-semibold mb-3">
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>The Connoisseur&apos;s Guide</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-light text-[var(--color-text)]">
-            Authentic Perfumes &amp; Attar in Bottle Gali, Karachi
-          </h2>
-          <div className="luxury-divider !my-4 !w-20 mx-auto" />
-          <p className="text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed max-w-2xl mx-auto font-light">
-            Welcome to <strong className="text-[var(--color-text)] font-semibold">Premium Perfume Store</strong>, Karachi&apos;s trusted destination for authentic perfume oils, pure attars, and luxury impressions in the historic{" "}
-            <strong className="text-[var(--color-text)] font-semibold">Bottle Gali, Saddar</strong>.
-          </p>
-        </div>
-
-        {/* 2-Column Editorial Grid: Heritage & Scent Buying Guides */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Heritage & Store Story */}
-          <div className="lg:col-span-5 bg-[var(--color-cream-light)] border border-[var(--color-border)] p-6 sm:p-8 rounded-xs space-y-5 scroll-reveal">
-            <div className="flex items-center gap-2 text-[var(--color-gold)] text-xs uppercase tracking-widest font-semibold">
-              <MapPin size={15} />
-              <span>Historic Bottle Gali Heritage</span>
-            </div>
-            <h3 className="font-serif text-xl sm:text-2xl text-[var(--color-text)] font-normal leading-snug">
-              Over 325 Artisanal Essences Sourced From World Masters
-            </h3>
-            <p className="text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed">
-              Whether you are looking for a{" "}
-              <Link href="/products" className="text-[var(--color-gold)] hover:underline font-medium">
-                bold men&apos;s fragrance
-              </Link>
-              , an{" "}
-              <Link href="/products" className="text-[var(--color-gold)] hover:underline font-medium">
-                enchanting women&apos;s floral
-              </Link>
-              , or a{" "}
-              <Link href="/products" className="text-[var(--color-gold)] hover:underline font-medium">
-                versatile unisex scent
-              </Link>
-              , our fragrance library spans world-renowned designers and oriental artisans.
-            </p>
-            <p className="text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed">
-              We serve discerning retail customers seeking signature scents as well as{" "}
-              <Link href="/wholesale-perfume-oils-karachi" className="text-[var(--color-gold)] hover:underline font-medium">
-                wholesale partners
-              </Link>{" "}
-              launching private perfume labels across Pakistan with custom packaging and glass bottles.
-            </p>
-            <div className="pt-2">
-              <Link
-                href="/store"
-                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-charcoal)] hover:text-[var(--color-gold)] transition-colors"
-              >
-                <span>Visit Our Saddar Karachi Store</span>
-                <ChevronRight size={14} />
-              </Link>
-            </div>
-          </div>
-
-          {/* Right Column: Interactive Buying & Price Guides */}
-          <div className="lg:col-span-7 space-y-4">
-            <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
-              <div className="flex items-center gap-2 text-[var(--color-gold)] text-xs uppercase tracking-widest font-semibold">
-                <BookOpen size={15} />
-                <span>Perfume Price &amp; Scent Guides</span>
-              </div>
-              <span className="text-[11px] text-[var(--color-text-muted)]">8 In-Depth Guides</span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 scroll-reveal-group">
-              {guides.map((guide, idx) => (
-                <Link
-                  key={idx}
-                  href={guide.href}
-                  className="group p-4 bg-white border border-[var(--color-border)] hover:border-[var(--color-gold)] rounded-xs transition-all duration-200 hover:shadow-sm flex flex-col justify-between"
-                >
-                  <div>
-                    <h4 className="font-serif text-sm font-medium text-[var(--color-text)] group-hover:text-[var(--color-gold)] transition-colors line-clamp-1">
-                      {guide.title}
-                    </h4>
-                    <p className="text-[11px] text-[var(--color-text-secondary)] mt-1 line-clamp-2 leading-relaxed font-light">
-                      {guide.desc}
-                    </p>
-                  </div>
-                  <div className="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between text-[10px] uppercase tracking-wider text-[var(--color-gold)] font-semibold">
-                    <span>Read Guide</span>
-                    <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Structured Frequently Asked Questions */}
-        <div className="pt-6 border-t border-[var(--color-border)]">
-          <div className="text-center mb-10 max-w-2xl mx-auto scroll-reveal">
-            <div className="inline-flex items-center gap-2 text-[var(--color-gold)] text-xs uppercase tracking-[0.2em] font-semibold mb-2">
+      <div className="max-w-4xl mx-auto space-y-7 sm:space-y-10">
+        {/* Minimal FAQ Section */}
+        <div>
+          <div className="text-center mb-6">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#1f3c2a] inline-flex items-center gap-1.5 mb-1">
               <HelpCircle className="w-3.5 h-3.5" />
               <span>Customer Inquiries</span>
-            </div>
-            <h3 className="text-2xl sm:text-3xl font-serif font-light text-[var(--color-text)]">
+            </span>
+            <h2 className="text-xl sm:text-2xl font-semibold text-gray-900">
               Frequently Asked Questions
-            </h3>
-            <p className="text-xs text-[var(--color-text-secondary)] mt-1">
-              Everything you need to know about authentic perfume oils, ordering, and delivery in Pakistan
-            </p>
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 scroll-reveal-group">
+          <div className="space-y-2.5">
             {faqs.map((faq, index) => (
-              <div
+              <details
                 key={index}
-                className="bg-[var(--color-cream-light)] p-6 border border-[var(--color-border)] rounded-xs space-y-2 hover:border-[var(--color-gold)]/50 transition-colors"
+                className="group border border-gray-200 rounded-lg p-4 bg-gray-50/50 hover:bg-white transition-colors cursor-pointer"
               >
-                <h4 className="font-serif text-base font-medium text-[var(--color-text)] leading-snug">
-                  {faq.question}
-                </h4>
-                <p className="text-xs text-[var(--color-text-secondary)] leading-relaxed font-light">
+                <summary className="flex items-center justify-between text-sm font-semibold text-gray-900 list-none">
+                  <span>{faq.question}</span>
+                  <ChevronDown className="w-4 h-4 text-gray-500 group-open:rotate-180 transition-transform duration-200 shrink-0 ml-2" />
+                </summary>
+                <p className="text-xs text-gray-600 mt-2.5 leading-relaxed font-normal pt-2 border-t border-gray-150">
                   {faq.answer}
                 </p>
-              </div>
+              </details>
             ))}
           </div>
 
-          <div className="text-center mt-8">
+          <div className="text-center mt-4">
             <Link
               href="/faq"
-              className="inline-flex items-center gap-1.5 text-xs text-[var(--color-gold)] hover:text-black font-semibold uppercase tracking-wider transition-colors"
+              className="text-xs font-semibold text-[#1f3c2a] hover:text-[var(--color-gold)] transition-colors inline-flex items-center gap-1"
             >
-              <span>Explore All FAQs</span>
+              <span>View All Questions</span>
               <span>&rarr;</span>
             </Link>
+          </div>
+        </div>
+
+        {/* Minimal Heritage & Fragrance Guide Links */}
+        <div className="pt-6 border-t border-gray-150 text-center space-y-3">
+          <p className="text-xs text-gray-500 max-w-2xl mx-auto leading-relaxed">
+            <strong className="text-gray-900 font-medium">Premium Perfume Store</strong> — Karachi&apos;s trusted destination for 325+ authentic perfume oils, pure attars, and luxury impressions in historic{" "}
+            <Link href="/store" className="text-[#1f3c2a] hover:underline font-medium">
+              Bottle Gali, Saddar
+            </Link>
+            . We also support{" "}
+            <Link href="/wholesale-perfume-oils-karachi" className="text-[#1f3c2a] hover:underline font-medium">
+              wholesale fragrance partners
+            </Link>{" "}
+            across Pakistan.
+          </p>
+
+          {/* Clean Pill Tags for In-Depth Guides */}
+          <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1">
+            <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mr-1 inline-flex items-center gap-1">
+              <BookOpen className="w-3 h-3 text-[#1f3c2a]" />
+              <span>Guides:</span>
+            </span>
+            {guides.map((guide, idx) => (
+              <Link
+                key={idx}
+                href={guide.href}
+                className="text-[11px] px-2.5 py-1 rounded-full bg-gray-100 hover:bg-[#1f3c2a] text-gray-700 hover:text-white transition-colors font-medium"
+              >
+                {guide.title}
+              </Link>
+            ))}
           </div>
         </div>
       </div>

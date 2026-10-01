@@ -2,10 +2,9 @@ import { Suspense } from "react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import TrackOrderClient from "./TrackOrderClient";
 import { getStoreSettingsAction } from "@/app/actions/settings.actions";
-import { trackOrderAction } from "@/app/actions/order.actions";
 import { SITE_CONFIG } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata = {
   title: "Track Your Order | Live Shipment Status | Premium Perfume Store",
@@ -16,16 +15,8 @@ export const metadata = {
   },
 };
 
-export default async function TrackOrderPage({ searchParams }) {
-  const params = await searchParams;
-  const orderNumber = params?.orderNumber || "";
-
-  const [settings, initialOrderRes] = await Promise.all([
-    getStoreSettingsAction(),
-    orderNumber ? trackOrderAction(orderNumber) : Promise.resolve(null),
-  ]);
-
-  const initialOrder = initialOrderRes?.success ? initialOrderRes.order : null;
+export default async function TrackOrderPage() {
+  const settings = await getStoreSettingsAction();
 
   const breadcrumbs = [
     { name: "Home", href: "/" },
@@ -37,8 +28,8 @@ export default async function TrackOrderPage({ searchParams }) {
       <div className="max-w-4xl mx-auto space-y-6">
         <Breadcrumbs items={breadcrumbs} />
 
-        <Suspense fallback={<div className="p-12 text-center text-xs text-gray-500">Loading order tracker...</div>}>
-          <TrackOrderClient initialOrder={initialOrder} settings={settings} />
+        <Suspense fallback={null}>
+          <TrackOrderClient settings={settings} />
         </Suspense>
       </div>
     </main>

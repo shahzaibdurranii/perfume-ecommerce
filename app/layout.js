@@ -1,11 +1,11 @@
 import { Suspense } from "react";
-import { Inter, Cormorant_Garamond } from "next/font/google";
-import { headers } from "next/headers";
+import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 import StoreLayoutWrapper from "@/components/StoreLayoutWrapper";
 import { CartProvider } from "@/components/CartProvider";
 import TopProgressBar from "@/components/TopProgressBar";
 import { getStoreSettingsAction } from "@/app/actions/settings.actions";
+import { getCategoriesAction } from "@/app/actions/category.actions";
 import {
   SITE_CONFIG,
   generateOrganizationSchema,
@@ -13,10 +13,10 @@ import {
 } from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const cormorant = Cormorant_Garamond({
+const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["300", "400", "600"],
-  variable: "--font-cormorant",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-outfit",
 });
 
 export const metadata = {
@@ -94,14 +94,19 @@ export const metadata = {
   category: "Shopping",
 };
 
+export const revalidate = 60;
+
 export default async function RootLayout({ children }) {
-  const requestHeaders = await headers();
-  const isMaintenanceMode = requestHeaders.get("x-maintenance-mode") === "true";
+  const isMaintenanceMode = process.env.MAINTENANCE_MODE?.toLowerCase() === "true";
 
   let settings = null;
+  let categories = [];
   if (!isMaintenanceMode) {
     try {
-      settings = await getStoreSettingsAction();
+      [settings, categories] = await Promise.all([
+        getStoreSettingsAction(),
+        getCategoriesAction({ activeOnly: true }),
+      ]);
     } catch {
       // Graceful fallback if database is unreachable
     }
@@ -134,7 +139,7 @@ export default async function RootLayout({ children }) {
         <meta name="ICBM" content="24.8550421, 67.0090323" />
       </head>
       <body
-        className={`${inter.variable} ${cormorant.variable} font-sans antialiased`}
+        className={`${inter.variable} ${outfit.variable} font-sans antialiased`}
       >
         <Suspense fallback={null}>
           <TopProgressBar />
@@ -142,6 +147,7 @@ export default async function RootLayout({ children }) {
         <CartProvider>
           <StoreLayoutWrapper
             initialSettings={settings}
+            initialCategories={categories}
             isMaintenanceMode={isMaintenanceMode}
           >
             {children}

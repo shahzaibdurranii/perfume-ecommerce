@@ -16,6 +16,7 @@ import ScrollRevealObserver from "@/components/ScrollRevealObserver";
 export default function StoreLayoutWrapper({
   children,
   initialSettings = null,
+  initialCategories = [],
   isMaintenanceMode = false,
 }) {
   const pathname = usePathname();
@@ -28,7 +29,7 @@ export default function StoreLayoutWrapper({
   return (
     <>
       <ScrollRevealObserver />
-      <Navbar initialSettings={initialSettings} />
+      <Navbar initialSettings={initialSettings} initialCategories={initialCategories} />
       <main className="min-h-screen">{children}</main>
       <Footer initialSettings={initialSettings} />
       <CartDrawer />

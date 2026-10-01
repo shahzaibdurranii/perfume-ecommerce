@@ -1,5 +1,3 @@
-import BrandPageSkeleton from "@/components/skeletons/BrandPageSkeleton";
-
-export default function BrandDetailLoading() {
-  return <BrandPageSkeleton />;
+export default function BrandLoading() {
+  return null;
 }

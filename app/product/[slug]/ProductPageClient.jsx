@@ -66,8 +66,8 @@ export default function ProductPageClient({
       return Object.entries(selectedOptions).every(([optName, valName]) => {
         return pairs.some(
           (p) =>
-            p.optionValue.option.name === optName &&
-            p.optionValue.name === valName
+            p?.optionValue?.option?.name === optName &&
+            p?.optionValue?.name === valName
         );
       });
     }) || product.variants[0];
@@ -180,6 +180,7 @@ Please confirm availability and delivery details.`;
   const [reviewSubmitting, setReviewSubmitting] = useState(false);
   const [reviewSuccess, setReviewSuccess] = useState("");
   const [reviewError, setReviewError] = useState("");
+  const [activeBottomTab, setActiveBottomTab] = useState("description");
 
   async function handleImageUpload(e) {
     const files = Array.from(e.target.files || []);
@@ -626,295 +627,349 @@ Please confirm availability and delivery details.`;
         </div>
       </div>
 
-      {/* Product Information & Attributes Tabs */}
-      <div className="border-t border-[var(--color-border)] pt-12 space-y-12">
-        {/* Full Description */}
-        {product.description && (
-          <section className="max-w-3xl mx-auto space-y-4">
-            <h2 className="text-2xl font-serif font-light text-[var(--color-text)] text-center">
-              Product Overview &amp; Specifications
-            </h2>
-            {product.description.includes("<") ? (
-              <div
-                className="rich-prose max-w-none text-sm leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: product.description }}
-              />
-            ) : (
-              <div className="text-sm text-[var(--color-text-secondary)] leading-relaxed whitespace-pre-line space-y-4">
-                {product.description}
-              </div>
-            )}
-          </section>
-        )}
+      {/* Modern Product Information Tabs (AM Fragrances / Scents 'N Stories Style) */}
+      <div className="border-t border-gray-200 pt-10 mt-10 space-y-8 max-w-5xl mx-auto">
+        {/* Tab Headers */}
+        <div className="flex items-center justify-center border-b border-gray-200 gap-4 sm:gap-10 overflow-x-auto scrollbar-hide">
+          <button
+            type="button"
+            onClick={() => setActiveBottomTab("description")}
+            className={`pb-3 text-xs sm:text-sm font-semibold uppercase tracking-wider transition-colors cursor-pointer border-b-2 -mb-px ${
+              activeBottomTab === "description"
+                ? "text-[#1f3c2a] border-[#1f3c2a]"
+                : "text-gray-400 border-transparent hover:text-gray-800"
+            }`}
+          >
+            Description
+          </button>
 
-        {/* Fragrance Profile & Specifications (Replaces generic Technical Details) */}
-        {formattedAttributes.length > 0 && (
-          <section className="max-w-4xl mx-auto space-y-6">
-            <div className="text-center space-y-1.5">
-              <span className="text-[10px] uppercase tracking-[0.25em] text-[var(--color-gold)] font-medium">
-                Fragrance Architecture
-              </span>
-              <h3 className="text-2xl font-serif font-light text-[var(--color-text)]">
-                Olfactory Profile &amp; Specifications
-              </h3>
-              <div className="w-12 h-0.5 bg-[var(--color-gold)]/40 mx-auto" />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-              {formattedAttributes.map((attr) => (
-                <div
-                  key={attr.id}
-                  className="bg-white border border-[var(--color-border)] p-4 rounded-xs shadow-2xs hover:border-[var(--color-gold)]/60 transition-all flex flex-col justify-between space-y-2.5"
-                >
-                  <div className="flex items-center justify-between border-b border-[var(--color-border)]/50 pb-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--color-gold)]">
-                      {attr.name}
-                    </span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-gold)]/60" />
-                  </div>
-                  <p className="text-sm font-serif font-medium text-[var(--color-text)] leading-snug">
-                    {attr.displayVal}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Customer Reviews Section */}
-        <section className="max-w-3xl mx-auto border-t border-[var(--color-border)] pt-12 space-y-8">
-          <div className="text-center">
-            <h2 className="text-2xl font-serif font-light text-[var(--color-text)]">
-              Customer Reviews ({reviews.length})
-            </h2>
-            <div className="luxury-divider !my-3" />
-          </div>
-
-          {/* Approved Reviews List */}
-          {reviews.length > 0 ? (
-            <div className="space-y-4">
-              {reviews.map((rev) => (
-                <div
-                  key={rev.id}
-                  className="luxury-card p-5 space-y-2 bg-white"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-0.5">
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <Star
-                          key={i}
-                          size={13}
-                          className={
-                            i < rev.rating
-                              ? "text-amber-400 fill-amber-400"
-                              : "text-gray-300 fill-none"
-                          }
-                        />
-                      ))}
-                    </div>
-                    <span className="text-[11px] text-gray-400">
-                      {new Date(rev.createdAt).toLocaleDateString()}
-                    </span>
-                  </div>
-                  {rev.title && (
-                    <h4 className="text-xs font-semibold text-gray-900">{rev.title}</h4>
-                  )}
-                  <p className="text-xs text-[var(--color-text-secondary)] leading-relaxed">
-                    {rev.comment}
-                  </p>
-                  {(() => {
-                    let parsedImages = [];
-                    try {
-                      if (rev.images) {
-                        parsedImages = typeof rev.images === "string" ? JSON.parse(rev.images) : rev.images;
-                      }
-                    } catch {
-                      parsedImages = [];
-                    }
-                    if (!parsedImages || parsedImages.length === 0) return null;
-                    return (
-                      <div className="flex flex-wrap gap-2 pt-1">
-                        {parsedImages.map((imgUrl, imgIdx) => (
-                          <button
-                            key={imgIdx}
-                            type="button"
-                            onClick={() => setLightboxImg(imgUrl)}
-                            className="relative w-16 h-16 rounded-xs border border-gray-200 overflow-hidden shrink-0 group hover:opacity-90 transition-opacity focus:outline-none focus:ring-1 focus:ring-[var(--color-gold)] cursor-pointer"
-                          >
-                            <img
-                              src={imgUrl}
-                              alt={`Customer review photo ${imgIdx + 1}`}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                            />
-                            <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white">
-                              <Maximize2 size={13} />
-                            </div>
-                          </button>
-                        ))}
-                      </div>
-                    );
-                  })()}
-                  <span className="text-[11px] font-medium text-[var(--color-gold)] block">
-                    — {rev.customerName}
-                  </span>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <p className="text-center text-xs text-gray-400 italic">
-              No customer reviews yet. Be the first to share your experience with this fragrance.
-            </p>
+          {formattedAttributes.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setActiveBottomTab("notes")}
+              className={`pb-3 text-xs sm:text-sm font-semibold uppercase tracking-wider transition-colors cursor-pointer border-b-2 -mb-px ${
+                activeBottomTab === "notes"
+                  ? "text-[#1f3c2a] border-[#1f3c2a]"
+                  : "text-gray-400 border-transparent hover:text-gray-800"
+              }`}
+            >
+              Fragrance Notes
+            </button>
           )}
 
-          {/* Write a Review Form */}
-          <form
-            onSubmit={handleReviewSubmit}
-            className="luxury-card p-6 space-y-4 bg-[var(--color-ivory)] border border-[var(--color-border)]"
+          <button
+            type="button"
+            onClick={() => setActiveBottomTab("delivery")}
+            className={`pb-3 text-xs sm:text-sm font-semibold uppercase tracking-wider transition-colors cursor-pointer border-b-2 -mb-px ${
+              activeBottomTab === "delivery"
+                ? "text-[#1f3c2a] border-[#1f3c2a]"
+                : "text-gray-400 border-transparent hover:text-gray-800"
+            }`}
           >
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-[var(--color-text)]">
-              Write a Review
-            </h3>
+            Delivery &amp; Guarantee
+          </button>
 
-            {reviewSuccess && (
-              <div className="p-3 bg-emerald-50 text-emerald-800 text-xs border border-emerald-200">
-                {reviewSuccess}
-              </div>
-            )}
-            {reviewError && (
-              <div className="p-3 bg-red-50 text-red-700 text-xs border border-red-200">
-                {reviewError}
-              </div>
-            )}
+          <button
+            type="button"
+            onClick={() => setActiveBottomTab("reviews")}
+            className={`pb-3 text-xs sm:text-sm font-semibold uppercase tracking-wider transition-colors cursor-pointer border-b-2 -mb-px ${
+              activeBottomTab === "reviews"
+                ? "text-[#1f3c2a] border-[#1f3c2a]"
+                : "text-gray-400 border-transparent hover:text-gray-800"
+            }`}
+          >
+            Reviews ({reviews.length})
+          </button>
+        </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-medium text-gray-700 mb-1">
-                  Your Name *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={reviewName}
-                  onChange={(e) => setReviewName(e.target.value)}
-                  placeholder="e.g. Tariq Khan"
-                  className="w-full px-3 py-2 bg-white border border-gray-300 text-xs focus:outline-none"
-                />
-              </div>
+        {/* Tab Contents */}
+        <div className="py-2">
+          {/* TAB 1: Description */}
+          {activeBottomTab === "description" && (
+            <div className="max-w-3xl mx-auto space-y-4 text-center sm:text-left animate-in fade-in duration-200">
+              {product.description ? (
+                product.description.includes("<") ? (
+                  <div
+                    className="rich-prose max-w-none text-sm text-gray-700 leading-relaxed"
+                    dangerouslySetInnerHTML={{ __html: product.description }}
+                  />
+                ) : (
+                  <div className="text-sm text-gray-700 leading-relaxed whitespace-pre-line">
+                    {product.description}
+                  </div>
+                )
+              ) : (
+                <p className="text-xs text-gray-400 italic text-center">
+                  No additional description available for this fragrance.
+                </p>
+              )}
+            </div>
+          )}
 
-              <div>
-                <label className="block text-xs font-medium text-gray-700 mb-1">
-                  Rating (Stars) *
-                </label>
-                <select
-                  value={reviewRating}
-                  onChange={(e) => setReviewRating(Number(e.target.value))}
-                  className="w-full px-3 py-2 bg-white border border-gray-300 text-xs focus:outline-none"
-                >
-                  <option value={5}>★★★★★ (5 Stars - Outstanding)</option>
-                  <option value={4}>★★★★☆ (4 Stars - Very Good)</option>
-                  <option value={3}>★★★☆☆ (3 Stars - Average)</option>
-                  <option value={2}>★★☆☆☆ (2 Stars - Below Average)</option>
-                  <option value={1}>★☆☆☆☆ (1 Star - Poor)</option>
-                </select>
+          {/* TAB 2: Fragrance Architecture & Notes */}
+          {activeBottomTab === "notes" && formattedAttributes.length > 0 && (
+            <div className="max-w-4xl mx-auto space-y-4 animate-in fade-in duration-200">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                {formattedAttributes.map((attr) => (
+                  <div
+                    key={attr.id}
+                    className="bg-gray-50/70 border border-gray-200 p-4 rounded-lg flex flex-col justify-between space-y-1.5"
+                  >
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#1f3c2a]">
+                      {attr.name}
+                    </span>
+                    <p className="text-sm font-medium text-gray-900 leading-snug">
+                      {attr.displayVal}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
+          )}
 
-            <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">
-                Review Title (Optional)
-              </label>
-              <input
-                type="text"
-                value={reviewTitle}
-                onChange={(e) => setReviewTitle(e.target.value)}
-                placeholder="e.g. Unbelievable sillage and longevity!"
-                className="w-full px-3 py-2 bg-white border border-gray-300 text-xs focus:outline-none"
-              />
+          {/* TAB 3: Delivery & Authenticity Guarantee */}
+          {activeBottomTab === "delivery" && (
+            <div className="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 animate-in fade-in duration-200">
+              <div className="bg-gray-50/70 border border-gray-200 p-5 rounded-lg space-y-2">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#1f3c2a] flex items-center gap-1.5">
+                  <Truck size={15} />
+                  <span>Nationwide Shipping</span>
+                </h4>
+                <p className="text-xs text-gray-600 leading-relaxed">
+                  • <strong>Karachi:</strong> Express delivery within 24–48 hours.<br />
+                  • <strong>Nationwide (Pakistan):</strong> 3–5 working days with Cash on Delivery.<br />
+                  • Real-time WhatsApp parcel tracking updates.
+                </p>
+              </div>
+
+              <div className="bg-gray-50/70 border border-gray-200 p-5 rounded-lg space-y-2">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#1f3c2a] flex items-center gap-1.5">
+                  <Shield size={15} />
+                  <span>Authenticity &amp; Returns</span>
+                </h4>
+                <p className="text-xs text-gray-600 leading-relaxed">
+                  • 100% pure concentrated perfume oils and artisanal attars.<br />
+                  • Non-alcoholic, skin-friendly long-lasting formulations.<br />
+                  • Hassle-free exchange policy if damaged in transit.
+                </p>
+              </div>
             </div>
+          )}
 
-            <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">
-                Your Comments *
-              </label>
-              <textarea
-                rows={3}
-                required
-                value={reviewComment}
-                onChange={(e) => setReviewComment(e.target.value)}
-                placeholder="Share your thoughts on longevity, projection, scent notes, and bottle packaging..."
-                className="w-full px-3 py-2 bg-white border border-gray-300 text-xs focus:outline-none"
-              />
-            </div>
-
-            {/* Upload Review Photos */}
-            <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">
-                Attach Photos (Optional, max 5)
-              </label>
-
-              {reviewImages.length > 0 && (
-                <div className="flex flex-wrap gap-2 mb-2">
-                  {reviewImages.map((url, idx) => (
-                    <div key={idx} className="relative w-16 h-16 border border-gray-300 rounded-xs overflow-hidden group">
-                      <img src={url} alt={`Upload ${idx + 1}`} className="w-full h-full object-cover" />
-                      <button
-                        type="button"
-                        onClick={() => removeReviewImage(idx)}
-                        className="absolute top-0.5 right-0.5 p-0.5 bg-black/70 hover:bg-red-600 text-white rounded-full transition-colors cursor-pointer"
-                        title="Remove image"
-                      >
-                        <X size={11} />
-                      </button>
+          {/* TAB 4: Customer Reviews */}
+          {activeBottomTab === "reviews" && (
+            <div className="max-w-3xl mx-auto space-y-8 animate-in fade-in duration-200">
+              {/* Existing Reviews List */}
+              {reviews.length > 0 ? (
+                <div className="space-y-3">
+                  {reviews.map((rev) => (
+                    <div
+                      key={rev.id}
+                      className="p-4 rounded-lg bg-gray-50/70 border border-gray-200 space-y-2"
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-0.5">
+                          {Array.from({ length: 5 }).map((_, i) => (
+                            <Star
+                              key={i}
+                              size={13}
+                              className={
+                                i < rev.rating
+                                  ? "text-amber-400 fill-amber-400"
+                                  : "text-gray-300 fill-none"
+                              }
+                            />
+                          ))}
+                        </div>
+                        <span className="text-[11px] text-gray-400">
+                          {new Date(rev.createdAt).toLocaleDateString()}
+                        </span>
+                      </div>
+                      {rev.title && (
+                        <h4 className="text-xs font-semibold text-gray-900">{rev.title}</h4>
+                      )}
+                      <p className="text-xs text-gray-700 leading-relaxed">
+                        {rev.comment}
+                      </p>
+                      {(() => {
+                        let parsedImages = [];
+                        try {
+                          if (rev.images) {
+                            parsedImages = typeof rev.images === "string" ? JSON.parse(rev.images) : rev.images;
+                          }
+                        } catch {
+                          parsedImages = [];
+                        }
+                        if (!parsedImages || parsedImages.length === 0) return null;
+                        return (
+                          <div className="flex flex-wrap gap-2 pt-1">
+                            {parsedImages.map((imgUrl, imgIdx) => (
+                              <button
+                                key={imgIdx}
+                                type="button"
+                                onClick={() => setLightboxImg(imgUrl)}
+                                className="relative w-14 h-14 rounded-md border border-gray-200 overflow-hidden shrink-0 group hover:opacity-90 transition-opacity focus:outline-none cursor-pointer"
+                              >
+                                <img
+                                  src={imgUrl}
+                                  alt={`Customer review photo ${imgIdx + 1}`}
+                                  className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                                />
+                              </button>
+                            ))}
+                          </div>
+                        );
+                      })()}
+                      <span className="text-[11px] font-semibold text-[#1f3c2a] block">
+                        — {rev.customerName}
+                      </span>
                     </div>
                   ))}
                 </div>
+              ) : (
+                <p className="text-center text-xs text-gray-400 italic py-4">
+                  No customer reviews yet. Be the first to review this fragrance.
+                </p>
               )}
 
-              {reviewImages.length < 5 && (
-                <label className={`inline-flex items-center gap-1.5 px-3 py-2 border border-dashed border-gray-300 hover:border-gray-500 rounded-xs text-xs text-gray-600 cursor-pointer bg-white transition-colors ${uploadingImages ? "opacity-60 cursor-not-allowed" : ""}`}>
-                  {uploadingImages ? (
-                    <>
-                      <Loader2 size={13} className="animate-spin text-gray-500" />
-                      <span>Uploading photo(s)...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Camera size={13} className="text-gray-500" />
-                      <span>{reviewImages.length > 0 ? "Add More Photos" : "Upload Photos"}</span>
-                    </>
-                  )}
-                  <input
-                    type="file"
-                    accept="image/*"
-                    multiple
-                    disabled={uploadingImages}
-                    onChange={handleImageUpload}
-                    className="hidden"
+              {/* Minimal Clean Write a Review Form */}
+              <form
+                onSubmit={handleReviewSubmit}
+                className="p-5 sm:p-6 space-y-4 bg-white border border-gray-200 rounded-lg shadow-2xs"
+              >
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#1f3c2a]">
+                  Leave a Review
+                </h3>
+
+                {reviewSuccess && (
+                  <div className="p-3 bg-emerald-50 text-emerald-800 text-xs border border-emerald-200 rounded-md">
+                    {reviewSuccess}
+                  </div>
+                )}
+                {reviewError && (
+                  <div className="p-3 bg-red-50 text-red-700 text-xs border border-red-200 rounded-md">
+                    {reviewError}
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-medium text-gray-700 mb-1">
+                      Your Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={reviewName}
+                      onChange={(e) => setReviewName(e.target.value)}
+                      placeholder="e.g. Tariq Khan"
+                      className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-xs focus:outline-none focus:border-[#1f3c2a]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-medium text-gray-700 mb-1">
+                      Rating (Stars) *
+                    </label>
+                    <select
+                      value={reviewRating}
+                      onChange={(e) => setReviewRating(Number(e.target.value))}
+                      className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-xs focus:outline-none focus:border-[#1f3c2a]"
+                    >
+                      <option value={5}>★★★★★ (5 Stars - Outstanding)</option>
+                      <option value={4}>★★★★☆ (4 Stars - Very Good)</option>
+                      <option value={3}>★★★☆☆ (3 Stars - Average)</option>
+                      <option value={2}>★★☆☆☆ (2 Stars - Below Average)</option>
+                      <option value={1}>★☆☆☆☆ (1 Star - Poor)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-medium text-gray-700 mb-1">
+                    Comments *
+                  </label>
+                  <textarea
+                    rows={3}
+                    required
+                    value={reviewComment}
+                    onChange={(e) => setReviewComment(e.target.value)}
+                    placeholder="Share your experience regarding scent notes, longevity, and packaging..."
+                    className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-xs focus:outline-none focus:border-[#1f3c2a]"
                   />
-                </label>
-              )}
-            </div>
+                </div>
 
-            <button
-              type="submit"
-              disabled={reviewSubmitting || uploadingImages}
-              className="btn-luxury btn-luxury-dark text-xs uppercase tracking-wider disabled:opacity-50"
-            >
-              {reviewSubmitting ? "Submitting..." : "Submit Review for Approval"}
-            </button>
-          </form>
-        </section>
+                {/* Upload Photos */}
+                <div>
+                  <label className="block text-[11px] font-medium text-gray-700 mb-1">
+                    Attach Photos (Optional)
+                  </label>
+                  {reviewImages.length > 0 && (
+                    <div className="flex flex-wrap gap-2 mb-2">
+                      {reviewImages.map((url, idx) => (
+                        <div key={idx} className="relative w-14 h-14 border border-gray-200 rounded-md overflow-hidden group">
+                          <img src={url} alt={`Upload ${idx + 1}`} className="w-full h-full object-cover" />
+                          <button
+                            type="button"
+                            onClick={() => removeReviewImage(idx)}
+                            className="absolute top-0.5 right-0.5 p-0.5 bg-black/70 hover:bg-red-600 text-white rounded-full transition-colors cursor-pointer"
+                          >
+                            <X size={10} />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {reviewImages.length < 5 && (
+                    <label className={`inline-flex items-center gap-1.5 px-3 py-1.5 border border-dashed border-gray-300 hover:border-gray-400 rounded-md text-xs text-gray-600 cursor-pointer bg-white ${uploadingImages ? "opacity-60 cursor-not-allowed" : ""}`}>
+                      {uploadingImages ? (
+                        <>
+                          <Loader2 size={13} className="animate-spin text-gray-500" />
+                          <span>Uploading...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Camera size={13} className="text-gray-500" />
+                          <span>Add Photos</span>
+                        </>
+                      )}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        disabled={uploadingImages}
+                        onChange={handleImageUpload}
+                        className="hidden"
+                      />
+                    </label>
+                  )}
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={reviewSubmitting || uploadingImages}
+                  className="px-5 py-2.5 bg-[#1f3c2a] hover:bg-[#162c1f] text-white text-xs font-semibold uppercase tracking-wider rounded-md transition-colors disabled:opacity-50 cursor-pointer"
+                >
+                  {reviewSubmitting ? "Submitting..." : "Submit Review"}
+                </button>
+              </form>
+            </div>
+          )}
+        </div>
 
         {/* Related Products Section */}
         {relatedProducts.length > 0 && (
-          <section className="space-y-6 pt-6">
-            <div className="text-center scroll-reveal">
-              <h2 className="text-2xl font-serif font-light text-[var(--color-text)]">
+          <section className="space-y-6 pt-10 border-t border-gray-200">
+            <div className="text-center">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#1f3c2a]">
+                Complementary Fragrances
+              </span>
+              <h2 className="text-xl sm:text-2xl font-semibold text-gray-900 mt-1">
                 You May Also Like
               </h2>
-              <div className="luxury-divider" />
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 scroll-reveal-group">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
               {relatedProducts.map((rel) => (
                 <ProductCard key={rel.id} product={rel} />
               ))}

@@ -153,7 +153,7 @@ export default function HeroClient({ initialSlides = [] }) {
             </h1>
           </div>
           <p className="text-xs text-gray-500 mt-1">
-            Create, order, and customize full-screen promotional slides with high-res imagery and call-to-action buttons.
+            Upload, reorder, and manage full-width promotional hero banners for your homepage.
           </p>
         </div>
 
@@ -165,7 +165,7 @@ export default function HeroClient({ initialSlides = [] }) {
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-amber-900 bg-amber-50 border border-amber-300 rounded-sm hover:bg-amber-100 transition-colors cursor-pointer disabled:opacity-50"
             >
               <Download size={14} className="text-[var(--color-gold)]" />
-              <span>{seeding ? "Loading..." : "Load 3 Starter Slides"}</span>
+              <span>{seeding ? "Loading..." : "Load 2 Default Banners"}</span>
             </button>
           )}
           <Link
@@ -265,19 +265,19 @@ export default function HeroClient({ initialSlides = [] }) {
                 slide.isActive ? "border-gray-200 hover:border-gray-300" : "border-gray-200/60 opacity-75"
               }`}
             >
-              {/* Image Preview & Badges */}
-              <div className="relative h-52 w-full bg-black overflow-hidden group">
+              {/* Clean 16:5 Banner Image Preview matching storefront ratio */}
+              <div className="relative aspect-[16/5] w-full bg-gray-900 overflow-hidden group">
                 <Image
                   src={slide.image}
-                  alt={slide.title}
+                  alt={slide.title || "Banner image"}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-80"
+                  unoptimized
+                  className="object-cover object-center group-hover:scale-102 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
 
                 {/* Top status badges */}
-                <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                  <span className="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider bg-black/70 text-amber-300 backdrop-blur-xs rounded-xs border border-amber-300/30">
+                <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between z-10">
+                  <span className="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider bg-black/75 text-amber-300 backdrop-blur-xs rounded-xs border border-amber-300/30">
                     Order #{slide.sortOrder ?? idx}
                   </span>
 
@@ -303,50 +303,26 @@ export default function HeroClient({ initialSlides = [] }) {
                     )}
                   </button>
                 </div>
-
-                {/* Bottom Overlay Info */}
-                <div className="absolute bottom-3 left-3 right-3 text-white">
-                  {slide.badgeText && (
-                    <span className="text-[10px] uppercase tracking-widest text-[var(--color-gold)] font-medium block">
-                      {slide.badgeText}
-                    </span>
-                  )}
-                  <h3 className="font-serif text-lg font-bold leading-tight drop-shadow-md">
-                    {slide.title}
-                  </h3>
-                  {slide.subtitle && (
-                    <p className="text-xs text-gray-200 mt-0.5 line-clamp-1 font-light">
-                      {slide.subtitle}
-                    </p>
-                  )}
-                </div>
               </div>
 
-              {/* Body Details */}
-              <div className="p-4 flex-1 flex flex-col justify-between space-y-4">
-                {slide.description ? (
-                  <p className="text-xs text-gray-600 line-clamp-2 leading-relaxed">
-                    {slide.description}
-                  </p>
-                ) : (
-                  <p className="text-xs text-gray-400 italic">No description body provided.</p>
-                )}
-
-                {/* Action CTAs */}
-                <div className="flex flex-wrap gap-2 pt-2 border-t border-gray-100 text-[11px]">
-                  <div className="inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-800 rounded-xs font-medium">
-                    <span className="text-gray-400">Primary:</span>
-                    <span className="font-semibold">{slide.ctaText || "Explore"}</span>
-                    <span className="text-gray-400 font-mono text-[10px]">({slide.ctaLink})</span>
+              {/* Banner Details & Action Controls */}
+              <div className="p-3.5 flex-1 flex flex-col justify-between space-y-3">
+                <div className="flex items-center justify-between gap-3 text-xs">
+                  <div className="min-w-0">
+                    <p className="font-semibold text-gray-900 truncate">
+                      {slide.title || "Hero Banner"}
+                    </p>
+                    <p className="text-[11px] text-gray-500 mt-0.5 flex items-center gap-1 truncate">
+                      <span className="text-gray-400 font-medium">Link:</span>
+                      {slide.ctaLink ? (
+                        <span className="font-mono text-[11px] text-[var(--color-gold)] font-medium truncate">
+                          {slide.ctaLink}
+                        </span>
+                      ) : (
+                        <span className="text-gray-400 italic">None (Display only)</span>
+                      )}
+                    </p>
                   </div>
-
-                  {slide.secondaryCtaText && (
-                    <div className="inline-flex items-center gap-1 px-2.5 py-1 bg-amber-50 text-amber-900 rounded-xs font-medium border border-amber-100">
-                      <span className="text-amber-600">Secondary:</span>
-                      <span className="font-semibold">{slide.secondaryCtaText}</span>
-                      <span className="text-amber-700 font-mono text-[10px]">({slide.secondaryCtaLink})</span>
-                    </div>
-                  )}
                 </div>
 
                 {/* Card Controls */}
@@ -395,12 +371,14 @@ export default function HeroClient({ initialSlides = [] }) {
       <ConfirmModal
         isOpen={Boolean(slideToDelete)}
         title="Delete Hero Slide"
-        message={`Are you sure you want to delete the hero slide "${slideToDelete?.title}"? This action cannot be undone.`}
+        message={`Are you sure you want to delete the hero slide "${slideToDelete?.title || "Hero Banner"}"? This action cannot be undone.`}
         confirmText="Yes, Delete Slide"
         cancelText="Cancel"
         variant="danger"
+        loading={isDeleting}
         isLoading={isDeleting}
         onConfirm={handleConfirmDelete}
+        onClose={() => setSlideToDelete(null)}
         onCancel={() => setSlideToDelete(null)}
       />
 

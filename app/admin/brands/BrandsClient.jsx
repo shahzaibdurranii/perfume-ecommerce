@@ -347,8 +347,10 @@ export default function BrandsClient({ initialBrands = [] }) {
         confirmText="Delete Brand"
         cancelText="Cancel"
         isDestructive={true}
+        loading={isDeleting}
         isLoading={isDeleting}
         onConfirm={handleConfirmDelete}
+        onClose={() => setBrandToDelete(null)}
         onCancel={() => setBrandToDelete(null)}
       />
 

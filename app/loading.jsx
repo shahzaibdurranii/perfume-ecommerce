@@ -1,8 +1,8 @@
-import HomeSkeleton from "@/components/skeletons/HomeSkeleton";
-
 /**
- * Root Loading UI — Uses HomeSkeleton matching app/page.jsx (Hero slider, Category roundels, Brands & Products)
+ * Global Loading UI
+ * Returns null so the UI never flashes jarring full-page grey skeleton blocks.
+ * Page transitions are smoothly indicated by the top progress bar.
  */
 export default function GlobalLoading() {
-  return <HomeSkeleton />;
+  return null;
 }

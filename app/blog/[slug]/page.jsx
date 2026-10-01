@@ -3,7 +3,7 @@ import BlogPostLayout from "@/components/BlogPostLayout";
 import { notFound } from "next/navigation";
 import { SITE_CONFIG } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;

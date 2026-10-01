@@ -4,7 +4,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { SITE_CONFIG } from "@/lib/seo";
 import { getStoreSettingsAction } from "@/app/actions/settings.actions";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata = {
   title: "Wholesale Perfume Oils & Attar in Karachi",

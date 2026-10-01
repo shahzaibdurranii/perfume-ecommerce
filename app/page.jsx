@@ -10,7 +10,9 @@ import VisitStoreCTA from "@/components/VisitStoreCTA";
 import { SITE_CONFIG } from "@/lib/seo";
 import prisma from "@/lib/prisma";
 
-export const dynamic = "force-dynamic";
+// ISR: Pre-render and cache at the edge for instant AM-Fragrances-style loads with zero skeletons
+// Revalidates in the background every 60s, and updates instantly on admin updates via revalidatePath("/")
+export const revalidate = 60;
 
 export const metadata = {
   title: "Perfume Price in Pakistan | Original & Impression Perfumes Karachi",
@@ -41,7 +43,7 @@ export default async function Home() {
   try {
     let rawFeaturedCategories = [];
 
-    // Step 1: Fetch static metadata (slides, categories, brands, testimonials) in 5 lightweight parallel queries
+    // Step 1: Fetch metadata (hero slides, categories, brands, testimonials) in lightweight parallel queries
     [
       heroSlides,
       categories,
@@ -145,9 +147,9 @@ export default async function Home() {
   }
 
   return (
-    <div className="space-y-4 sm:space-y-6">
-      {/* 1. Dynamic Hero Carousel (DB-driven or luxury fallback) */}
-      <HeroCarousel slides={heroSlides} />
+    <div className="space-y-0 sm:space-y-6">
+      {/* 1. High-Speed Hero Carousel (Dynamic from Admin, Pre-rendered with Zero Skeletons) */}
+      <HeroCarousel initialSlides={heroSlides} />
 
       {/* 2. Shop by Category (Only active DB categories) */}
       <CategorySection categories={categories} />
@@ -155,7 +157,7 @@ export default async function Home() {
       {/* 3. Shop by Brand (Only active DB brands) */}
       <BrandSection brands={brands} />
 
-      {/* 4. Featured Category Showcases (Aggregates child subcategory items so parent is never empty) */}
+      {/* 4. Featured Category Showcases */}
       {featuredCategories.map((category) => (
         <FeaturedCategorySection key={category.id} category={category} />
       ))}
@@ -196,19 +198,21 @@ export default async function Home() {
         />
       )}
 
-      {/* 7. Why Choose Us Value Props */}
+      {/* 8. Why Choose Us Value Props */}
       <WhyChooseUs />
-
-      {/* 8. Visit Our Bottle Gali Store CTA */}
-      <VisitStoreCTA />
 
       {/* 9. Dynamic Customer Testimonials */}
       {testimonials.length > 0 && (
         <DynamicTestimonials testimonials={testimonials} />
       )}
 
-      {/* 10. The Fragrance Connoisseur's Guide & SEO Content (Structured, Balanced, & Complete) */}
+      {/* 10. Minimal Visit Our Shop & Fragrance Guides */}
+      <VisitStoreCTA />
+
+      {/* 11. The Fragrance Connoisseur's Guide & SEO Content (Structured, Balanced, & Complete) */}
       <HomepageSEOContent />
     </div>
   );
 }
+
+

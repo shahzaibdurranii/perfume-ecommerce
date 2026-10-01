@@ -31,40 +31,33 @@ export async function createHeroSlideAction(data) {
 
     const {
       title,
-      subtitle,
-      description,
-      badgeText = "Pure Artisanal Essences",
       image,
       mobileImage,
       storagePath,
-      ctaText = "Explore Collection",
       ctaLink = "/products",
-      secondaryCtaText,
-      secondaryCtaLink,
       isActive = true,
       sortOrder = 0,
     } = data;
 
-    if (!title?.trim()) {
-      return { success: false, error: "Slide title is required." };
-    }
     if (!image?.trim()) {
-      return { success: false, error: "Slide background image is required." };
+      return { success: false, error: "Banner image is required." };
     }
+
+    const slideTitle = title?.trim() || "Hero Banner";
 
     const slide = await prisma.heroSlide.create({
       data: {
-        title: title.trim(),
-        subtitle: subtitle?.trim() || null,
-        description: description?.trim() || null,
-        badgeText: badgeText?.trim() || null,
+        title: slideTitle,
+        subtitle: data.subtitle?.trim() || null,
+        description: data.description?.trim() || null,
+        badgeText: data.badgeText?.trim() || null,
         image: image.trim(),
         mobileImage: mobileImage?.trim() || null,
         storagePath: storagePath?.trim() || null,
-        ctaText: ctaText?.trim() || "Explore Collection",
-        ctaLink: ctaLink?.trim() || "/products",
-        secondaryCtaText: secondaryCtaText?.trim() || null,
-        secondaryCtaLink: secondaryCtaLink?.trim() || null,
+        ctaText: data.ctaText?.trim() || null,
+        ctaLink: ctaLink ? ctaLink.trim() : "",
+        secondaryCtaText: null,
+        secondaryCtaLink: null,
         isActive: Boolean(isActive),
         sortOrder: !isNaN(parseInt(sortOrder, 10)) ? parseInt(sortOrder, 10) : 0,
       },
@@ -135,9 +128,9 @@ export async function updateHeroSlideAction(id, data) {
         image: image ? image.trim() : existing.image,
         mobileImage: mobileImage !== undefined ? (mobileImage?.trim() || null) : existing.mobileImage,
         storagePath: storagePath !== undefined ? (storagePath?.trim() || null) : existing.storagePath,
-        ctaText: ctaText !== undefined ? (ctaText?.trim() || "Explore Collection") : existing.ctaText,
-        ctaLink: ctaLink !== undefined ? (ctaLink?.trim() || "/products") : existing.ctaLink,
-        secondaryCtaText: secondaryCtaText !== undefined ? (secondaryCtaText?.trim() || null) : existing.secondaryCtaText,
+        ctaText: ctaText !== undefined ? (ctaText?.trim() || null) : existing.ctaText,
+        ctaLink: ctaLink !== undefined ? (ctaLink ? ctaLink.trim() : "") : existing.ctaLink,
+        secondaryCtaText: null,
         secondaryCtaLink: secondaryCtaLink !== undefined ? (secondaryCtaLink?.trim() || null) : existing.secondaryCtaLink,
         isActive: isActive !== undefined ? Boolean(isActive) : existing.isActive,
         sortOrder: sortOrder !== undefined && !isNaN(parseInt(sortOrder, 10)) ? parseInt(sortOrder, 10) : existing.sortOrder,
@@ -199,46 +192,18 @@ export async function seedDefaultHeroSlidesAction() {
 
     const starterSlides = [
       {
-        title: "The Art of Fine Fragrance",
-        subtitle: "Artisanal Perfumery & Signature Scents",
-        description:
-          "325+ authentic perfume oils and designer impressions. Experience unmatched longevity and sophistication at Pakistan's premier perfume house.",
-        badgeText: "Pure Artisanal Essences",
+        title: "300+ Premium Perfume Oils Available",
         image: "/images/hero1.jpg",
-        ctaText: "Explore Collection",
         ctaLink: "/products",
-        secondaryCtaText: "Visit Our Store",
-        secondaryCtaLink: "/store",
         isActive: true,
         sortOrder: 0,
       },
       {
-        title: "Royal Attar & Concentrated Oils",
-        subtitle: "Distilled from Rare Woods & Organic Florals",
-        description:
-          "Long-lasting non-alcoholic concentrated perfume oils and pure attars crafted for prestige, daily wear, and spiritual elevation.",
-        badgeText: "100% Pure Non-Alcoholic Oils",
+        title: "Everything for Perfume Businesses",
         image: "/images/hero2.jpg",
-        ctaText: "Shop Attars & Oils",
         ctaLink: "/products",
-        secondaryCtaText: "Explore Brands",
-        secondaryCtaLink: "/brands",
         isActive: true,
         sortOrder: 1,
-      },
-      {
-        title: "World-Class Impressions & Luxury Houses",
-        subtitle: "Designer & Niche Fragrance Recreations",
-        description:
-          "Indulge in impressions of celebrated perfumes with exceptional projection and sillage, expertly blended at Bottle Gali, Karachi.",
-        badgeText: "Uncompromising Quality",
-        image: "/images/hero3.jpg",
-        ctaText: "Browse Brands",
-        ctaLink: "/brands",
-        secondaryCtaText: "View Full Store",
-        secondaryCtaLink: "/store",
-        isActive: true,
-        sortOrder: 2,
       },
     ];
 

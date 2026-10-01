@@ -217,7 +217,7 @@ export default function CategoryPageClient({ category, initialProducts = [] }) {
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 scroll-reveal-group">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 scroll-reveal-group">
           {filteredProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

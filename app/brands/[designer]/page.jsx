@@ -5,7 +5,19 @@ import ProductCard from "@/components/ProductCard";
 import { notFound } from "next/navigation";
 import prisma from "@/lib/prisma";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  try {
+    const brands = await prisma.brand.findMany({
+      where: { isActive: true },
+      select: { slug: true },
+    });
+    return brands.map((b) => ({ designer: b.slug }));
+  } catch (err) {
+    return [];
+  }
+}
 
 export async function generateMetadata({ params }) {
   const { designer: designerSlug } = await params;
@@ -137,7 +149,7 @@ export default async function BrandPage({ params }) {
 
           {/* Product Grid */}
           {dynamicProductsList.length > 0 ? (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
               {dynamicProductsList.map((product) => (
                 <ProductCard
                   key={product.id}
