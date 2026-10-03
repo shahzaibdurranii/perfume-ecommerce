@@ -68,7 +68,7 @@ export default function ConfirmModal({
   const Icon = iconConfig.icon;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px] modal-backdrop-animate">
       {/* Backdrop Click Dismiss */}
       <div
         className="fixed inset-0"
@@ -78,7 +78,7 @@ export default function ConfirmModal({
       />
 
       {/* Modal Box */}
-      <div className="relative bg-white rounded-xl shadow-2xl border border-gray-200 max-w-md w-full p-6 space-y-5 animate-in zoom-in-95 duration-150 z-10">
+      <div className="relative bg-white rounded-xl shadow-2xl border border-gray-200 max-w-md w-full p-6 space-y-5 modal-card-animate z-10">
         <button
           type="button"
           onClick={() => {

@@ -128,7 +128,7 @@ export default function HeroSlideModal({ slide, isOpen, onClose, onSuccess }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px] overflow-y-auto modal-backdrop-animate">
       {/* Backdrop click to close */}
       <div
         className="fixed inset-0"
@@ -136,7 +136,7 @@ export default function HeroSlideModal({ slide, isOpen, onClose, onSuccess }) {
           if (!loading && !uploading && !mediaModalOpen) onClose();
         }}
       />
-      <div className="relative w-full max-w-xl bg-white rounded-lg shadow-2xl border border-gray-200 my-8 overflow-hidden z-10">
+      <div className="relative w-full max-w-xl bg-white rounded-lg shadow-2xl border border-gray-200 my-8 overflow-hidden z-10 modal-card-animate">
         {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50/50">
           <div className="flex items-center gap-2.5">

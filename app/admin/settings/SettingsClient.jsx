@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Building2, Truck, Save, Loader2, Check, Megaphone, RotateCcw, FileText, ExternalLink } from "lucide-react";
+import { Building2, Truck, Save, Loader2, Check, Megaphone, RotateCcw, FileText, ExternalLink, Mail, Send, CheckCircle2, AlertCircle } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
-import { updateStoreSettingsAction } from "@/app/actions/settings.actions";
+import { updateStoreSettingsAction, testFormspreeConnectionAction } from "@/app/actions/settings.actions";
 
 const STANDARD_REFUND_POLICY_TEMPLATE = `At Premium Perfume Store, Karachi, we take pride in delivering 100% authentic, luxury French & Arabian perfume oils, pure attars, and premium bottles. Every product is individually inspected and safely packed in protective bubble wrap before courier dispatch.
 
@@ -79,8 +79,39 @@ export default function SettingsClient({ initialSettings }) {
     initialSettings?.refundPolicy || ""
   );
 
+  // Email Notifications (Formspree Integration)
+  const [orderEmailNotificationEnabled, setOrderEmailNotificationEnabled] = useState(
+    initialSettings?.orderEmailNotificationEnabled ?? true
+  );
+  const [formspreeEndpoint, setFormspreeEndpoint] = useState(
+    initialSettings?.formspreeEndpoint || ""
+  );
+  const [orderNotificationEmail, setOrderNotificationEmail] = useState(
+    initialSettings?.orderNotificationEmail || initialSettings?.email || "info@premiumperfumestore.com"
+  );
+  const [testingFormspree, setTestingFormspree] = useState(false);
+  const [testResult, setTestResult] = useState(null);
+
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState("");
+
+  async function handleTestFormspree() {
+    setTestingFormspree(true);
+    setTestResult(null);
+
+    try {
+      const res = await testFormspreeConnectionAction({
+        endpoint: formspreeEndpoint,
+        recipientEmail: orderNotificationEmail,
+      });
+
+      setTestResult(res);
+    } catch (err) {
+      setTestResult({ success: false, error: err.message || "Failed to send test email." });
+    } finally {
+      setTestingFormspree(false);
+    }
+  }
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -107,6 +138,9 @@ export default function SettingsClient({ initialSettings }) {
         announcementLink,
         announcementLinkText,
         refundPolicy,
+        orderEmailNotificationEnabled,
+        formspreeEndpoint,
+        orderNotificationEmail,
       });
 
       if (res.success) {
@@ -619,6 +653,152 @@ export default function SettingsClient({ initialSettings }) {
                   </p>
                 );
               })}
+          </div>
+        </div>
+      </div>
+
+      {/* SECTION 5: ORDER EMAIL NOTIFICATIONS (FORMSPREE INTEGRATION) */}
+      <div className="bg-white border border-gray-200 p-6 rounded-xs shadow-2xs space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-gray-100 pb-4">
+          <div className="flex items-center gap-2.5">
+            <Mail className="w-5 h-5 text-emerald-600" />
+            <div>
+              <h2 className="text-sm font-semibold text-gray-900 uppercase tracking-wider">
+                Order Email Alerts (Formspree Integration)
+              </h2>
+              <p className="text-xs text-gray-500">
+                Receive instant email alerts with order details and customer payment screenshots whenever an order is placed.
+              </p>
+            </div>
+          </div>
+
+          <a
+            href="https://formspree.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-50 hover:bg-gray-100 border border-gray-200 text-gray-700 text-xs font-medium rounded-xs transition-colors"
+          >
+            <span>Open Formspree.io</span>
+            <ExternalLink size={12} />
+          </a>
+        </div>
+
+        <div className="space-y-4">
+          {/* Notification Toggle */}
+          <label className="flex items-center gap-3 p-3 bg-gray-50 border border-gray-200 rounded-xs cursor-pointer">
+            <input
+              type="checkbox"
+              checked={orderEmailNotificationEnabled}
+              onChange={(e) => setOrderEmailNotificationEnabled(e.target.checked)}
+              className="w-4 h-4 text-[#1f3c2a] rounded-xs"
+            />
+            <div className="space-y-0.5">
+              <span className="text-xs font-semibold text-gray-900 block">
+                Enable Instant Email Alerts for New Orders
+              </span>
+              <span className="text-[11px] text-gray-500 block">
+                When enabled, Formspree will forward each new order with full line items, delivery address, and payment screenshot.
+              </span>
+            </div>
+          </label>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <div>
+              <label className="block text-xs font-medium text-gray-700 mb-1">
+                Formspree Form ID or Endpoint URL *
+              </label>
+              <input
+                type="text"
+                value={formspreeEndpoint}
+                onChange={(e) => setFormspreeEndpoint(e.target.value)}
+                placeholder="e.g. xpzgvnyq or https://formspree.io/f/xpzgvnyq"
+                className="w-full px-3 py-2 border border-gray-300 text-xs font-mono focus:outline-none focus:border-[#1f3c2a]"
+              />
+              <span className="text-[11px] text-gray-400 block mt-1">
+                Paste your Formspree Form ID (e.g. <code>xpzgvnyq</code>) or full form URL.
+              </span>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-gray-700 mb-1">
+                Admin Notification Email (Recipient)
+              </label>
+              <input
+                type="email"
+                value={orderNotificationEmail}
+                onChange={(e) => setOrderNotificationEmail(e.target.value)}
+                placeholder="e.g. orders@premiumperfumestore.com"
+                className="w-full px-3 py-2 border border-gray-300 text-xs focus:outline-none focus:border-[#1f3c2a]"
+              />
+              <span className="text-[11px] text-gray-400 block mt-1">
+                The email address configured in Formspree to receive order alerts.
+              </span>
+            </div>
+          </div>
+
+          {/* Test Formspree Button & Status */}
+          <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gray-50/80 p-3.5 rounded-xs border border-gray-200">
+            <div className="text-xs text-gray-600">
+              <span className="font-semibold block text-gray-800 mb-0.5">Test Formspree Endpoint</span>
+              <span>Send a sample test notification to verify that Formspree reaches your inbox.</span>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleTestFormspree}
+              disabled={testingFormspree || !formspreeEndpoint.trim()}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#1f3c2a] hover:bg-[#162c1f] text-white text-xs font-semibold rounded-xs shadow-xs transition-colors disabled:opacity-50 cursor-pointer shrink-0"
+            >
+              {testingFormspree ? (
+                <>
+                  <Loader2 size={13} className="animate-spin" />
+                  <span>Sending Test...</span>
+                </>
+              ) : (
+                <>
+                  <Send size={13} />
+                  <span>Send Test Alert</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          {/* Test Result Feedback Badge */}
+          {testResult && (
+            <div
+              className={`p-3 rounded-xs border text-xs flex items-start gap-2.5 ${
+                testResult.success
+                  ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                  : "bg-red-50 border-red-200 text-red-800"
+              }`}
+            >
+              {testResult.success ? (
+                <CheckCircle2 size={16} className="text-emerald-600 shrink-0 mt-0.5" />
+              ) : (
+                <AlertCircle size={16} className="text-red-600 shrink-0 mt-0.5" />
+              )}
+              <div>
+                <span className="font-semibold block">
+                  {testResult.success ? "Formspree Connection Verified!" : "Formspree Connection Error"}
+                </span>
+                <span className="text-[11px] block mt-0.5">
+                  {testResult.message || testResult.error}
+                </span>
+              </div>
+            </div>
+          )}
+
+          {/* Quick Setup Instructions */}
+          <div className="p-3 bg-emerald-50/60 border border-emerald-200/70 rounded-xs text-xs space-y-1.5 text-emerald-950">
+            <span className="font-semibold uppercase tracking-wider text-[10px] text-emerald-900 block">
+              How to setup Formspree (Takes 60 seconds):
+            </span>
+            <ol className="list-decimal pl-4 space-y-1 text-[11px] text-emerald-900">
+              <li>Sign up for a free account at <strong>Formspree.io</strong>.</li>
+              <li>Click <strong>&quot;+ New Form&quot;</strong>, name it <em>&quot;Premium Perfume Store Orders&quot;</em>, and enter your email address.</li>
+              <li>Copy the generated Form ID (e.g. <code>xpzgvnyq</code>) and paste it into the field above.</li>
+              <li>Click <strong>&quot;Send Test Alert&quot;</strong> to confirm receipt, then click <strong>&quot;Save Settings&quot;</strong>!</li>
+            </ol>
           </div>
         </div>
       </div>

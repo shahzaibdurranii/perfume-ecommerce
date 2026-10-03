@@ -302,6 +302,7 @@ model Order {
   notes         String?         @db.Text
   paymentMethod PaymentMethod   @default(COD)
   paymentStatus PaymentStatus   @default(PENDING)
+  paymentScreenshot String?     @db.Text
   orderStatus   OrderStatus     @default(PENDING)
   subtotal      Decimal         @db.Decimal(10, 2)
   shipping      Decimal         @default(0) @db.Decimal(10, 2)
@@ -433,6 +434,10 @@ model StoreSettings {
   announcementLink     String?  @default("/products")
   announcementLinkText String?  @default("Shop Now")
   refundPolicy         String?  @db.Text
+  // Email Notifications (Formspree Integration)
+  orderEmailNotificationEnabled Boolean  @default(true)
+  orderNotificationEmail       String?  @default("info@premiumperfumestore.com")
+  formspreeEndpoint            String?  @default("")
   updatedAt            DateTime @updatedAt
 }
 

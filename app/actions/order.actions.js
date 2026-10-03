@@ -3,6 +3,7 @@
 import prisma from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
+import { sendOrderFormspreeNotification } from "@/lib/formspree";
 
 /**
  * Atomic checkout order creation inside a database transaction
@@ -18,6 +19,7 @@ export async function createOrderAction(data) {
       postalCode,
       notes,
       paymentMethod = "COD",
+      paymentScreenshot = null,
       items = [],
     } = data;
 
@@ -130,51 +132,68 @@ export async function createOrderAction(data) {
         paymentMethod === "BANK_TRANSFER" ? "AWAITING_VERIFICATION" : "PENDING";
 
       // Create Order
-      const newOrder = await tx.order.create({
-        data: {
-          orderNumber,
-          customerName: customerName.trim(),
-          phone: phone.trim(),
-          email: email?.trim() || null,
-          address: address.trim(),
-          city: city.trim(),
-          postalCode: postalCode?.trim() || null,
-          notes: notes?.trim() || null,
-          paymentMethod: paymentMethod === "BANK_TRANSFER" ? "BANK_TRANSFER" : "COD",
-          paymentStatus,
-          orderStatus: "PENDING",
-          subtotal,
-          shipping,
-          total,
-          items: {
-            create: orderItemsData,
-          },
-          timeline: {
-            create: {
-              status: "PENDING",
-              title: "Order Placed",
-              description: `Order placed via ${
-                paymentMethod === "BANK_TRANSFER" ? "Bank Transfer" : "Cash on Delivery"
-              }. Total: PKR ${total.toLocaleString()}.`,
-            },
+      let newOrder;
+      const orderCreateData = {
+        orderNumber,
+        customerName: customerName.trim(),
+        phone: phone.trim(),
+        email: email?.trim() || null,
+        address: address.trim(),
+        city: city.trim(),
+        postalCode: postalCode?.trim() || null,
+        notes: notes?.trim() || null,
+        paymentMethod: paymentMethod === "BANK_TRANSFER" ? "BANK_TRANSFER" : "COD",
+        paymentStatus,
+        paymentScreenshot: paymentScreenshot?.trim() || null,
+        orderStatus: "PENDING",
+        subtotal,
+        shipping,
+        total,
+        items: {
+          create: orderItemsData,
+        },
+        timeline: {
+          create: {
+            status: "PENDING",
+            title: "Order Placed",
+            description: `Order placed via ${
+              paymentMethod === "BANK_TRANSFER" ? "Bank Transfer" : "Cash on Delivery"
+            }.${paymentScreenshot ? " Payment proof screenshot attached." : ""} Total: PKR ${total.toLocaleString()}.`,
           },
         },
-      });
+      };
 
-      // Create Admin Notification
+      newOrder = await tx.order.create({ data: orderCreateData });
+
+      // Create Admin Notification in Dashboard
       await tx.adminNotification.create({
         data: {
           type: "NEW_ORDER",
           title: `New Order: ${orderNumber}`,
           message: `${customerName.trim()} placed an order for PKR ${total.toLocaleString()} via ${
             paymentMethod === "BANK_TRANSFER" ? "Bank Transfer" : "COD"
-          }.`,
+          }.${paymentScreenshot ? " (Payment Proof Attached)" : ""}`,
           link: `/admin/orders/${newOrder.id}`,
         },
       });
 
       return newOrder;
     });
+
+    // Send asynchronous Formspree email notification to Admin
+    sendOrderFormspreeNotification({
+      order: {
+        ...order,
+        items: data.items?.map((it, idx) => ({
+          productName: it.productName || `Item #${idx + 1}`,
+          variantName: it.variantName || null,
+          quantity: it.quantity || 1,
+          totalPrice: it.totalPrice || 0,
+        })),
+        paymentScreenshot: paymentScreenshot?.trim() || null,
+      },
+      settings,
+    }).catch((err) => console.error("Formspree alert background error:", err));
 
     revalidatePath("/admin");
     revalidatePath("/admin/orders");

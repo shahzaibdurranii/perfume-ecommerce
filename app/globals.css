@@ -32,6 +32,7 @@
 html {
   scrollbar-width: thin;
   scrollbar-color: #C5A059 transparent;
+  scrollbar-gutter: stable;
 }
 
 /* — Luxury Global Scrollbar — */
@@ -395,6 +396,43 @@ a {
 .animate-scale-in {
   animation: luxuryScaleIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+/* — Luxury Modal Smooth Animations (Fast 60fps Hardware-Accelerated) — */
+@keyframes modalBackdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalCardPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-backdrop-animate {
+  animation: modalBackdropFade 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: opacity;
+}
+
+.modal-card-animate {
+  animation: modalCardPop 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+
+
+
+
 
 /* ===================================================
    SEO-FIRST PROGRESSIVE ENHANCEMENT ARCHITECTURE

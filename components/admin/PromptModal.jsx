@@ -51,10 +51,10 @@ export default function PromptModal({
   const Icon = iconType === "link" ? Link2 : ImageIcon;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px] modal-backdrop-animate">
       <div className="fixed inset-0" onClick={onClose} />
 
-      <div className="relative bg-white rounded-xl shadow-2xl border border-gray-200 max-w-md w-full p-6 space-y-4 animate-in zoom-in-95 duration-150 z-10">
+      <div className="relative bg-white rounded-xl shadow-2xl border border-gray-200 max-w-md w-full p-6 space-y-4 modal-card-animate z-10">
         <button
           type="button"
           onClick={onClose}

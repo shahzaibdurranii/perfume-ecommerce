@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { X, Trash2, Plus, Minus, ShoppingBag, ArrowRight } from "lucide-react";
@@ -8,8 +8,40 @@ import { useCart } from "./CartProvider";
 
 export default function CartDrawer() {
   const pathname = usePathname();
-  const { items, isDrawerOpen, setIsDrawerOpen, updateQuantity, removeFromCart, subtotal, itemCount } =
-    useCart();
+  const {
+    items,
+    isDrawerOpen,
+    setIsDrawerOpen,
+    updateQuantity,
+    removeFromCart,
+    subtotal,
+    itemCount,
+  } = useCart();
+
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Lock body scroll without layout shift
+  useEffect(() => {
+    if (isDrawerOpen) {
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      const originalOverflow = document.body.style.overflow;
+      const originalPaddingRight = document.body.style.paddingRight;
+
+      document.body.style.overflow = "hidden";
+      if (scrollbarWidth > 0) {
+        document.body.style.paddingRight = `${scrollbarWidth}px`;
+      }
+
+      return () => {
+        document.body.style.overflow = originalOverflow;
+        document.body.style.paddingRight = originalPaddingRight;
+      };
+    }
+  }, [isDrawerOpen]);
 
   // Auto-close drawer whenever entering checkout or order confirmation flows
   useEffect(() => {
@@ -18,19 +50,46 @@ export default function CartDrawer() {
     }
   }, [pathname, setIsDrawerOpen]);
 
-  // Never render drawer on checkout or when closed
-  if (!isDrawerOpen || pathname?.startsWith("/checkout")) return null;
+  // ESC key to close
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (e.key === "Escape" && isDrawerOpen) {
+        setIsDrawerOpen(false);
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isDrawerOpen, setIsDrawerOpen]);
+
+  if (!mounted || pathname?.startsWith("/checkout")) return null;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden">
-      {/* Backdrop */}
+    <div
+      className={`fixed inset-0 z-50 overflow-hidden ${
+        isDrawerOpen ? "pointer-events-auto" : "pointer-events-none"
+      }`}
+      aria-hidden={!isDrawerOpen}
+    >
+      {/* Backdrop with smooth fade */}
       <div
-        className="fixed inset-0 bg-black/50 transition-opacity"
+        style={{
+          opacity: isDrawerOpen ? 1 : 0,
+          transition: "opacity 450ms ease-out",
+        }}
+        className="fixed inset-0 bg-black/50 backdrop-blur-[2px]"
         onClick={() => setIsDrawerOpen(false)}
       />
 
-      <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-[var(--color-surface)] border-l border-[var(--color-border)] shadow-2xl flex flex-col">
+      {/* Slide-over panel container */}
+      <div className="fixed inset-y-0 right-0 max-w-full flex sm:pl-10 pointer-events-none">
+        <div
+          style={{
+            transform: isDrawerOpen ? "translate3d(0, 0, 0)" : "translate3d(100%, 0, 0)",
+            transition: "transform 480ms cubic-bezier(0.16, 1, 0.3, 1)",
+            willChange: "transform",
+          }}
+          className="w-full sm:w-[420px] max-w-full sm:max-w-md bg-[var(--color-surface)] border-l border-[var(--color-border)] shadow-2xl flex flex-col pointer-events-auto overflow-hidden"
+        >
           {/* Drawer Header */}
           <div className="p-5 border-b border-[var(--color-border)] flex items-center justify-between bg-[var(--color-ivory)]">
             <div className="flex items-center gap-2">
@@ -41,7 +100,7 @@ export default function CartDrawer() {
             </div>
             <button
               onClick={() => setIsDrawerOpen(false)}
-              className="p-1.5 text-gray-400 hover:text-[var(--color-text)] transition-colors"
+              className="p-1.5 text-gray-400 hover:text-[var(--color-text)] transition-colors rounded-sm hover:bg-gray-100 cursor-pointer"
               aria-label="Close cart"
             >
               <X size={20} />
@@ -59,7 +118,7 @@ export default function CartDrawer() {
                 </p>
                 <button
                   onClick={() => setIsDrawerOpen(false)}
-                  className="mt-4 btn-luxury btn-luxury-outline text-xs"
+                  className="mt-4 btn-luxury btn-luxury-outline text-xs cursor-pointer"
                 >
                   Continue Browsing
                 </button>
@@ -106,7 +165,7 @@ export default function CartDrawer() {
                             type="button"
                             onClick={() => updateQuantity(item.key, item.quantity - step)}
                             disabled={item.quantity <= min}
-                            className="p-1 text-gray-500 hover:text-gray-900 disabled:opacity-30"
+                            className="p-1 text-gray-500 hover:text-gray-900 disabled:opacity-30 cursor-pointer"
                           >
                             <Minus size={12} />
                           </button>
@@ -116,7 +175,7 @@ export default function CartDrawer() {
                           <button
                             type="button"
                             onClick={() => updateQuantity(item.key, item.quantity + step)}
-                            className="p-1 text-gray-500 hover:text-gray-900"
+                            className="p-1 text-gray-500 hover:text-gray-900 cursor-pointer"
                           >
                             <Plus size={12} />
                           </button>
@@ -133,7 +192,7 @@ export default function CartDrawer() {
 
                     <button
                       onClick={() => removeFromCart(item.key)}
-                      className="text-gray-300 hover:text-red-600 self-start p-1 transition-colors"
+                      className="text-gray-300 hover:text-red-600 self-start p-1 transition-colors cursor-pointer"
                       title="Remove item"
                     >
                       <Trash2 size={15} />
@@ -163,7 +222,7 @@ export default function CartDrawer() {
                 <Link
                   href="/checkout"
                   onClick={() => setIsDrawerOpen(false)}
-                  className="w-full btn-luxury btn-luxury-dark !py-3 text-xs tracking-widest flex items-center justify-center gap-2"
+                  className="w-full btn-luxury btn-luxury-dark !py-3 text-xs tracking-widest flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Proceed to Checkout</span>
                   <ArrowRight size={14} />
@@ -172,7 +231,7 @@ export default function CartDrawer() {
                 <button
                   type="button"
                   onClick={() => setIsDrawerOpen(false)}
-                  className="w-full text-center text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-gold)] transition-colors py-1.5"
+                  className="w-full text-center text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-gold)] transition-colors py-1.5 cursor-pointer"
                 >
                   Or Continue Shopping
                 </button>

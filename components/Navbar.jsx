@@ -37,7 +37,7 @@ export default function Navbar({
   );
 
   const dropdownTimerRef = useRef(null);
-  const { itemCount, setIsDrawerOpen } = useCart();
+  const { itemCount, setIsDrawerOpen, isHydrated } = useCart();
 
   // Sync settings when initialSettings change
   useEffect(() => {
@@ -113,7 +113,6 @@ export default function Navbar({
     { name: "Brands", href: "/brands" },
     { name: "Store", href: "/store" },
     { name: "Blog", href: "/blog" },
-    { name: "Track Order", href: "/track-order" },
     { name: "Contact", href: "/contact" },
   ];
 
@@ -133,6 +132,7 @@ export default function Navbar({
               width={64}
               height={64}
               className="h-12 w-auto md:h-14 hover:opacity-90 transition-opacity"
+              style={{ width: "auto" }}
               priority
             />
           </Link>
@@ -287,7 +287,7 @@ export default function Navbar({
               aria-label="Open Shopping Cart"
             >
               <ShoppingBag className="w-5 h-5" />
-              {itemCount > 0 && (
+              {isHydrated && itemCount > 0 && (
                 <span className="absolute -top-0.5 -right-0.5 bg-[var(--color-gold)] text-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-xs">
                   {itemCount}
                 </span>
@@ -477,7 +477,7 @@ export default function Navbar({
               className="w-full btn-luxury btn-luxury-outline !text-white !border-white/30 hover:!border-white flex items-center justify-center gap-2 cursor-pointer py-2 text-xs uppercase tracking-wider"
             >
               <ShoppingBag size={15} />
-              <span>View Cart ({itemCount})</span>
+              <span>View Cart {isHydrated && itemCount > 0 ? `(${itemCount})` : ""}</span>
             </button>
 
             <a

@@ -17,6 +17,7 @@ import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import CopyBadge from "@/components/CopyBadge";
 import { useCart } from "@/components/CartProvider";
 import { createOrderAction } from "@/app/actions/order.actions";
+import PaymentProofModal from "@/components/checkout/PaymentProofModal";
 
 export default function CheckoutForm({ settings }) {
   const router = useRouter();
@@ -26,21 +27,8 @@ export default function CheckoutForm({ settings }) {
 
   const paymentWhatsapp = settings?.paymentWhatsappNumber || settings?.whatsappNumber || "923322510815";
 
-  // Active Buy Now item state with synchronous fallback to client storage
-  const [activeBuyNowItem, setActiveBuyNowItem] = useState(() => {
-    if (buyNowItem) return buyNowItem;
-    if (typeof window !== "undefined") {
-      try {
-        const stored =
-          sessionStorage.getItem("luxury_perfume_buy_now_v1") ||
-          localStorage.getItem("luxury_perfume_buy_now_v1");
-        return stored ? JSON.parse(stored) : null;
-      } catch {
-        return null;
-      }
-    }
-    return null;
-  });
+  // Active Buy Now item state with clean client hydration
+  const [activeBuyNowItem, setActiveBuyNowItem] = useState(buyNowItem || null);
 
   useEffect(() => {
     if (buyNowItem) {
@@ -78,6 +66,7 @@ export default function CheckoutForm({ settings }) {
   const [postalCode, setPostalCode] = useState("");
   const [notes, setNotes] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("COD");
+  const [paymentModalOpen, setPaymentModalOpen] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -87,18 +76,33 @@ export default function CheckoutForm({ settings }) {
   const shipping = subtotal >= freeThreshold ? 0 : deliveryFee;
   const total = subtotal + shipping;
 
-  async function handleSubmit(e) {
-    e.preventDefault();
+  function validateShippingFields() {
     if (items.length === 0) {
       setError("Your cart is empty. Please add items before checking out.");
-      return;
+      return false;
     }
 
-    if (!customerName.trim() || !phone.trim() || !address.trim() || !city.trim()) {
-      setError("Please complete all required shipping fields.");
-      return;
+    if (!customerName.trim()) {
+      setError("Please enter your full name.");
+      return false;
+    }
+    if (!phone.trim()) {
+      setError("Please enter your contact phone number.");
+      return false;
+    }
+    if (!address.trim()) {
+      setError("Please enter your delivery street address.");
+      return false;
+    }
+    if (!city.trim()) {
+      setError("Please enter your delivery city.");
+      return false;
     }
 
+    return true;
+  }
+
+  async function executeOrderPlacement(customPaymentScreenshot = null) {
     setLoading(true);
     setError("");
 
@@ -112,10 +116,15 @@ export default function CheckoutForm({ settings }) {
         postalCode: postalCode.trim() || null,
         notes: notes.trim() || null,
         paymentMethod,
+        paymentScreenshot: customPaymentScreenshot,
         items: items.map((i) => ({
           productId: i.productId,
           variantId: i.variantId,
           quantity: i.quantity,
+          productName: i.name || i.productName,
+          variantName: i.variantTitle || i.variantName,
+          unitPrice: i.unitPrice,
+          totalPrice: Number(i.unitPrice) * Number(i.quantity),
         })),
       };
 
@@ -136,6 +145,22 @@ export default function CheckoutForm({ settings }) {
     } finally {
       setLoading(false);
     }
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+
+    if (!validateShippingFields()) return;
+
+    // For Bank Transfer, open the luxury instructions and screenshot uploader modal
+    if (paymentMethod === "BANK_TRANSFER") {
+      setError("");
+      setPaymentModalOpen(true);
+      return;
+    }
+
+    // Cash on Delivery immediate placement
+    await executeOrderPlacement(null);
   }
 
   if (items.length === 0) {
@@ -347,82 +372,16 @@ export default function CheckoutForm({ settings }) {
                   </span>
                 </div>
                 <p className="text-[11px] text-[var(--color-text-secondary)]">
-                  Transfer via online banking/ATM and share your screenshot on WhatsApp for instant verification.
+                  Transfer via online banking/ATM and upload your payment proof screenshot on the next step.
                 </p>
 
-                {/* Show Configured Bank Details */}
-                {paymentMethod === "BANK_TRANSFER" && settings && (
-                  <div className="mt-4 p-4 bg-white border border-[var(--color-border)] rounded-xs space-y-2.5 text-xs">
-                    <div className="font-semibold text-gray-900 border-b border-gray-100 pb-1.5 flex items-center justify-between">
-                      <span>Store Bank Account Details</span>
-                      <span className="text-[10px] text-[var(--color-gold)] font-mono">Verified</span>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px]">
-                      <div className="bg-gray-50/70 p-2.5 rounded-xs border border-gray-100">
-                        <span className="text-gray-400 block text-[10px] uppercase tracking-wider mb-0.5">Bank Name</span>
-                        <span className="font-semibold text-gray-800">
-                          {settings.bankName || "Meezan Bank"}
-                        </span>
-                      </div>
-                      <div className="bg-gray-50/70 p-2.5 rounded-xs border border-gray-100">
-                        <span className="text-gray-400 block text-[10px] uppercase tracking-wider mb-0.5">Account Title</span>
-                        <span className="font-semibold text-gray-800">
-                          {settings.accountTitle || "Premium Perfume Store"}
-                        </span>
-                      </div>
-                      <div className="bg-gray-50/70 p-2.5 rounded-xs border border-gray-100 flex flex-col justify-between">
-                        <div className="flex items-center justify-between gap-1 mb-1">
-                          <span className="text-gray-400 block text-[10px] uppercase tracking-wider">Account Number</span>
-                          <CopyBadge text={settings.accountNumber || "01020304050607"} label="Account Number" />
-                        </div>
-                        <span className="font-mono font-bold text-gray-900 text-xs sm:text-[13px] tracking-tight">
-                          {settings.accountNumber || "01020304050607"}
-                        </span>
-                      </div>
-                      <div className="sm:col-span-2 bg-gray-50/70 p-2.5 rounded-xs border border-gray-100 flex flex-col justify-between">
-                        <div className="flex items-center justify-between gap-1 mb-1">
-                          <span className="text-gray-400 block text-[10px] uppercase tracking-wider">IBAN</span>
-                          <CopyBadge text={settings.iban || "PK00MEZN0000000102030405"} label="IBAN" />
-                        </div>
-                        <span className="font-mono font-bold text-gray-900 text-xs sm:text-[13px] tracking-wider break-all">
-                          {settings.iban || "PK00MEZN0000000102030405"}
-                        </span>
-                      </div>
-                    </div>
-
-                    {settings.bankInstructions && (
-                      <p className="text-[11px] text-gray-600 bg-amber-50 p-2.5 border border-amber-200 rounded-xs mt-2 italic">
-                        {settings.bankInstructions}
-                      </p>
-                    )}
-
-                    {/* WhatsApp Payment Screenshot Proof */}
-                    <div className="mt-3 pt-3 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-emerald-50/70 p-3 rounded-xs border border-emerald-200">
-                      <div className="space-y-0.5">
-                        <div className="flex items-center gap-1.5 text-emerald-950 font-semibold text-xs">
-                          <WhatsAppIcon size={14} />
-                          <span>Send Payment Screenshot via WhatsApp</span>
-                        </div>
-                        <p className="text-[11px] text-emerald-800 leading-snug">
-                          After making the transfer, please share your receipt screenshot for instant order verification.
-                        </p>
-                        <span className="text-xs font-mono font-bold text-emerald-950 block pt-0.5">
-                          +{paymentWhatsapp.replace(/^\+/, "")}
-                        </span>
-                      </div>
-
-                      <a
-                        href={`https://wa.me/${paymentWhatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-                          `Hello! I am making a bank transfer advance payment for my order on Premium Perfume Store. Here is my payment receipt/screenshot:`
-                        )}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-semibold rounded-xs transition-colors shrink-0 shadow-xs cursor-pointer"
-                      >
-                        <WhatsAppIcon size={14} />
-                        <span>Chat on WhatsApp</span>
-                      </a>
+                {paymentMethod === "BANK_TRANSFER" && (
+                  <div className="mt-3 p-3 bg-amber-50/80 border border-amber-200/90 rounded-xs flex items-center justify-between gap-3 text-xs text-amber-950">
+                    <div className="flex items-center gap-2">
+                      <Building2 className="w-4 h-4 text-[var(--color-gold)] shrink-0" />
+                      <span>
+                        Store bank details &amp; receipt uploader will open when you click <strong>&quot;Proceed to Payment&quot;</strong>.
+                      </span>
                     </div>
                   </div>
                 )}
@@ -494,12 +453,17 @@ export default function CheckoutForm({ settings }) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full btn-luxury btn-luxury-dark !py-4 text-xs tracking-widest flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full btn-luxury btn-luxury-dark !py-4 text-xs tracking-widest flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
           >
             {loading ? (
               <>
                 <Loader2 size={15} className="animate-spin" />
                 <span>Confirming Order...</span>
+              </>
+            ) : paymentMethod === "BANK_TRANSFER" ? (
+              <>
+                <span>Proceed to Payment</span>
+                <ArrowRight size={14} />
               </>
             ) : (
               <>
@@ -534,6 +498,24 @@ export default function CheckoutForm({ settings }) {
           </div>
         </div>
       </div>
+
+      {/* Online Transfer Payment Proof & Bank Details Modal */}
+      <PaymentProofModal
+        isOpen={paymentModalOpen}
+        onClose={() => setPaymentModalOpen(false)}
+        total={total}
+        settings={settings}
+        customerData={{
+          customerName,
+          phone,
+          address,
+          city,
+        }}
+        onConfirmOrder={async (screenshotUrl) => {
+          await executeOrderPlacement(screenshotUrl);
+        }}
+        isSubmitting={loading}
+      />
     </form>
   );
 }

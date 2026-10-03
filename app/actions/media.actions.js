@@ -208,3 +208,57 @@ export async function listMediaAction({ bucket = "all", search = "", page = 1, l
     return { success: false, error: err.message || "Failed to list media items.", media: [] };
   }
 }
+
+/**
+ * Public customer-facing upload for online transfer payment proof receipts
+ * (No admin session required, strictly validated for images only)
+ */
+export async function uploadPaymentProofAction(formData) {
+  try {
+    const file = formData.get("file");
+
+    if (!file || typeof file === "string") {
+      return { success: false, error: "Please select an image file to upload." };
+    }
+
+    const allowedMimeTypes = ["image/jpeg", "image/png", "image/webp", "image/jpg"];
+    if (!allowedMimeTypes.includes(file.type.toLowerCase())) {
+      return {
+        success: false,
+        error: "Invalid file format. Please upload a screenshot or image in JPG, PNG, or WEBP format.",
+      };
+    }
+
+    // Limit proof image size to 15MB
+    const maxProofSize = 15 * 1024 * 1024;
+    if (file.size > maxProofSize) {
+      return {
+        success: false,
+        error: "The selected screenshot is too large. Please upload an image under 15MB.",
+      };
+    }
+
+    const arrayBuffer = await file.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+
+    const extension = (file.name.split(".").pop() || "jpg").toLowerCase();
+    const randomSuffix = Math.random().toString(36).substring(2, 8);
+    const storagePath = `payment-proofs/proof-${Date.now()}-${randomSuffix}.${extension}`;
+
+    const publicUrl = await uploadToStorage("product-images", storagePath, buffer, file.type);
+
+    return {
+      success: true,
+      url: publicUrl,
+      storagePath,
+      fileName: file.name,
+      size: file.size,
+    };
+  } catch (error) {
+    console.error("uploadPaymentProofAction error:", error);
+    return {
+      success: false,
+      error: error.message || "Failed to upload payment proof. Please try again or share via WhatsApp.",
+    };
+  }
+}

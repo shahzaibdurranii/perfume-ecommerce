@@ -15,6 +15,9 @@ import {
   MapPin,
   FileText,
   Loader2,
+  Building2,
+  ExternalLink,
+  Eye,
 } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import {
@@ -294,6 +297,96 @@ export default function OrderDetailClient({ order }) {
                     &quot;{order.notes}&quot;
                   </p>
                 </div>
+              )}
+            </div>
+          </div>
+
+          {/* 3. Payment Information & Proof Card */}
+          <div className="bg-white border border-gray-200 p-5 rounded-xs shadow-2xs space-y-4">
+            <div className="flex items-center justify-between border-b border-gray-100 pb-2">
+              <h2 className="text-xs font-semibold text-gray-900 uppercase tracking-wider flex items-center gap-2">
+                <Building2 size={15} className="text-[var(--color-gold)]" />
+                <span>Payment Verification &amp; Proof</span>
+              </h2>
+              <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                order.paymentMethod === "BANK_TRANSFER"
+                  ? "bg-amber-50 text-amber-800 border border-amber-200"
+                  : "bg-blue-50 text-blue-800 border border-blue-200"
+              }`}>
+                {order.paymentMethod === "BANK_TRANSFER" ? "Online Bank Transfer" : "Cash on Delivery (COD)"}
+              </span>
+            </div>
+
+            <div className="space-y-3">
+              <div className="flex items-center justify-between text-xs bg-gray-50 p-3 rounded-xs border border-gray-100">
+                <div>
+                  <span className="text-gray-400 block text-[10px] uppercase">Payment Status</span>
+                  <span className="font-semibold text-gray-900">{paymentStatus}</span>
+                </div>
+                {paymentStatus !== "PAID" && (
+                  <button
+                    type="button"
+                    onClick={handleQuickMarkPaid}
+                    className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium rounded-xs transition-colors shadow-2xs flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <CheckCircle2 size={13} />
+                    <span>Verify &amp; Mark as Paid</span>
+                  </button>
+                )}
+              </div>
+
+              {order.paymentMethod === "BANK_TRANSFER" ? (
+                order.paymentScreenshot ? (
+                  <div className="space-y-2.5 pt-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-gray-800 flex items-center gap-1.5">
+                        <CheckCircle2 size={14} className="text-emerald-600" />
+                        <span>Uploaded Transfer Screenshot / Receipt</span>
+                      </span>
+                      <a
+                        href={order.paymentScreenshot}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs text-[#1f3c2a] hover:text-[var(--color-gold)] font-medium inline-flex items-center gap-1 hover:underline"
+                      >
+                        <span>Open Full Size</span>
+                        <ExternalLink size={12} />
+                      </a>
+                    </div>
+
+                    <div className="relative w-full h-80 rounded-sm overflow-hidden bg-gray-900/5 border border-gray-200 group">
+                      <img
+                        src={order.paymentScreenshot}
+                        alt={`Payment Proof for Order #${order.orderNumber}`}
+                        className="w-full h-full object-contain cursor-pointer transition-transform duration-200 group-hover:scale-[1.01]"
+                        onClick={() => window.open(order.paymentScreenshot, "_blank")}
+                      />
+                      <div className="absolute bottom-2 right-2 bg-black/70 backdrop-blur-xs text-white text-[10px] px-2 py-1 rounded flex items-center gap-1 pointer-events-none">
+                        <Eye size={11} />
+                        <span>Click Image to View Full Size</span>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="p-4 bg-amber-50/70 border border-amber-200 rounded-xs space-y-2">
+                    <p className="text-xs text-amber-900 font-medium">
+                      No screenshot was uploaded during checkout. Customer may have shared proof via WhatsApp.
+                    </p>
+                    <a
+                      href={waUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-semibold rounded-xs shadow-2xs transition-colors"
+                    >
+                      <WhatsAppIcon size={13} />
+                      <span>Ask Customer for Screenshot on WhatsApp</span>
+                    </a>
+                  </div>
+                )
+              ) : (
+                <p className="text-xs text-gray-500 bg-gray-50 p-2.5 rounded-xs border border-gray-100">
+                  This order was placed via Cash on Delivery. Courier rider will collect PKR {Number(order.total).toLocaleString()} in cash upon delivery.
+                </p>
               )}
             </div>
           </div>

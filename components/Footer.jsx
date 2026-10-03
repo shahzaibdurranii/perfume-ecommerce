@@ -68,6 +68,7 @@ export default function Footer({ initialSettings = null }) {
                 width={160}
                 height={64}
                 className="w-auto h-16"
+                style={{ width: "auto" }}
               />
             </Link>
             <p className="text-sm text-gray-300 leading-relaxed mb-3">

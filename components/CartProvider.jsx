@@ -8,27 +8,12 @@ const CART_STORAGE_KEY = "luxury_perfume_cart_v1";
 const BUY_NOW_STORAGE_KEY = "luxury_perfume_buy_now_v1";
 
 export function CartProvider({ children }) {
-  const [items, setItems] = useState(() => {
-    if (typeof window === "undefined") return [];
-    try {
-      const stored = localStorage.getItem(CART_STORAGE_KEY);
-      return stored ? JSON.parse(stored) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [items, setItems] = useState([]);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [buyNowItem, setBuyNowItem] = useState(() => {
-    if (typeof window === "undefined") return null;
-    try {
-      const stored = sessionStorage.getItem(BUY_NOW_STORAGE_KEY);
-      return stored ? JSON.parse(stored) : null;
-    } catch {
-      return null;
-    }
-  });
+  const [buyNowItem, setBuyNowItem] = useState(null);
+  const [isHydrated, setIsHydrated] = useState(false);
 
-  // Re-hydrate from storage on client mount to protect against SSR hydration loss
+  // Re-hydrate from storage strictly on client mount to eliminate SSR hydration mismatch
   useEffect(() => {
     try {
       const storedCart = localStorage.getItem(CART_STORAGE_KEY);
@@ -43,20 +28,24 @@ export function CartProvider({ children }) {
       }
     } catch {
       // ignore
+    } finally {
+      setIsHydrated(true);
     }
   }, []);
 
-  // Save items to localStorage
+  // Save items to localStorage ONLY after hydration has completed
   useEffect(() => {
+    if (!isHydrated) return;
     try {
       localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
     } catch {
       // ignore
     }
-  }, [items]);
+  }, [items, isHydrated]);
 
-  // Sync buyNowItem to storage
+  // Sync buyNowItem to storage ONLY after hydration has completed
   useEffect(() => {
+    if (!isHydrated) return;
     try {
       if (buyNowItem) {
         const serialized = JSON.stringify(buyNowItem);
@@ -69,7 +58,7 @@ export function CartProvider({ children }) {
     } catch {
       // ignore
     }
-  }, [buyNowItem]);
+  }, [buyNowItem, isHydrated]);
 
   function addToCart(product, variant = null, quantity = 1) {
     const minQty = variant?.minimumQuantity != null && variant.minimumQuantity > 0
@@ -243,6 +232,7 @@ export function CartProvider({ children }) {
         buyNowItem,
         buyNow,
         clearBuyNow,
+        isHydrated,
       }}
     >
       {children}

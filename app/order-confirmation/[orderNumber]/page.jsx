@@ -1,11 +1,10 @@
-import prisma from "@/lib/prisma";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckCircle2, Building2, Truck } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
-import CopyBadge from "@/components/CopyBadge";
 import OrderTrackerView from "@/components/OrderTrackerView";
 import { getStoreSettingsAction } from "@/app/actions/settings.actions";
+import { getOrderAction } from "@/app/actions/order.actions";
 
 export const dynamic = "force-dynamic";
 
@@ -19,13 +18,7 @@ export default async function OrderConfirmationPage({ params }) {
   const { orderNumber } = await params;
 
   const [order, settings] = await Promise.all([
-    prisma.order.findUnique({
-      where: { orderNumber },
-      include: {
-        items: true,
-        timeline: { orderBy: { createdAt: "desc" } },
-      },
-    }),
+    getOrderAction(orderNumber),
     getStoreSettingsAction(),
   ]);
 
@@ -36,8 +29,8 @@ export default async function OrderConfirmationPage({ params }) {
   const isBankTransfer = order.paymentMethod === "BANK_TRANSFER";
   const whatsappPhone = settings?.paymentWhatsappNumber || settings?.whatsappNumber || "923322510815";
 
-  // Pre-filled WhatsApp message
-  const waMessage = `Hello! I have transferred PKR ${Number(order.total).toLocaleString()} for Order #${order.orderNumber} (Customer: ${order.customerName}). Here is my payment receipt screenshot: [Attach Screenshot]`;
+  // Pre-filled WhatsApp message for support inquiries
+  const waMessage = `Hello! I have a question regarding my Order #${order.orderNumber} (Customer: ${order.customerName}, Total: PKR ${Number(order.total).toLocaleString()}).`;
   const waUrl = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(waMessage)}`;
 
   // Safe serialized order for Client Component
@@ -58,9 +51,10 @@ export default async function OrderConfirmationPage({ params }) {
     shipping: Number(order.shipping),
     discount: Number(order.discount),
     total: Number(order.total),
-    createdAt: order.createdAt.toISOString(),
-    updatedAt: order.updatedAt.toISOString(),
-    items: order.items.map((item) => ({
+    paymentScreenshot: order.paymentScreenshot || null,
+    createdAt: order.createdAt instanceof Date ? order.createdAt.toISOString() : new Date(order.createdAt).toISOString(),
+    updatedAt: order.updatedAt instanceof Date ? order.updatedAt.toISOString() : new Date(order.updatedAt).toISOString(),
+    items: (order.items || []).map((item) => ({
       id: item.id,
       productName: item.productName,
       variantName: item.variantName,
@@ -70,12 +64,12 @@ export default async function OrderConfirmationPage({ params }) {
       totalPrice: Number(item.totalPrice),
       imageUrl: item.imageUrl,
     })),
-    timeline: order.timeline.map((t) => ({
+    timeline: (order.timeline || []).map((t) => ({
       id: t.id,
       status: t.status,
       title: t.title,
       description: t.description,
-      createdAt: t.createdAt.toISOString(),
+      createdAt: t.createdAt instanceof Date ? t.createdAt.toISOString() : new Date(t.createdAt).toISOString(),
     })),
   };
 
@@ -106,68 +100,57 @@ export default async function OrderConfirmationPage({ params }) {
           </div>
         </div>
 
-        {/* BANK TRANSFER WHATSAPP ACTION CARD */}
+        {/* BANK TRANSFER CONFIRMATION STATUS (No more demanding WhatsApp proof) */}
         {isBankTransfer && (
-          <div className="luxury-card p-6 md:p-8 bg-gradient-to-br from-amber-50/70 via-white to-amber-50/30 border border-amber-200/80 rounded-xs space-y-5">
-            <div className="flex items-start gap-3">
-              <Building2 className="w-6 h-6 text-[var(--color-gold)] shrink-0 mt-0.5" />
-              <div>
-                <h3 className="text-sm font-semibold text-gray-900 uppercase tracking-wider">
-                  Important: Send Payment Screenshot on WhatsApp
-                </h3>
-                <p className="text-xs text-gray-600 mt-1 leading-relaxed">
-                  To complete your order, please transfer the total amount of{" "}
-                  <strong className="text-gray-900">PKR {Number(order.total).toLocaleString()}</strong> to our verified store bank account and click the WhatsApp button below to send your receipt screenshot.
+          <div className="luxury-card p-6 md:p-8 bg-gradient-to-br from-emerald-50/70 via-white to-emerald-50/30 border border-emerald-200/80 rounded-xs space-y-4">
+            <div className="flex items-start gap-3.5">
+              <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-200 mt-0.5">
+                <CheckCircle2 size={20} />
+              </div>
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h3 className="text-sm font-semibold text-emerald-950 uppercase tracking-wider">
+                    Bank Transfer &bull; Payment Received
+                  </h3>
+                  <span className="text-[10px] bg-emerald-100 text-emerald-800 font-medium px-2 py-0.5 rounded-full border border-emerald-200">
+                    Under Verification
+                  </span>
+                </div>
+                <p className="text-xs text-emerald-800 leading-relaxed">
+                  Thank you! Your payment proof screenshot has been securely received. Our accounts team will verify the transfer against our bank records and promptly dispatch your order.
                 </p>
               </div>
             </div>
 
-            {/* Bank Credentials */}
-            <div className="bg-white border border-gray-200 p-4 rounded-xs text-xs space-y-2.5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px]">
-                <div className="bg-gray-50/70 p-2.5 rounded-xs border border-gray-100">
-                  <span className="text-gray-400 block text-[10px] uppercase tracking-wider mb-0.5">Bank Name:</span>
-                  <span className="font-semibold text-gray-900">
-                    {settings?.bankName || "Meezan Bank"}
-                  </span>
+            {order.paymentScreenshot && (
+              <div className="bg-white border border-emerald-200/60 p-3 rounded-xs flex items-center justify-between gap-3 text-xs">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <Building2 size={16} className="text-[#1f3c2a] shrink-0" />
+                  <span className="text-gray-800 font-medium truncate">Payment Receipt Attached</span>
                 </div>
-                <div className="bg-gray-50/70 p-2.5 rounded-xs border border-gray-100">
-                  <span className="text-gray-400 block text-[10px] uppercase tracking-wider mb-0.5">Account Title:</span>
-                  <span className="font-semibold text-gray-900">
-                    {settings?.accountTitle || "Premium Perfume Store"}
-                  </span>
-                </div>
-                <div className="bg-gray-50/70 p-2.5 rounded-xs border border-gray-100 flex flex-col justify-between">
-                  <div className="flex items-center justify-between gap-1 mb-1">
-                    <span className="text-gray-400 block text-[10px] uppercase tracking-wider">Account Number:</span>
-                    <CopyBadge text={settings?.accountNumber || "01020304050607"} label="Account Number" />
-                  </div>
-                  <span className="font-mono font-bold text-gray-900 text-xs sm:text-[13px] tracking-tight">
-                    {settings?.accountNumber || "01020304050607"}
-                  </span>
-                </div>
-                <div className="sm:col-span-2 bg-gray-50/70 p-2.5 rounded-xs border border-gray-100 flex flex-col justify-between">
-                  <div className="flex items-center justify-between gap-1 mb-1">
-                    <span className="text-gray-400 block text-[10px] uppercase tracking-wider">IBAN:</span>
-                    <CopyBadge text={settings?.iban || "PK00MEZN0000000102030405"} label="IBAN" />
-                  </div>
-                  <span className="font-mono font-bold text-gray-900 text-xs sm:text-[13px] tracking-wider break-all">
-                    {settings?.iban || "PK00MEZN0000000102030405"}
-                  </span>
-                </div>
+                <a
+                  href={order.paymentScreenshot}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-[#1f3c2a] hover:text-[var(--color-gold)] font-semibold hover:underline shrink-0"
+                >
+                  View Uploaded Receipt &rarr;
+                </a>
               </div>
-            </div>
+            )}
 
-            {/* One-Click WhatsApp Button */}
-            <a
-              href={waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full btn-luxury !bg-[var(--color-whatsapp)] !border-[var(--color-whatsapp)] !text-white !py-4 text-xs font-semibold tracking-wider flex items-center justify-center gap-2.5 hover:opacity-90 shadow-md"
-            >
-              <WhatsAppIcon size={18} />
-              <span>Send Payment Receipt on WhatsApp &rarr;</span>
-            </a>
+            <div className="pt-2 text-xs text-gray-500 border-t border-emerald-100 flex items-center justify-between flex-wrap gap-2">
+              <span>Have questions about your order?</span>
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-emerald-800 hover:text-emerald-950 font-medium hover:underline"
+              >
+                <WhatsAppIcon size={13} className="text-emerald-600" />
+                <span>Contact Store Support on WhatsApp</span>
+              </a>
+            </div>
           </div>
         )}
 
