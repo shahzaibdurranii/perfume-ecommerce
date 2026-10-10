@@ -453,6 +453,11 @@ Please confirm availability and delivery details.`;
           <div className="flex items-baseline gap-4 border-y border-[var(--color-border)] py-4">
             <span className="text-2xl font-semibold text-[var(--color-text)]">
               PKR {currentPrice.toLocaleString()}
+              {activeUnit ? (
+                <span className="text-base font-normal text-[var(--color-text-muted)] ml-1">
+                  /{activeUnit === "Piece" ? "pc" : activeUnit}
+                </span>
+              ) : null}
             </span>
             {currentComparePrice && currentComparePrice > currentPrice && (
               <span className="text-sm text-[var(--color-text-muted)] line-through">
@@ -686,7 +691,7 @@ Please confirm availability and delivery details.`;
         <div className="py-2">
           {/* TAB 1: Description */}
           {activeBottomTab === "description" && (
-            <div className="max-w-3xl mx-auto space-y-4 text-center sm:text-left animate-in fade-in duration-200">
+            <div className="max-w-3xl mx-auto space-y-4 text-left animate-in fade-in duration-200">
               {product.description ? (
                 product.description.includes("<") ? (
                   <div

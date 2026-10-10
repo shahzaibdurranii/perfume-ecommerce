@@ -38,7 +38,9 @@ export default function ProductsPageClient({ initialProducts = [], categories = 
         (p) =>
           p.name.toLowerCase().includes(q) ||
           p.sku?.toLowerCase().includes(q) ||
-          p.shortDescription?.toLowerCase().includes(q)
+          p.shortDescription?.toLowerCase().includes(q) ||
+          p.brand?.name?.toLowerCase().includes(q) ||
+          p.category?.name?.toLowerCase().includes(q)
       );
     }
 

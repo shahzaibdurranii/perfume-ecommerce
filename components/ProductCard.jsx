@@ -146,12 +146,17 @@ export default function ProductCard({ product, forceNewBadge = false }) {
 
           {/* Pricing & CTA */}
           <div className="pt-1.5 sm:pt-2 border-t border-gray-100">
-            <div className="flex flex-wrap items-baseline gap-1 sm:gap-2">
+            <div className="flex flex-wrap items-baseline gap-1 sm:gap-1.5">
               <span className="text-xs sm:text-base font-bold text-gray-900">
                 {product.variants?.length > 1 && (!product.basePrice || Number(product.basePrice) === 0) ? "From " : ""}PKR {basePrice.toLocaleString()}
               </span>
+              {product.unitOfMeasure ? (
+                <span className="text-[10px] sm:text-xs text-gray-500 font-medium">
+                  /{product.unitOfMeasure === "Piece" ? "pc" : product.unitOfMeasure}
+                </span>
+              ) : null}
               {hasDiscount && (
-                <span className="text-[10px] sm:text-xs text-gray-400 line-through">
+                <span className="text-[10px] sm:text-xs text-gray-400 line-through ml-1">
                   PKR {compareAtPrice.toLocaleString()}
                 </span>
               )}
