@@ -42,6 +42,7 @@ export async function createTestimonialAction(data) {
   });
 
   revalidatePath("/");
+  revalidatePath("/testimonials");
   revalidatePath("/admin/testimonials");
 
   return { success: true, testimonial };
@@ -70,6 +71,7 @@ export async function updateTestimonialAction(id, data) {
   });
 
   revalidatePath("/");
+  revalidatePath("/testimonials");
   revalidatePath("/admin/testimonials");
 
   return { success: true, testimonial };
@@ -86,6 +88,7 @@ export async function deleteTestimonialAction(id) {
   });
 
   revalidatePath("/");
+  revalidatePath("/testimonials");
   revalidatePath("/admin/testimonials");
 
   return { success: true };

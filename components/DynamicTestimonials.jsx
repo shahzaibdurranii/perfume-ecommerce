@@ -1,21 +1,33 @@
 import Image from "next/image";
 import { Star, Quote } from "lucide-react";
 
-export default function DynamicTestimonials({ testimonials = [] }) {
+export default function DynamicTestimonials({
+  testimonials = [],
+  showHeader = true,
+  bare = false,
+}) {
   if (!testimonials || testimonials.length === 0) {
     return null;
   }
 
   return (
-    <section className="py-6 sm:py-14 px-4 sm:px-6 max-w-7xl mx-auto my-3 sm:my-8 rounded-lg border border-gray-150 bg-gray-50/50">
-      <div className="text-center mb-5 sm:mb-8">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[#1f3c2a] block">
-          Voices of Distinction
-        </span>
-        <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900 mt-1">
-          Customer Testimonials
-        </h2>
-      </div>
+    <section
+      className={
+        bare
+          ? "max-w-7xl mx-auto"
+          : "py-6 sm:py-14 px-4 sm:px-6 max-w-7xl mx-auto my-3 sm:my-8 rounded-lg border border-gray-150 bg-gray-50/50"
+      }
+    >
+      {showHeader && (
+        <div className="text-center mb-5 sm:mb-8">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#1f3c2a] block">
+            Voices of Distinction
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900 mt-1">
+            Customer Testimonials
+          </h2>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
         {testimonials.map((t) => (

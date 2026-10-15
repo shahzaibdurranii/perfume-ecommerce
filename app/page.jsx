@@ -34,6 +34,7 @@ export default async function Home() {
   let heroSlides = [];
   let categories = [];
   let brands = [];
+  let totalBrandCount = 0;
   let featuredCategories = [];
   let featuredProducts = [];
   let bestSellerProducts = [];
@@ -48,6 +49,7 @@ export default async function Home() {
       heroSlides,
       categories,
       brands,
+      totalBrandCount,
       rawFeaturedCategories,
       testimonials,
     ] = await Promise.all([
@@ -69,6 +71,9 @@ export default async function Home() {
             select: { products: true },
           },
         },
+      }),
+      prisma.brand.count({
+        where: { isActive: true },
       }),
       prisma.category.findMany({
         where: { isActive: true, featured: true },
@@ -92,6 +97,19 @@ export default async function Home() {
       cat.id,
       ...(cat.children?.map((c) => c.id) || []),
     ]);
+
+    const categoryProductCounts = await prisma.product.groupBy({
+      by: ["categoryId"],
+      where: {
+        categoryId: { in: allFeaturedCategoryIds },
+        status: "PUBLISHED",
+        isActive: true,
+      },
+      _count: { _all: true },
+    });
+    const categoryCountMap = new Map(
+      categoryProductCounts.map((entry) => [entry.categoryId, entry._count._all])
+    );
 
     // Step 2: Fetch ALL relevant products for the entire homepage in ONE SINGLE database query
     // This completely eliminates connection pool congestion (P2024) and network latency
@@ -139,7 +157,12 @@ export default async function Home() {
       return {
         ...cat,
         products: matchingCategoryProducts.slice(0, 8),
-        _count: { products: matchingCategoryProducts.length },
+        _count: {
+          products: Array.from(allowedCategoryIds).reduce(
+            (total, categoryId) => total + (categoryCountMap.get(categoryId) || 0),
+            0
+          ),
+        },
       };
     });
   } catch (err) {
@@ -155,7 +178,7 @@ export default async function Home() {
       <CategorySection categories={categories} />
 
       {/* 3. Shop by Brand (Only active DB brands) */}
-      <BrandSection brands={brands} />
+      <BrandSection brands={brands} totalBrandCount={totalBrandCount} />
 
       {/* 4. Featured Category Showcases */}
       {featuredCategories.map((category) => (
@@ -214,5 +237,4 @@ export default async function Home() {
     </div>
   );
 }
-
 

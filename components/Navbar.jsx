@@ -110,6 +110,7 @@ export default function Navbar({
   // Standard clean navigation links
   const navLinks = [
     { name: "New Arrivals", href: "/new-arrivals", highlight: true },
+    { name: "Testimonials", href: "/testimonials" },
     { name: "Brands", href: "/brands" },
     { name: "Store", href: "/store" },
     { name: "Blog", href: "/blog" },

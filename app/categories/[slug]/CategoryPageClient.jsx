@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Search, SlidersHorizontal, ArrowUpDown, Layers, ShoppingBag } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import ProductCard from "@/components/ProductCard";
+import ProductGridPagination from "@/components/ProductGridPagination";
 
 export default function CategoryPageClient({ category, initialProducts = [] }) {
   const [searchTerm, setSearchTerm] = useState("");
@@ -217,11 +217,10 @@ export default function CategoryPageClient({ category, initialProducts = [] }) {
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 scroll-reveal-group">
-          {filteredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        <ProductGridPagination
+          key={filteredProducts.map((product) => product.id).join("-")}
+          products={filteredProducts}
+        />
       )}
     </div>
   );

@@ -3,8 +3,8 @@
 import { useState, useMemo, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { Search, Package, X, ChevronLeft, ChevronRight } from "lucide-react";
-import ProductCard from "@/components/ProductCard";
+import { Search, Package, X } from "lucide-react";
+import ProductGridPagination from "@/components/ProductGridPagination";
 
 export default function NewArrivalsClient({ initialProducts = [], categories = [], brands = [] }) {
   const searchParams = useSearchParams();
@@ -15,8 +15,6 @@ export default function NewArrivalsClient({ initialProducts = [], categories = [
   const [selectedCategory, setSelectedCategory] = useState(catParam);
   const [selectedBrand, setSelectedBrand] = useState("");
   const [sortBy, setSortBy] = useState("newest");
-  const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 24;
 
   useEffect(() => {
     if (queryParam) setSearchTerm(queryParam);
@@ -79,18 +77,11 @@ export default function NewArrivalsClient({ initialProducts = [], categories = [
     return list;
   }, [initialProducts, selectedCategory, selectedBrand, searchTerm, sortBy]);
 
-  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage) || 1;
-  const paginated = filteredProducts.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
-  );
-
   function resetFilters() {
     setSelectedCategory("");
     setSelectedBrand("");
     setSearchTerm("");
     setSortBy("newest");
-    setCurrentPage(1);
   }
 
   const hasActiveFilters = Boolean(selectedCategory || selectedBrand || searchTerm.trim());
@@ -105,7 +96,6 @@ export default function NewArrivalsClient({ initialProducts = [], categories = [
               type="button"
               onClick={() => {
                 setSelectedCategory("");
-                setCurrentPage(1);
               }}
               className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer select-none ${
                 selectedCategory === ""
@@ -126,7 +116,6 @@ export default function NewArrivalsClient({ initialProducts = [], categories = [
                   type="button"
                   onClick={() => {
                     setSelectedCategory(isSelected ? "" : cat.id);
-                    setCurrentPage(1);
                   }}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer select-none flex items-center gap-1.5 ${
                     isSelected
@@ -163,7 +152,6 @@ export default function NewArrivalsClient({ initialProducts = [], categories = [
             value={searchTerm}
             onChange={(e) => {
               setSearchTerm(e.target.value);
-              setCurrentPage(1);
             }}
             placeholder="Search within new arrivals..."
             className="w-full pl-9 pr-8 py-2 border border-[var(--color-border)] text-xs focus:border-[var(--color-gold)] focus:outline-none"
@@ -186,7 +174,6 @@ export default function NewArrivalsClient({ initialProducts = [], categories = [
               value={selectedBrand}
               onChange={(e) => {
                 setSelectedBrand(e.target.value);
-                setCurrentPage(1);
               }}
               className="px-3 py-2 border border-[var(--color-border)] text-xs bg-white text-gray-700 focus:outline-none cursor-pointer"
             >
@@ -204,7 +191,6 @@ export default function NewArrivalsClient({ initialProducts = [], categories = [
             value={selectedCategory}
             onChange={(e) => {
               setSelectedCategory(e.target.value);
-              setCurrentPage(1);
             }}
             className="px-3 py-2 border border-[var(--color-border)] text-xs bg-white text-gray-700 focus:outline-none cursor-pointer"
           >
@@ -246,15 +232,10 @@ export default function NewArrivalsClient({ initialProducts = [], categories = [
         <span>
           Showing <strong className="text-gray-900">{filteredProducts.length}</strong> new releases
         </span>
-        {totalPages > 1 && (
-          <span>
-            Page {currentPage} of {totalPages}
-          </span>
-        )}
       </div>
 
       {/* 4. Products Grid */}
-      {paginated.length === 0 ? (
+      {filteredProducts.length === 0 ? (
         <div className="luxury-card p-16 text-center space-y-3 bg-white border border-[var(--color-border)]">
           <Package className="w-12 h-12 text-gray-300 mx-auto stroke-1" />
           <h3 className="text-base font-serif font-light text-gray-900">
@@ -276,50 +257,12 @@ export default function NewArrivalsClient({ initialProducts = [], categories = [
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-          {paginated.map((product) => (
-            <ProductCard key={product.id} product={product} forceNewBadge />
-          ))}
-        </div>
-      )}
-
-      {/* 5. Pagination */}
-      {totalPages > 1 && (
-        <div className="flex items-center justify-center gap-2 pt-6">
-          <button
-            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-            disabled={currentPage === 1}
-            className="p-2 border border-[var(--color-border)] rounded-xs bg-white text-gray-600 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors cursor-pointer"
-            aria-label="Previous Page"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-
-          <div className="flex items-center gap-1">
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-              <button
-                key={page}
-                onClick={() => setCurrentPage(page)}
-                className={`w-8 h-8 rounded-xs text-xs font-medium transition-colors cursor-pointer ${
-                  currentPage === page
-                    ? "bg-[var(--color-charcoal)] text-white"
-                    : "bg-white border border-[var(--color-border)] text-gray-700 hover:bg-gray-50"
-                }`}
-              >
-                {page}
-              </button>
-            ))}
-          </div>
-
-          <button
-            onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-            disabled={currentPage === totalPages}
-            className="p-2 border border-[var(--color-border)] rounded-xs bg-white text-gray-600 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors cursor-pointer"
-            aria-label="Next Page"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
+        <ProductGridPagination
+          key={filteredProducts.map((product) => product.id).join("-")}
+          products={filteredProducts}
+          forceNewBadge
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"
+        />
       )}
     </div>
   );

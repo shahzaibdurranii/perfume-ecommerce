@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { SITE_CONFIG, generateBreadcrumbSchema } from "@/lib/seo";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import ProductCard from "@/components/ProductCard";
+import ProductGridPagination from "@/components/ProductGridPagination";
 import { notFound } from "next/navigation";
 import prisma from "@/lib/prisma";
+import { serialize } from "@/lib/utils";
 
 export const revalidate = 60;
 
@@ -149,17 +150,15 @@ export default async function BrandPage({ params }) {
 
           {/* Product Grid */}
           {dynamicProductsList.length > 0 ? (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
-              {dynamicProductsList.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={{
-                    ...product,
-                    brand: product.brand || { name: brandName },
-                  }}
-                />
-              ))}
-            </div>
+            <ProductGridPagination
+              products={serialize(
+                dynamicProductsList.map((product) => ({
+                  ...product,
+                  brand: product.brand || { name: brandName },
+                }))
+              )}
+              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"
+            />
           ) : (
             <div className="text-center py-20 bg-white border border-[var(--color-border)] p-8 max-w-lg mx-auto">
               <p className="text-sm font-medium text-gray-800">
