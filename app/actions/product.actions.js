@@ -408,9 +408,18 @@ export async function createProductAction(data) {
       timeout: 60000,
     });
 
+    const productCategory = categoryId
+      ? await prisma.category.findUnique({
+          where: { id: categoryId },
+          select: { slug: true },
+        })
+      : null;
     revalidatePath("/");
     revalidatePath("/products");
     revalidatePath(`/product/${finalSlug}`);
+    if (productCategory?.slug) {
+      revalidatePath(`/categories/${productCategory.slug}`);
+    }
     revalidatePath("/admin/products");
 
     return { success: true, productId: createdProduct.id, slug: finalSlug };
@@ -429,6 +438,14 @@ export async function updateProductAction(id, data) {
 
     if (!id) {
       return { success: false, error: "Product ID is required." };
+    }
+
+    const originalProduct = await prisma.product.findUnique({
+      where: { id },
+      select: { slug: true, categoryId: true },
+    });
+    if (!originalProduct) {
+      return { success: false, error: "Product not found." };
     }
 
     const {
@@ -681,6 +698,23 @@ export async function updateProductAction(id, data) {
     revalidatePath("/");
     revalidatePath("/products");
     revalidatePath(`/product/${finalSlug || id}`);
+    if (originalProduct.slug !== (finalSlug || originalProduct.slug)) {
+      revalidatePath(`/product/${originalProduct.slug}`);
+    }
+    const updatedCategory = categoryId
+      ? await prisma.category.findUnique({
+          where: { id: categoryId },
+          select: { slug: true },
+        })
+      : originalProduct.categoryId
+      ? await prisma.category.findUnique({
+          where: { id: originalProduct.categoryId },
+          select: { slug: true },
+        })
+      : null;
+    if (updatedCategory?.slug) {
+      revalidatePath(`/categories/${updatedCategory.slug}`);
+    }
     revalidatePath("/admin/products");
 
     return { success: true, productId: id, slug: finalSlug };
@@ -814,6 +848,14 @@ export async function deleteProductAction(id) {
   try {
     await requireAdmin();
 
+    const product = await prisma.product.findUnique({
+      where: { id },
+      select: { slug: true, categoryId: true },
+    });
+    if (!product) {
+      return { success: false, error: "Product not found." };
+    }
+
     // Check if product was used in any order items
     const orderCount = await prisma.orderItem.count({
       where: { productId: id },
@@ -825,6 +867,10 @@ export async function deleteProductAction(id) {
         where: { id },
         data: { status: "ARCHIVED", isActive: false },
       });
+      revalidatePath("/");
+      revalidatePath("/products");
+      revalidatePath(`/product/${product.slug}`);
+      revalidatePath("/admin/products");
       return { success: true, message: "Product has existing order history, so it was safely archived." };
     }
 
@@ -846,6 +892,15 @@ export async function deleteProductAction(id) {
     }
 
     revalidatePath("/products");
+    revalidatePath("/");
+    revalidatePath(`/product/${product.slug}`);
+    if (product.categoryId) {
+      const category = await prisma.category.findUnique({
+        where: { id: product.categoryId },
+        select: { slug: true },
+      });
+      if (category?.slug) revalidatePath(`/categories/${category.slug}`);
+    }
     revalidatePath("/admin/products");
     return { success: true };
   } catch (error) {

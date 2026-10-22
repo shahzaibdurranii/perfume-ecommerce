@@ -6,7 +6,8 @@ import { notFound } from "next/navigation";
 import prisma from "@/lib/prisma";
 import { serialize } from "@/lib/utils";
 
-export const revalidate = 300;
+export const revalidate = 86400;
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
   try {
@@ -14,8 +15,9 @@ export async function generateStaticParams() {
       where: { isActive: true },
       select: { slug: true },
     });
-    return brands.map((b) => ({ designer: b.slug }));
-  } catch (err) {
+    return brands.map((brand) => ({ designer: brand.slug }));
+  } catch (error) {
+    console.error("Error generating static params for brands:", error);
     return [];
   }
 }
@@ -65,6 +67,7 @@ export default async function BrandPage({ params }) {
             reviews: { where: { status: "APPROVED" }, select: { rating: true } },
           },
           orderBy: [{ featured: "desc" }, { createdAt: "desc" }],
+          take: 1000,
         },
       },
     });

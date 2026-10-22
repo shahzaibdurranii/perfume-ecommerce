@@ -5,7 +5,7 @@ import prisma from "@/lib/prisma";
 import { Award, Package } from "lucide-react";
 import BrandCard from "@/components/BrandCard";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export const metadata = {
   title: "Shop Perfumes by Brand — Master Perfumers & Luxury Houses",
@@ -31,6 +31,7 @@ export default async function BrandsPage() {
         },
       },
       orderBy: [{ featured: "desc" }, { sortOrder: "asc" }, { name: "asc" }],
+      take: 200,
     });
   } catch (err) {
     console.warn("Brands query error:", err);

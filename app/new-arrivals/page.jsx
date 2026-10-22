@@ -4,7 +4,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { SITE_CONFIG } from "@/lib/seo";
 import { serialize } from "@/lib/utils";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export const metadata = {
   title: "New Perfume Arrivals & Fresh Releases | Premium Perfume Store Karachi",
@@ -27,11 +27,29 @@ export default async function NewArrivalsPage() {
     prisma.product.findMany({
       where: { status: "PUBLISHED", isActive: true },
       orderBy: { createdAt: "desc" },
-      include: {
+      take: 1000,
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        sku: true,
+        shortDescription: true,
+        basePrice: true,
+        compareAtPrice: true,
+        stock: true,
+        isNewArrival: true,
+        isBestSeller: true,
+        featured: true,
+        unitOfMeasure: true,
+        createdAt: true,
+        categoryId: true,
         category: { select: { id: true, name: true, slug: true } },
         brand: { select: { id: true, name: true, slug: true } },
         images: { orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }] },
-        variants: { where: { isActive: true } },
+        variants: {
+          where: { isActive: true },
+          select: { id: true, price: true, stock: true },
+        },
         reviews: { where: { status: "APPROVED" }, select: { rating: true } },
       },
     }),

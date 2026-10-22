@@ -22,6 +22,7 @@ import {
   Bell,
   Check,
   CheckCheck,
+  RefreshCw,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import {
@@ -29,6 +30,7 @@ import {
   getAdminNotificationsAction,
   markNotificationReadAction,
   markAllNotificationsReadAction,
+  clearStorefrontCacheAction,
 } from "@/app/actions/admin.actions";
 
 function formatTimeAgo(dateString) {
@@ -65,6 +67,7 @@ export default function AdminShell({ children }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [notifications, setNotifications] = useState({ unreadCount: 0, badges: {}, notifications: [] });
   const [notifOpen, setNotifOpen] = useState(false);
+  const [cacheClearing, setCacheClearing] = useState(false);
   const notifRef = useRef(null);
 
   const isLoginPage = pathname === "/admin/login";
@@ -80,18 +83,8 @@ export default function AdminShell({ children }) {
       })
       .catch(() => {});
 
-    // Poll periodically in background every 60 seconds (prevents blocking navigation)
-    const interval = setInterval(() => {
-      getAdminNotificationsAction()
-        .then((data) => {
-          if (isMounted && data) setNotifications(data);
-        })
-        .catch(() => {});
-    }, 60000);
-
     return () => {
       isMounted = false;
-      clearInterval(interval);
     };
   }, [isLoginPage]);
 
@@ -146,6 +139,16 @@ export default function AdminShell({ children }) {
     await logoutAdminAction();
     router.push("/admin/login");
     router.refresh();
+  }
+
+  async function handleClearStorefrontCache() {
+    setCacheClearing(true);
+    try {
+      await clearStorefrontCacheAction();
+      router.refresh();
+    } finally {
+      setCacheClearing(false);
+    }
   }
 
   function renderNotificationMenu() {
@@ -327,6 +330,15 @@ export default function AdminShell({ children }) {
         <div className="flex items-center gap-1.5">
           {renderNotificationMenu()}
           <button
+            onClick={handleClearStorefrontCache}
+            disabled={cacheClearing}
+            className="p-2 text-gray-500 hover:text-gray-900 rounded-md hover:bg-gray-100 transition-colors disabled:opacity-50"
+            title="Sync storefront cache"
+            aria-label="Sync storefront cache"
+          >
+            <RefreshCw size={18} className={cacheClearing ? "animate-spin" : ""} />
+          </button>
+          <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="p-1.5 rounded-sm hover:bg-gray-100 text-gray-600"
             aria-label="Toggle menu"
@@ -457,6 +469,15 @@ export default function AdminShell({ children }) {
 
           <div className="flex items-center gap-4">
             {renderNotificationMenu()}
+            <button
+              onClick={handleClearStorefrontCache}
+              disabled={cacheClearing}
+              className="p-2 text-gray-500 hover:text-gray-900 rounded-md hover:bg-gray-100 transition-colors disabled:opacity-50"
+              title="Sync storefront cache"
+              aria-label="Sync storefront cache"
+            >
+              <RefreshCw size={18} className={cacheClearing ? "animate-spin" : ""} />
+            </button>
             <div className="h-4 w-px bg-gray-200" />
             <span className="text-xs text-gray-600 font-medium">
               admin@premiumperfumestore.com

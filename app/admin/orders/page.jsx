@@ -8,8 +8,18 @@ export default async function AdminOrdersPage() {
   const [orders, counts] = await Promise.all([
     prisma.order.findMany({
       orderBy: { createdAt: "desc" },
-      include: {
-        items: true,
+      select: {
+        id: true,
+        orderNumber: true,
+        createdAt: true,
+        customerName: true,
+        phone: true,
+        city: true,
+        orderStatus: true,
+        paymentStatus: true,
+        paymentMethod: true,
+        total: true,
+        items: { select: { id: true } },
         _count: { select: { items: true } },
       },
     }),

@@ -3,6 +3,7 @@
 import prisma from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
+import { revalidateTag } from "next/cache";
 
 function slugify(text) {
   return text
@@ -145,6 +146,7 @@ export async function createCategoryAction(data) {
   });
 
   revalidatePath("/");
+  revalidateTag("layout-data", "max");
   revalidatePath("/products");
   revalidatePath("/categories/[slug]", "page");
   revalidatePath("/admin/categories");
@@ -280,6 +282,7 @@ export async function updateCategoryAction(id, data) {
   });
 
   revalidatePath("/");
+  revalidateTag("layout-data", "max");
   revalidatePath("/products");
   revalidatePath(`/categories/${finalSlug || id}`);
   revalidatePath("/admin/categories");
@@ -292,6 +295,14 @@ export async function updateCategoryAction(id, data) {
  */
 export async function deleteCategoryAction(id) {
   await requireAdmin();
+
+  const category = await prisma.category.findUnique({
+    where: { id },
+    select: { slug: true },
+  });
+  if (!category) {
+    return { success: false, error: "Category not found." };
+  }
 
   // Detach child categories before deleting
   await prisma.category.updateMany({
@@ -310,7 +321,10 @@ export async function deleteCategoryAction(id) {
   });
 
   revalidatePath("/");
+  revalidateTag("layout-data", "max");
   revalidatePath("/products");
+  revalidatePath(`/categories/${category.slug}`);
+  revalidatePath("/categories/[slug]", "page");
   revalidatePath("/admin/categories");
 
   return { success: true };

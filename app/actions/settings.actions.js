@@ -3,6 +3,7 @@
 import prisma from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
+import { revalidateTag } from "next/cache";
 
 // In-memory cache for store settings (fast 0ms reads)
 let cachedSettings = null;
@@ -136,6 +137,7 @@ export async function updateStoreSettingsAction(data) {
   cachedSettings = null;
 
   revalidatePath("/", "layout");
+  revalidateTag("layout-data", "max");
   revalidatePath("/");
   revalidatePath("/checkout");
   revalidatePath("/refund-policy");

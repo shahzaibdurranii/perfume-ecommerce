@@ -10,9 +10,8 @@ import VisitStoreCTA from "@/components/VisitStoreCTA";
 import { SITE_CONFIG } from "@/lib/seo";
 import prisma from "@/lib/prisma";
 
-// ISR: Pre-render and cache at the edge for instant AM-Fragrances-style loads with zero skeletons
-// Revalidates in the background every 60s, and updates instantly on admin updates via revalidatePath("/")
-export const revalidate = 300;
+// Storefront content is refreshed by admin mutations via revalidatePath.
+export const revalidate = 86400;
 
 export const metadata = {
   title: "Perfume Price in Pakistan | Original & Impression Perfumes Karachi",
@@ -56,6 +55,21 @@ export default async function Home() {
       prisma.heroSlide.findMany({
         where: { isActive: true },
         orderBy: { sortOrder: "asc" },
+        take: 12,
+        select: {
+          id: true,
+          title: true,
+          subtitle: true,
+          description: true,
+          badgeText: true,
+          image: true,
+          mobileImage: true,
+          ctaText: true,
+          ctaLink: true,
+          secondaryCtaText: true,
+          secondaryCtaLink: true,
+          sortOrder: true,
+        },
       }),
       prisma.category.findMany({
         where: { isActive: true, parentId: null },
@@ -77,7 +91,14 @@ export default async function Home() {
       }),
       prisma.category.findMany({
         where: { isActive: true, featured: true },
-        include: {
+        select: {
+          id: true,
+          name: true,
+          slug: true,
+          image: true,
+          description: true,
+          seoDescription: true,
+          sortOrder: true,
           children: {
             where: { isActive: true },
             select: { id: true },
@@ -89,6 +110,15 @@ export default async function Home() {
         where: { isActive: true },
         orderBy: { sortOrder: "asc" },
         take: 6,
+        select: {
+          id: true,
+          name: true,
+          designation: true,
+          company: true,
+          image: true,
+          content: true,
+          rating: true,
+        },
       }),
     ]);
 
@@ -129,7 +159,11 @@ export default async function Home() {
       take: 48,
       include: {
         images: { orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }] },
-        variants: { where: { isActive: true }, orderBy: { price: "asc" } },
+        variants: {
+          where: { isActive: true },
+          orderBy: { price: "asc" },
+          select: { id: true, price: true, stock: true },
+        },
         category: { select: { id: true, name: true, slug: true } },
         brand: { select: { id: true, name: true, slug: true } },
         reviews: { where: { status: "APPROVED" }, select: { rating: true } },

@@ -4,7 +4,7 @@ import prisma from "@/lib/prisma";
 import { SITE_CONFIG } from "@/lib/seo";
 import { serialize } from "@/lib/utils";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export const metadata = {
   title: "Customer Testimonials | Premium Perfume Store Karachi",

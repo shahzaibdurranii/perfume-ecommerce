@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { unstable_cache } from "next/cache";
 import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 import StoreLayoutWrapper from "@/components/StoreLayoutWrapper";
@@ -94,7 +95,18 @@ export const metadata = {
   category: "Shopping",
 };
 
-export const revalidate = 300;
+export const revalidate = 86400;
+
+const getCachedStoreSettings = unstable_cache(
+  () => getStoreSettingsAction(),
+  ["layout-store-settings"],
+  { revalidate: 86400, tags: ["layout-data"] }
+);
+const getCachedCategories = unstable_cache(
+  () => getCategoriesAction({ activeOnly: true }),
+  ["layout-categories"],
+  { revalidate: 86400, tags: ["layout-data"] }
+);
 
 export default async function RootLayout({ children }) {
   const isMaintenanceMode = process.env.MAINTENANCE_MODE?.toLowerCase() === "true";
@@ -104,8 +116,8 @@ export default async function RootLayout({ children }) {
   if (!isMaintenanceMode) {
     try {
       [settings, categories] = await Promise.all([
-        getStoreSettingsAction(),
-        getCategoriesAction({ activeOnly: true }),
+        getCachedStoreSettings(),
+        getCachedCategories(),
       ]);
     } catch {
       // Graceful fallback if database is unreachable

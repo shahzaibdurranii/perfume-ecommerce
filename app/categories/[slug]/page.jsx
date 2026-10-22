@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { SITE_CONFIG } from "@/lib/seo";
 import { serialize } from "@/lib/utils";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
   try {
@@ -105,10 +105,34 @@ export default async function CategoryPage({ params }) {
       isActive: true,
     },
     orderBy: { createdAt: "desc" },
-    include: {
+    take: 1000,
+    select: {
+      id: true,
+      name: true,
+      slug: true,
+      sku: true,
+      shortDescription: true,
+      basePrice: true,
+      compareAtPrice: true,
+      stock: true,
+      isNewArrival: true,
+      isBestSeller: true,
+      featured: true,
+      unitOfMeasure: true,
+      createdAt: true,
+      categoryId: true,
+      attributeValues: {
+        select: {
+          attributeId: true,
+          textValue: true,
+          selectedValues: true,
+        },
+      },
       images: { orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }] },
-      attributeValues: true,
-      variants: { where: { isActive: true } },
+      variants: {
+        where: { isActive: true },
+        select: { id: true, price: true, stock: true },
+      },
       reviews: { where: { status: "APPROVED" }, select: { rating: true } },
       brand: { select: { id: true, name: true, slug: true } },
       category: { select: { id: true, name: true, slug: true } },

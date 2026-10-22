@@ -3,7 +3,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import prisma from "@/lib/prisma";
 import { SITE_CONFIG } from "@/lib/seo";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export const metadata = {
   title: "Perfume Blog | Fragrance Guides & Comparisons",
@@ -18,6 +18,16 @@ export default async function BlogIndexPage() {
   const dynamicPosts = await prisma.blogPost.findMany({
     where: { status: "PUBLISHED" },
     orderBy: { publishedAt: "desc" },
+    take: 100,
+    select: {
+      id: true,
+      slug: true,
+      title: true,
+      excerpt: true,
+      category: true,
+      readTime: true,
+      publishedAt: true,
+    },
   });
 
   const breadcrumbItems = [{ name: "Home", href: "/" }, { name: "Blog" }];

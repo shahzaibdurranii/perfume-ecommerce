@@ -6,18 +6,18 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { SITE_CONFIG } from "@/lib/seo";
 import { serialize } from "@/lib/utils";
 
-export const revalidate = 300;
+export const revalidate = 86400;
+export const dynamicParams = true;
 
-// Pre-render published products at build time for instant loads with zero latency
 export async function generateStaticParams() {
   try {
     const products = await prisma.product.findMany({
       where: { status: "PUBLISHED", isActive: true },
       select: { slug: true },
     });
-    return products.map((p) => ({ slug: p.slug }));
-  } catch (err) {
-    console.error("Error generating static params for products:", err);
+    return products.map((product) => ({ slug: product.slug }));
+  } catch (error) {
+    console.error("Error generating static params for products:", error);
     return [];
   }
 }
@@ -140,6 +140,11 @@ export default async function ProductDetailPage({ params }) {
             category: { select: { id: true, name: true, slug: true } },
             brand: { select: { id: true, name: true, slug: true } },
             reviews: { where: { status: "APPROVED" }, select: { rating: true } },
+            variants: {
+              where: { isActive: true },
+              orderBy: { price: "asc" },
+              select: { id: true, price: true, stock: true },
+            },
           },
         })
       : Promise.resolve([]),

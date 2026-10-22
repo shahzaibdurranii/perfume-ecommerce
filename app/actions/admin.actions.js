@@ -9,6 +9,7 @@ import {
 } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
+import { revalidateTag } from "next/cache";
 
 /**
  * Handle admin login with predefined credentials
@@ -116,5 +117,15 @@ export async function markAllNotificationsReadAction() {
   });
 
   revalidatePath("/admin");
+  return { success: true };
+}
+
+/**
+ * Explicitly refresh all cached public storefront routes.
+ */
+export async function clearStorefrontCacheAction() {
+  await requireAdmin();
+  revalidatePath("/", "layout");
+  revalidateTag("layout-data", "max");
   return { success: true };
 }

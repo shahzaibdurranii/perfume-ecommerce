@@ -5,6 +5,8 @@ const nextConfig = {
 
   // Server Actions Body Size Limit (Default is only 1MB in Next.js)
   experimental: {
+    workerThreads: false,
+    cpus: 2,
     serverActions: {
       bodySizeLimit: "25mb",
     },
@@ -29,10 +31,10 @@ const nextConfig = {
         pathname: "/**",
       },
     ],
-    formats: ["image/avif", "image/webp"],
+    formats: ["image/webp"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
+    minimumCacheTTL: 2592000, // 30 days
   },
 
   // Security and performance headers
