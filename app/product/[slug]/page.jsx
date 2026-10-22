@@ -6,7 +6,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { SITE_CONFIG } from "@/lib/seo";
 import { serialize } from "@/lib/utils";
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 // Pre-render published products at build time for instant loads with zero latency
 export async function generateStaticParams() {

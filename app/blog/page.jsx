@@ -3,7 +3,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import prisma from "@/lib/prisma";
 import { SITE_CONFIG } from "@/lib/seo";
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 export const metadata = {
   title: "Perfume Blog | Fragrance Guides & Comparisons",

@@ -136,7 +136,7 @@ export default function CheckoutForm({ settings }) {
         } else {
           clearCart();
         }
-        router.push(`/order-confirmation/${res.orderNumber}`);
+        router.push(`/order-confirmation/${res.orderNumber}?token=${encodeURIComponent(res.accessToken)}`);
       } else {
         setError(res.error || "Failed to process your order. Please try again.");
       }

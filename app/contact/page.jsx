@@ -5,7 +5,7 @@ import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { SITE_CONFIG } from "@/lib/seo";
 import { getStoreSettingsAction } from "@/app/actions/settings.actions";
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 export const metadata = {
   title: "Contact Us | Premium Perfume Store Karachi",

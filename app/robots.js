@@ -3,9 +3,20 @@ export default function robots() {
   return {
     rules: [
       {
-        userAgent: "*",
+        userAgent: [
+          "Googlebot",
+          "bingbot",
+          "facebookexternalhit",
+          "Facebot",
+          "Twitterbot",
+          "WhatsApp",
+        ],
         allow: "/",
         disallow: ["/admin/", "/checkout", "/cart", "/order-confirmation/"],
+      },
+      {
+        userAgent: "*",
+        disallow: "/",
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

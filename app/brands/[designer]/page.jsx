@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import prisma from "@/lib/prisma";
 import { serialize } from "@/lib/utils";
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 export async function generateStaticParams() {
   try {

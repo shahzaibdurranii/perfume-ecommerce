@@ -4,7 +4,7 @@ import TrackOrderClient from "./TrackOrderClient";
 import { getStoreSettingsAction } from "@/app/actions/settings.actions";
 import { SITE_CONFIG } from "@/lib/seo";
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 export const metadata = {
   title: "Track Your Order | Live Shipment Status | Premium Perfume Store",

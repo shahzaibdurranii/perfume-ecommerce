@@ -8,9 +8,12 @@ function isMaintenanceModeEnabled() {
 }
 
 function getSecretKey() {
-  const secret =
-    process.env.ADMIN_SESSION_SECRET ||
-    "fallback-secret-key-at-least-32-chars-long";
+  const secret = process.env.ADMIN_SESSION_SECRET;
+
+  if (!secret) {
+    throw new Error("ADMIN_SESSION_SECRET must be configured.");
+  }
+
   return new TextEncoder().encode(secret);
 }
 
@@ -43,7 +46,9 @@ export async function proxy(request) {
   if (token) {
     try {
       const secretKey = getSecretKey();
-      const { payload } = await jwtVerify(token, secretKey);
+      const { payload } = await jwtVerify(token, secretKey, {
+        algorithms: ["HS256"],
+      });
       if (payload.role === "admin") {
         isAuthenticated = true;
       }

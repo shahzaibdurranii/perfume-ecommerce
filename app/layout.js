@@ -94,7 +94,7 @@ export const metadata = {
   category: "Shopping",
 };
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 export default async function RootLayout({ children }) {
   const isMaintenanceMode = process.env.MAINTENANCE_MODE?.toLowerCase() === "true";

@@ -20,6 +20,7 @@ import { trackOrderAction } from "@/app/actions/order.actions";
 export default function TrackOrderClient({ initialOrder = null, settings = null }) {
   const searchParams = useSearchParams();
   const queryOrderNumber = searchParams?.get("orderNumber") || "";
+  const queryAccessToken = searchParams?.get("token") || "";
 
   const [orderNumber, setOrderNumber] = useState(initialOrder?.orderNumber || queryOrderNumber);
   const [phone, setPhone] = useState("");
@@ -34,11 +35,11 @@ export default function TrackOrderClient({ initialOrder = null, settings = null 
   // If query param provided and no initialOrder, automatically search on load
   useEffect(() => {
     if (queryOrderNumber && !initialOrder) {
-      handleLookup(queryOrderNumber, "");
+      handleLookup(queryOrderNumber, "", queryAccessToken);
     }
   }, [queryOrderNumber, initialOrder]);
 
-  async function handleLookup(numToSearch, phoneToSearch) {
+  async function handleLookup(numToSearch, phoneToSearch, accessToken = queryAccessToken) {
     const term = numToSearch || orderNumber;
     if (!term.trim()) {
       setError("Please enter your Order Number.");
@@ -49,7 +50,7 @@ export default function TrackOrderClient({ initialOrder = null, settings = null 
     setError("");
 
     try {
-      const res = await trackOrderAction(term.trim(), phoneToSearch || phone);
+      const res = await trackOrderAction(term.trim(), phoneToSearch || phone, accessToken);
       if (res.success && res.order) {
         setOrder(res.order);
         setShowSearch(false);
@@ -159,12 +160,13 @@ export default function TrackOrderClient({ initialOrder = null, settings = null 
 
             <div>
               <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                Phone Number (Optional verification)
+                Phone Number (required unless using your private tracking link)
               </label>
               <div className="relative">
                 <Phone className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
                 <input
                   type="tel"
+                  required={!queryAccessToken}
                   placeholder="e.g. 0300 1234567"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}

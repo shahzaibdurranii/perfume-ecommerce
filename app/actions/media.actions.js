@@ -3,6 +3,8 @@
 import { uploadToStorage, deleteFromStorage, getStoragePublicUrl, listFromStorage } from "@/lib/supabase";
 import { requireAdmin } from "@/lib/auth";
 import prisma from "@/lib/prisma";
+import { enforceRateLimit } from "@/lib/rate-limit";
+import crypto from "crypto";
 
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"];
 const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25MB
@@ -215,6 +217,10 @@ export async function listMediaAction({ bucket = "all", search = "", page = 1, l
  */
 export async function uploadPaymentProofAction(formData) {
   try {
+    if (!(await enforceRateLimit("payment-proof-upload", 5, 60 * 60 * 1000))) {
+      return { success: false, error: "Too many upload attempts. Please try again later." };
+    }
+
     const file = formData.get("file");
 
     if (!file || typeof file === "string") {
@@ -229,21 +235,19 @@ export async function uploadPaymentProofAction(formData) {
       };
     }
 
-    // Limit proof image size to 15MB
-    const maxProofSize = 15 * 1024 * 1024;
+    const maxProofSize = 8 * 1024 * 1024;
     if (file.size > maxProofSize) {
       return {
         success: false,
-        error: "The selected screenshot is too large. Please upload an image under 15MB.",
+        error: "The selected screenshot is too large. Please upload an image under 8MB.",
       };
     }
 
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
 
-    const extension = (file.name.split(".").pop() || "jpg").toLowerCase();
-    const randomSuffix = Math.random().toString(36).substring(2, 8);
-    const storagePath = `payment-proofs/proof-${Date.now()}-${randomSuffix}.${extension}`;
+    const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+    const storagePath = `payment-proofs/proof-${crypto.randomUUID()}.${extension}`;
 
     const publicUrl = await uploadToStorage("product-images", storagePath, buffer, file.type);
 

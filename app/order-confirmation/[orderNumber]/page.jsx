@@ -14,11 +14,12 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function OrderConfirmationPage({ params }) {
+export default async function OrderConfirmationPage({ params, searchParams }) {
   const { orderNumber } = await params;
+  const { token } = await searchParams;
 
   const [order, settings] = await Promise.all([
-    getOrderAction(orderNumber),
+    getOrderAction(orderNumber, token),
     getStoreSettingsAction(),
   ]);
 
@@ -37,6 +38,7 @@ export default async function OrderConfirmationPage({ params }) {
   const serializedOrder = {
     id: order.id,
     orderNumber: order.orderNumber,
+    accessToken: token,
     customerName: order.customerName,
     phone: order.phone,
     email: order.email,

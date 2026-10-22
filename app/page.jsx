@@ -12,7 +12,7 @@ import prisma from "@/lib/prisma";
 
 // ISR: Pre-render and cache at the edge for instant AM-Fragrances-style loads with zero skeletons
 // Revalidates in the background every 60s, and updates instantly on admin updates via revalidatePath("/")
-export const revalidate = 60;
+export const revalidate = 300;
 
 export const metadata = {
   title: "Perfume Price in Pakistan | Original & Impression Perfumes Karachi",
@@ -237,4 +237,3 @@ export default async function Home() {
     </div>
   );
 }
-

@@ -4,7 +4,7 @@ import { MapPin, Clock, Phone } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/seo";
 import { getStoreSettingsAction } from "@/app/actions/settings.actions";
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 export const metadata = {
   title: "Visit Our Store in Bottle Gali | Premium Perfume Store Karachi",

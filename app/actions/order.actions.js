@@ -4,6 +4,9 @@ import prisma from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 import { sendOrderFormspreeNotification } from "@/lib/formspree";
+import { createOrderAccessToken, isValidOrderAccessToken } from "@/lib/order-access";
+import { enforceRateLimit } from "@/lib/rate-limit";
+import crypto from "crypto";
 
 /**
  * Atomic checkout order creation inside a database transaction
@@ -125,7 +128,7 @@ export async function createOrderAction(data) {
 
       // Generate Order Number
       const datePart = new Date().toISOString().slice(0, 10).replace(/-/g, "");
-      const randomPart = Math.floor(1000 + Math.random() * 9000);
+      const randomPart = crypto.randomInt(100000, 1000000);
       const orderNumber = `ORD-${datePart}-${randomPart}`;
 
       const paymentStatus =
@@ -201,6 +204,7 @@ export async function createOrderAction(data) {
     return {
       success: true,
       orderNumber: order.orderNumber,
+      accessToken: createOrderAccessToken(order.orderNumber),
       orderId: order.id,
       total: Number(order.total),
       paymentMethod: order.paymentMethod,
@@ -214,10 +218,18 @@ export async function createOrderAction(data) {
 /**
  * Fetch a single order by orderNumber or ID (used for order confirmation and admin)
  */
-export async function getOrderAction(identifier) {
+export async function getOrderAction(identifier, accessToken) {
+  if (
+    typeof identifier !== "string" ||
+    !identifier.trim() ||
+    !isValidOrderAccessToken(identifier.trim(), accessToken)
+  ) {
+    return null;
+  }
+
   const order = await prisma.order.findFirst({
     where: {
-      OR: [{ id: identifier }, { orderNumber: identifier }],
+      orderNumber: identifier.trim(),
     },
     include: {
       items: true,
@@ -376,20 +388,30 @@ export async function updatePaymentStatusAction(orderId, paymentStatus, note = "
 /**
  * Public customer order tracking lookup
  */
-export async function trackOrderAction(orderNumber, phone = "") {
+export async function trackOrderAction(orderNumber, phone = "", accessToken = "") {
   try {
+    if (!(await enforceRateLimit("order-tracking", 20, 60 * 60 * 1000))) {
+      return { success: false, error: "Too many tracking attempts. Please try again later." };
+    }
+
     if (!orderNumber || typeof orderNumber !== "string" || !orderNumber.trim()) {
       return { success: false, error: "Please enter your Order Number." };
     }
 
     const clean = orderNumber.trim().replace(/^#/, "");
+    const hasAccessToken = isValidOrderAccessToken(clean, accessToken);
+    const cleanPhone = typeof phone === "string" ? phone.trim() : "";
+
+    if (!hasAccessToken && !cleanPhone) {
+      return {
+        success: false,
+        error: "Please enter the phone number used for this order.",
+      };
+    }
 
     const order = await prisma.order.findFirst({
       where: {
-        OR: [
-          { orderNumber: { equals: clean, mode: "insensitive" } },
-          { orderNumber: { contains: clean, mode: "insensitive" } },
-        ],
+        orderNumber: { equals: clean, mode: "insensitive" },
       },
       include: {
         items: true,
@@ -407,14 +429,14 @@ export async function trackOrderAction(orderNumber, phone = "") {
     }
 
     // If phone is provided, perform phone verification
-    if (phone?.trim()) {
-      const inputDigits = phone.replace(/[^0-9]/g, "");
+    if (!hasAccessToken) {
+      const inputDigits = cleanPhone.replace(/[^0-9]/g, "");
       const orderDigits = order.phone.replace(/[^0-9]/g, "");
-      // Compare last 7 digits to be tolerant of country codes (+92 vs 03)
+
       if (
-        inputDigits.length >= 7 &&
-        orderDigits.length >= 7 &&
-        !orderDigits.endsWith(inputDigits.slice(-7)) &&
+        inputDigits.length < 7 ||
+        orderDigits.length < 7 ||
+        !orderDigits.endsWith(inputDigits.slice(-7)) ||
         !inputDigits.endsWith(orderDigits.slice(-7))
       ) {
         return {
@@ -431,12 +453,10 @@ export async function trackOrderAction(orderNumber, phone = "") {
         id: order.id,
         orderNumber: order.orderNumber,
         customerName: order.customerName,
-        phone: order.phone,
-        email: order.email,
-        address: order.address,
+        phone: undefined,
+        email: undefined,
+        address: undefined,
         city: order.city,
-        postalCode: order.postalCode,
-        notes: order.notes,
         paymentMethod: order.paymentMethod,
         paymentStatus: order.paymentStatus,
         orderStatus: order.orderStatus,
@@ -463,6 +483,7 @@ export async function trackOrderAction(orderNumber, phone = "") {
           description: t.description,
           createdAt: t.createdAt.toISOString(),
         })),
+        accessToken: createOrderAccessToken(order.orderNumber),
       },
     };
   } catch (error) {
@@ -473,4 +494,3 @@ export async function trackOrderAction(orderNumber, phone = "") {
     };
   }
 }
-

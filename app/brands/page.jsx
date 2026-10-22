@@ -5,7 +5,7 @@ import prisma from "@/lib/prisma";
 import { Award, Package } from "lucide-react";
 import BrandCard from "@/components/BrandCard";
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 export const metadata = {
   title: "Shop Perfumes by Brand — Master Perfumers & Luxury Houses",

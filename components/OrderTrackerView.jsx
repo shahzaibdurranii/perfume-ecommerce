@@ -75,8 +75,8 @@ export default function OrderTrackerView({
   };
 
   const trackingUrl = typeof window !== "undefined"
-    ? `${window.location.origin}/track-order?orderNumber=${encodeURIComponent(order.orderNumber)}`
-    : `/track-order?orderNumber=${order.orderNumber}`;
+    ? `${window.location.origin}/track-order?orderNumber=${encodeURIComponent(order.orderNumber)}&token=${encodeURIComponent(order.accessToken || "")}`
+    : `/track-order?orderNumber=${order.orderNumber}&token=${encodeURIComponent(order.accessToken || "")}`;
 
   function handleCopy() {
     if (typeof navigator !== "undefined" && navigator.clipboard) {

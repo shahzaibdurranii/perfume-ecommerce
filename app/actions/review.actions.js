@@ -4,12 +4,18 @@ import prisma from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 import { uploadToStorage } from "@/lib/supabase";
+import { enforceRateLimit } from "@/lib/rate-limit";
+import crypto from "crypto";
 
 /**
  * Public action for customer review image uploads
  */
 export async function uploadReviewImageAction(formData) {
   try {
+    if (!(await enforceRateLimit("review-image-upload", 10, 60 * 60 * 1000))) {
+      return { success: false, error: "Too many image uploads. Please try again later." };
+    }
+
     const file = formData.get("file");
     if (!file || typeof file === "string") {
       return { success: false, error: "No image file provided." };
@@ -20,14 +26,14 @@ export async function uploadReviewImageAction(formData) {
       return { success: false, error: "Only image files (JPG, PNG, WEBP) are allowed." };
     }
 
-    if (file.size > 10 * 1024 * 1024) {
-      return { success: false, error: "Image size must be under 10MB." };
+    if (file.size > 5 * 1024 * 1024) {
+      return { success: false, error: "Image size must be under 5MB." };
     }
 
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
-    const extension = file.name.split(".").pop() || "jpg";
-    const storagePath = `reviews/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${extension}`;
+    const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+    const storagePath = `reviews/${crypto.randomUUID()}.${extension}`;
 
     // Upload to product-images bucket
     const publicUrl = await uploadToStorage("product-images", storagePath, buffer, file.type);
