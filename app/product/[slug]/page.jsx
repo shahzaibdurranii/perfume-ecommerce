@@ -1,35 +1,88 @@
-import { products } from "@/data/products";
+import { cache } from "react";
+import prisma from "@/lib/prisma";
 import ProductPageClient from "./ProductPageClient";
 import { notFound } from "next/navigation";
-import {
-  SITE_CONFIG,
-  generateProductSchema,
-  generateBreadcrumbSchema,
-  generateFAQSchema,
-} from "@/lib/seo";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { SITE_CONFIG } from "@/lib/seo";
+import { serialize } from "@/lib/utils";
 
-// Generate static params for all products (SSG)
+export const revalidate = 300;
+
+// Pre-render published products at build time for instant loads with zero latency
 export async function generateStaticParams() {
-  return products.map((product) => ({
-    slug: product.slug,
-  }));
+  try {
+    const products = await prisma.product.findMany({
+      where: { status: "PUBLISHED", isActive: true },
+      select: { slug: true },
+    });
+    return products.map((p) => ({ slug: p.slug }));
+  } catch (err) {
+    console.error("Error generating static params for products:", err);
+    return [];
+  }
 }
 
-// Generate dynamic metadata for each product page
+// Memoized query using React cache: deduplicates between generateMetadata and ProductDetailPage
+const getProductBySlug = cache(async (slug) => {
+  return prisma.product.findUnique({
+    where: { slug },
+    include: {
+      category: {
+        include: {
+          attributes: {
+            include: { options: true },
+          },
+        },
+      },
+      images: {
+        orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }],
+      },
+      attributeValues: {
+        include: { attribute: true },
+      },
+      options: {
+        orderBy: { position: "asc" },
+        include: { values: true },
+      },
+      variants: {
+        where: { isActive: true },
+        orderBy: { price: "asc" },
+        include: {
+          optionValues: {
+            include: {
+              optionValue: {
+                include: { option: true },
+              },
+            },
+          },
+        },
+      },
+      reviews: {
+        where: { status: "APPROVED" },
+        orderBy: { createdAt: "desc" },
+      },
+    },
+  });
+});
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const product = products.find((p) => p.slug === slug);
+  const product = await getProductBySlug(slug);
 
-  if (!product) {
+  if (!product || product.status !== "PUBLISHED" || !product.isActive) {
     return {
       title: "Product Not Found",
-      description: "The product you are looking for does not exist.",
+      description: "The requested fragrance product is not available in our catalog.",
     };
   }
 
-  const title = `${product.items} by ${product.designer} — Buy Original Perfume in Karachi`;
-  const description = `Buy authentic ${product.items} perfume oil by ${product.designer} at Premium Perfume Store in Bottle Gali, Saddar, Karachi. Company: ${product.company}. Code: ${product.code}. Order via WhatsApp or visit our shop.`;
+  const title = product.seoTitle || `${product.name} | Premium Perfume Store Karachi`;
+  const description =
+    product.seoDescription ||
+    product.shortDescription ||
+    `Buy authentic ${product.name} at Premium Perfume Store in Bottle Gali, Saddar, Karachi. Nationwide delivery across Pakistan.`;
+
+  const primaryImage = product.images[0]?.url || "/images/premium-perfumes.JPG";
 
   return {
     title,
@@ -38,103 +91,115 @@ export async function generateMetadata({ params }) {
       canonical: `${SITE_CONFIG.domain}/product/${product.slug}`,
     },
     openGraph: {
-      title: `${product.items} — ${product.designer} | Premium Perfume Store`,
+      title,
       description,
       url: `${SITE_CONFIG.domain}/product/${product.slug}`,
       type: "website",
       images: [
         {
-          url: "/images/premium-perfumes.JPG",
+          url: primaryImage,
           width: 800,
           height: 800,
-          alt: `${product.items} by ${product.designer} — Available at Premium Perfume Store Karachi`,
+          alt: product.name,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${product.items} — ${product.designer}`,
-      description: `Original ${product.items} perfume oil available at Bottle Gali, Saddar, Karachi.`,
-      images: ["/images/premium-perfumes.JPG"],
+      title,
+      description,
+      images: [primaryImage],
     },
   };
 }
 
 export default async function ProductDetailPage({ params }) {
   const { slug } = await params;
-  const product = products.find((p) => p.slug === slug);
+  const product = await getProductBySlug(slug);
 
-  if (!product) {
+  if (!product || product.status !== "PUBLISHED" || !product.isActive) {
     notFound();
   }
 
-  // Generate structured data
-  const productSchema = generateProductSchema(product);
+  // Fetch settings and related products in parallel
+  const [settings, relatedProducts] = await Promise.all([
+    prisma.storeSettings.findFirst(),
+    product.categoryId
+      ? prisma.product.findMany({
+          where: {
+            categoryId: product.categoryId,
+            id: { not: product.id },
+            status: "PUBLISHED",
+            isActive: true,
+          },
+          take: 6,
+          include: {
+            images: {
+              orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }],
+            },
+            category: { select: { id: true, name: true, slug: true } },
+            brand: { select: { id: true, name: true, slug: true } },
+            reviews: { where: { status: "APPROVED" }, select: { rating: true } },
+          },
+        })
+      : Promise.resolve([]),
+  ]);
 
-  // Breadcrumb items
-  const breadcrumbItems = [
+  const breadcrumbs = [
     { name: "Home", href: "/" },
     { name: "All Products", href: "/products" },
-    { name: product.items },
+    ...(product.category
+      ? [{ name: product.category.name, href: `/categories/${product.category.slug}` }]
+      : []),
+    { name: product.name },
   ];
 
-  const productFaqs = [
-    {
-      question: `Is ${product.items} an original/authentic fragrance?`,
-      answer: `${product.items} is a genuine perfume oil supplied by ${product.company}. If the name includes TYPE or refers to a designer fragrance, it should be understood as an impression or inspired-by composition rather than an original designer bottle. We can explain the scent profile and let you test it in store before purchase.`,
+  // Structured Data (JSON-LD)
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description || product.shortDescription,
+    image: product.images.map((img) => img.url),
+    sku: product.sku || undefined,
+    offers: {
+      "@type": "Offer",
+      url: `${SITE_CONFIG.domain}/product/${product.slug}`,
+      priceCurrency: "PKR",
+      price: Number(product.basePrice),
+      availability: product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      seller: {
+        "@type": "Organization",
+        name: "Premium Perfume Store",
+      },
     },
-    {
-      question: "How can I order this perfume?",
-      answer:
-        "You can order via WhatsApp by clicking the green 'Order on WhatsApp' button above. Alternatively, visit our shop at Bottle Gali, Saddar, Karachi to test and purchase in person.",
-    },
-    {
-      question: "Do you deliver across Pakistan?",
-      answer:
-        "Yes, we offer nationwide delivery across Pakistan via reliable courier services. Standard delivery takes 2-3 business days within Karachi and 3-5 business days to other cities.",
-    },
-    {
-      question: "What is the return policy?",
-      answer:
-        "We accept returns within 3 days of delivery if the product is unused and in its original packaging. Contact us on WhatsApp for return requests.",
-    },
-  ];
-
-  // Find related products (same designer or company)
-  const relatedProducts = products
-    .filter(
-      (p) =>
-        p.slug !== product.slug &&
-        (p.designer === product.designer || p.company === product.company),
-    )
-    .slice(0, 6);
+    ...(product.reviews.length > 0 && {
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: (
+          product.reviews.reduce((s, r) => s + r.rating, 0) / product.reviews.length
+        ).toFixed(1),
+        reviewCount: product.reviews.length,
+      },
+    }),
+  };
 
   return (
-    <>
-      {/* Product Schema Structured Data */}
+    <main className="bg-[var(--color-ivory)] min-h-screen">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(productSchema),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(generateBreadcrumbSchema(breadcrumbItems)),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(generateFAQSchema(productFaqs)),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
       />
 
-      <Breadcrumbs items={breadcrumbItems} />
+      <div className="max-w-7xl mx-auto px-4 pt-4">
+        <Breadcrumbs items={breadcrumbs} />
+      </div>
 
-      {/* Pass product + related products to client component */}
-      <ProductPageClient product={product} relatedProducts={relatedProducts} />
-    </>
+      <ProductPageClient
+        product={serialize(product)}
+        relatedProducts={serialize(relatedProducts)}
+        whatsappPhone={settings?.whatsappNumber || "923322510815"}
+      />
+    </main>
   );
 }

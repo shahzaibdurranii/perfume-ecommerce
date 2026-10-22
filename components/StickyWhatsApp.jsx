@@ -1,9 +1,10 @@
 "use client";
 
-import { MessageCircle } from "lucide-react";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
-export default function StickyWhatsApp() {
-  const whatsappUrl = "https://wa.me/923322510815";
+export default function StickyWhatsApp({ initialSettings = null }) {
+  const whatsappNumber = initialSettings?.whatsappNumber || "923322510815";
+  const whatsappUrl = `https://wa.me/${whatsappNumber}`;
 
   return (
     <a
@@ -26,9 +27,9 @@ export default function StickyWhatsApp() {
       <div
         className="bg-[var(--color-whatsapp)] text-white p-3.5 rounded-full
                    shadow-lg transition-all duration-300
-                   group-hover:bg-green-700 group-hover:scale-110"
+                   group-hover:bg-green-600 group-hover:scale-110 flex items-center justify-center"
       >
-        <MessageCircle size={26} strokeWidth={2} />
+        <WhatsAppIcon size={26} />
       </div>
     </a>
   );

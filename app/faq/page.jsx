@@ -14,9 +14,17 @@ export const metadata = {
 // We will use a Client Component internally for the accordion functionality,
 // but the main page remains a Server Component for SEO.
 import FAQAccordion from "./FAQAccordion";
+import { getStoreSettingsAction } from "@/app/actions/settings.actions";
 
-export default function FAQPage() {
+export default async function FAQPage() {
   const breadcrumbItems = [{ name: "Home", href: "/" }, { name: "FAQ" }];
+
+  let settings = null;
+  try {
+    settings = await getStoreSettingsAction();
+  } catch {}
+
+  const whatsappNum = settings?.whatsappNumber || "923322510815";
 
   const faqs = [
     {
@@ -55,6 +63,11 @@ export default function FAQPage() {
       answer:
         "Yes, we are a major wholesaler in Pakistan. Contact us via WhatsApp for bulk pricing, minimum order quantities, and catalog details.",
     },
+    {
+      question: "What is your refund and exchange policy?",
+      answer:
+        "We offer a 7-day exchange window for unused, unopened bottles and vials in original packaging. We also provide a 100% free replacement guarantee if any bottle arrives damaged or leaking in courier transit. Visit our Refund & Exchange Policy page for complete terms or message us on WhatsApp.",
+    },
   ];
 
   return (
@@ -85,7 +98,7 @@ export default function FAQPage() {
               Still have questions? We&apos;re here to help.
             </p>
             <a
-              href="https://wa.me/923322510815"
+              href={`https://wa.me/${whatsappNum}`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[var(--color-gold)] hover:underline font-medium"

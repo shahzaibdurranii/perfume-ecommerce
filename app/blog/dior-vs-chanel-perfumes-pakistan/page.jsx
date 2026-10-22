@@ -61,7 +61,7 @@ export default function DiorVsChanelPage() {
           <p>
             <strong className="text-[var(--color-text)]">Bleu de Chanel</strong> is more refined and versatile. It combines woody, citrus, and incense notes into a sophisticated, professional fragrance. It&apos;s slightly more subtle than Sauvage but equally long-lasting. It&apos;s the go-to for men who prefer understated elegance over bold projection.
           </p>
-          <p><strong className="text-[var(--color-text)]">Our verdict:</strong> Choose Sauvage for impact and compliments. Choose Bleu de Chanel for versatility and sophistication. Both are available as authentic perfume oils at our <Link href="/mens" className="text-[var(--color-gold)] hover:underline">men&apos;s collection</Link>.</p>
+          <p><strong className="text-[var(--color-text)]">Our verdict:</strong> Choose Sauvage for impact and compliments. Choose Bleu de Chanel for versatility and sophistication. Both are available as authentic perfume oils at our <Link href="/products" className="text-[var(--color-gold)] hover:underline">products collection</Link>.</p>
 
           <h2 className="text-2xl font-serif font-light text-[var(--color-text)] !mt-10">For Women: Miss Dior vs Coco Mademoiselle</h2>
           <p>
@@ -70,7 +70,7 @@ export default function DiorVsChanelPage() {
           <p>
             <strong className="text-[var(--color-text)]">Coco Mademoiselle</strong> by Chanel is a modern classic that blends orange, jasmine, and patchouli into a sophisticated, slightly oriental fragrance. It&apos;s bolder than Miss Dior and conveys confidence and luxury.
           </p>
-          <p><strong className="text-[var(--color-text)]">Our verdict:</strong> Miss Dior for soft, romantic occasions. Coco Mademoiselle for professional settings and evening events. Explore both in our <Link href="/womens" className="text-[var(--color-gold)] hover:underline">women&apos;s collection</Link>.</p>
+          <p><strong className="text-[var(--color-text)]">Our verdict:</strong> Miss Dior for soft, romantic occasions. Coco Mademoiselle for professional settings and evening events. Explore both in our <Link href="/products" className="text-[var(--color-gold)] hover:underline">products collection</Link>.</p>
 
           <h2 className="text-2xl font-serif font-light text-[var(--color-text)] !mt-10">Price Comparison in Pakistan</h2>
           <p>

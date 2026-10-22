@@ -1,25 +1,33 @@
-import { Inter, Cormorant_Garamond } from "next/font/google";
+import { Suspense } from "react";
+import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import StickyWhatsApp from "@/components/StickyWhatsApp";
-import { SITE_CONFIG, generateOrganizationSchema, generateWebSiteSchema } from "@/lib/seo";
+import StoreLayoutWrapper from "@/components/StoreLayoutWrapper";
+import { CartProvider } from "@/components/CartProvider";
+import TopProgressBar from "@/components/TopProgressBar";
+import { getStoreSettingsAction } from "@/app/actions/settings.actions";
+import { getCategoriesAction } from "@/app/actions/category.actions";
+import {
+  SITE_CONFIG,
+  generateOrganizationSchema,
+  generateWebSiteSchema,
+} from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const cormorant = Cormorant_Garamond({
+const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["300", "400", "600"],
-  variable: "--font-cormorant",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-outfit",
 });
 
 export const metadata = {
   metadataBase: new URL(SITE_CONFIG.domain),
   title: {
-    default: "Premium Perfume Store | Authentic Perfumes & Attar in Bottle Gali, Saddar, Karachi",
+    default:
+      "Premium Perfume Store | Authentic Perfumes & Attar in Bottle Gali, Saddar, Karachi",
     template: "%s | Premium Perfume Store Karachi",
   },
   description:
-    "Buy authentic perfumes, attar & branded fragrances at Premium Perfume Store in Bottle Gali, Saddar, Karachi. 325+ original perfume oils from top designers — Dior, Versace, Chanel & more. Order via WhatsApp or visit our shop.",
+    "Buy authentic perfumes, attar & branded fragrances at Premium Perfume Store in Bottle Gali, Saddar, Karachi. Original perfume oils, custom glass bottles, and packaging. Order via WhatsApp or online with nationwide Cash on Delivery.",
   keywords: [
     "perfume shop Karachi",
     "perfume Bottle Gali",
@@ -52,7 +60,7 @@ export const metadata = {
     siteName: "Premium Perfume Store",
     title: "Premium Perfume Store | Authentic Perfumes & Attar in Karachi",
     description:
-      "Karachi's trusted destination for 325+ authentic perfume oils & attar. Located in Bottle Gali, Saddar. Shop branded fragrances from Dior, Versace, Chanel & more.",
+      "Karachi's trusted destination for authentic perfume oils & attar. Located in Bottle Gali, Saddar. Shop branded fragrances, packaging, and custom bottles.",
     images: [
       {
         url: "/images/premium-perfumes.JPG",
@@ -66,7 +74,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Premium Perfume Store | Authentic Perfumes in Karachi",
     description:
-      "325+ authentic perfume oils & attar at Bottle Gali, Saddar, Karachi. Order via WhatsApp or visit our store.",
+      "Authentic perfume oils, bottles & attar at Bottle Gali, Saddar, Karachi. Order online or visit our store.",
     images: ["/images/premium-perfumes.JPG"],
   },
   robots: {
@@ -86,8 +94,25 @@ export const metadata = {
   category: "Shopping",
 };
 
-export default function RootLayout({ children }) {
-  const organizationSchema = generateOrganizationSchema();
+export const revalidate = 300;
+
+export default async function RootLayout({ children }) {
+  const isMaintenanceMode = process.env.MAINTENANCE_MODE?.toLowerCase() === "true";
+
+  let settings = null;
+  let categories = [];
+  if (!isMaintenanceMode) {
+    try {
+      [settings, categories] = await Promise.all([
+        getStoreSettingsAction(),
+        getCategoriesAction({ activeOnly: true }),
+      ]);
+    } catch {
+      // Graceful fallback if database is unreachable
+    }
+  }
+
+  const organizationSchema = generateOrganizationSchema(settings);
   const websiteSchema = generateWebSiteSchema();
 
   return (
@@ -114,12 +139,20 @@ export default function RootLayout({ children }) {
         <meta name="ICBM" content="24.8550421, 67.0090323" />
       </head>
       <body
-        className={`${inter.variable} ${cormorant.variable} font-sans antialiased`}
+        className={`${inter.variable} ${outfit.variable} font-sans antialiased`}
       >
-        <Navbar />
-        <main className="min-h-screen pt-[72px] md:pt-[76px]">{children}</main>
-        <Footer />
-        <StickyWhatsApp />
+        <Suspense fallback={null}>
+          <TopProgressBar />
+        </Suspense>
+        <CartProvider>
+          <StoreLayoutWrapper
+            initialSettings={settings}
+            initialCategories={categories}
+            isMaintenanceMode={isMaintenanceMode}
+          >
+            {children}
+          </StoreLayoutWrapper>
+        </CartProvider>
       </body>
     </html>
   );

@@ -5,23 +5,26 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 function RecommendationList({ products }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      {products.map((product) => (
-        <Link
-          key={product.slug}
-          href={`/product/${product.slug}`}
-          className="border border-[var(--color-border)] bg-white p-4 hover:border-[var(--color-gold)] transition-colors"
-        >
-          <span className="text-xs uppercase tracking-wider text-[var(--color-gold)]">
-            View product
-          </span>
-          <h3 className="mt-1 font-serif text-lg text-[var(--color-text)]">
-            {product.name}
-          </h3>
-          <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
-            {product.reason}
-          </p>
-        </Link>
-      ))}
+      {products.map((product) => {
+        const query = product.name ? product.name.replace(/\s+TYPE$/i, "").trim() : "";
+        return (
+          <Link
+            key={product.slug || product.name}
+            href={`/products?search=${encodeURIComponent(query)}`}
+            className="border border-[var(--color-border)] bg-white p-4 hover:border-[var(--color-gold)] transition-colors group"
+          >
+            <span className="text-xs uppercase tracking-wider text-[var(--color-gold)] group-hover:underline">
+              Find in Catalog &rarr;
+            </span>
+            <h3 className="mt-1 font-serif text-lg text-[var(--color-text)] group-hover:text-[var(--color-gold)] transition-colors">
+              {product.name}
+            </h3>
+            <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
+              {product.reason}
+            </p>
+          </Link>
+        );
+      })}
     </div>
   );
 }

@@ -160,7 +160,7 @@ export default function BestWomensPerfumes() {
         Visit <strong>Premium Perfume Store</strong> in{" "}
         <Link href="/store">Bottle Gali, Saddar, Karachi</Link> to explore our
         complete{" "}
-        <Link href="/womens">women&apos;s perfume collection</Link>. Our expert team
+        <Link href="/products">products collection</Link>. Our expert team
         will guide you to your perfect scent.{" "}
         <a href="https://wa.me/923322510815" target="_blank" rel="noopener noreferrer">
           Order via WhatsApp

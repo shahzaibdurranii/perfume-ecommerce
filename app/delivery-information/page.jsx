@@ -1,6 +1,9 @@
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { SITE_CONFIG } from "@/lib/seo";
+import { getStoreSettingsAction } from "@/app/actions/settings.actions";
+
+export const revalidate = 300;
 
 export const metadata = {
   title: "Delivery Information — Premium Perfume Store",
@@ -9,11 +12,20 @@ export const metadata = {
   alternates: { canonical: `${SITE_CONFIG.domain}/delivery-information` },
 };
 
-export default function DeliveryInformationPage() {
+export default async function DeliveryInformationPage() {
   const breadcrumbItems = [
     { name: "Home", href: "/" },
     { name: "Delivery Information" },
   ];
+
+  let settings = null;
+  try {
+    settings = await getStoreSettingsAction();
+  } catch {}
+
+  const whatsappNum = settings?.whatsappNumber || "923322510815";
+  const deliveryFee = settings?.deliveryFee ?? 250;
+  const freeThreshold = settings?.freeDeliveryThreshold ?? 5000;
 
   return (
     <main className="bg-[var(--color-ivory)]">
@@ -42,17 +54,17 @@ export default function DeliveryInformationPage() {
 
           <h2 className="text-2xl font-serif font-light text-[var(--color-text)] !mt-10">Shipping Costs</h2>
           <p>
-            Delivery charges are calculated based on the weight of your order and your location. Standard delivery within Karachi is generally lower than nationwide delivery. All shipping costs will be confirmed with you via WhatsApp before your order is dispatched.
+            Standard nationwide flat-rate delivery is <strong>PKR {deliveryFee.toLocaleString()}</strong>. We offer <strong>Complimentary Free Express Delivery</strong> on all orders of <strong>PKR {freeThreshold.toLocaleString()}</strong> or more across Pakistan.
           </p>
 
           <h2 className="text-2xl font-serif font-light text-[var(--color-text)] !mt-10">Payment Methods</h2>
           <p>
-            We offer <strong>Cash on Delivery (COD)</strong> nationwide for your convenience and peace of mind. You only pay when the perfume is delivered to your doorstep. For larger wholesale orders, we also accept direct bank transfers (details provided upon request via WhatsApp).
+            We offer <strong>Cash on Delivery (COD)</strong> nationwide for your convenience and peace of mind. You only pay when the perfume is delivered to your doorstep. For larger wholesale orders or prepaid preferences, we also accept direct bank transfers with instant confirmation.
           </p>
 
           <h2 className="text-2xl font-serif font-light text-[var(--color-text)] !mt-10">Order Tracking</h2>
           <p>
-            Once your order is confirmed via WhatsApp and dispatched from our shop in Bottle Gali, we will provide you with a tracking number so you can monitor your delivery online.
+            Once your order is confirmed and dispatched from our shop in Bottle Gali, we will provide you with a tracking number so you can monitor your delivery online directly on our <Link href="/track-order" className="text-[var(--color-gold)] hover:underline">Track Order</Link> page.
           </p>
 
           <div className="bg-[var(--color-cream)] p-8 mt-12 border border-[var(--color-border)] text-center">
@@ -60,7 +72,7 @@ export default function DeliveryInformationPage() {
             <p className="mb-6">
               Our team is ready to assist you. Contact us directly for any specific delivery requests.
             </p>
-            <a href="https://wa.me/923322510815" target="_blank" rel="noopener noreferrer" className="btn-luxury btn-luxury-dark">
+            <a href={`https://wa.me/${whatsappNum}`} target="_blank" rel="noopener noreferrer" className="btn-luxury btn-luxury-dark">
               Message us on WhatsApp
             </a>
           </div>

@@ -2,6 +2,7 @@
 
 ## Getting Started
 
+
 First, run the development server:
 
 ```bash
@@ -15,6 +16,12 @@ bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+## Maintenance Mode
+
+Set `MAINTENANCE_MODE=true` in the deployment environment to show the full-page maintenance screen for all public routes. Set it to `false` or remove it to restore the storefront. The `/admin` area remains available so authenticated administrators can manage the site while maintenance mode is enabled.
+
+Restart or redeploy the application after changing this variable because it is read on the server.
 
 You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import ProductGrid from "@/components/ProductGrid";
+import VisitStoreCTA from "@/components/VisitStoreCTA";
 import { SITE_CONFIG } from "@/lib/seo";
 
 export const metadata = {
@@ -21,7 +21,7 @@ export default function LongLastingPerfumesPage() {
     <main>
       <section className="relative h-[40vh] min-h-[300px] flex items-center justify-center text-center text-white bg-[var(--color-charcoal)]">
         <Image
-          src="/images/mens.jpg" // Reusing an image
+          src="/images/hero2.jpg"
           alt="Long Lasting Perfumes in Pakistan"
           fill
           className="z-0 opacity-30 object-cover"
@@ -43,23 +43,37 @@ export default function LongLastingPerfumesPage() {
 
       <section className="max-w-4xl mx-auto px-6 py-12 text-center">
         <p className="text-[var(--color-text-secondary)] leading-relaxed mb-6">
-          Tired of your perfume disappearing after a few hours? You're not alone. The hot and humid climate in Pakistan 
-          causes alcohol-based sprays to evaporate incredibly fast.
+          Tired of your perfume disappearing after a few hours? You&apos;re not alone. The hot and humid climate in Pakistan 
+          causes alcohol-based sprays to evaporate fast.
         </p>
-        <p className="text-[var(--color-text-secondary)] leading-relaxed">
+        <p className="text-[var(--color-text-secondary)] leading-relaxed mb-6">
           The solution? <strong className="text-[var(--color-text)]">Highly concentrated perfume oils.</strong> Because our 
           authentic attars and oils contain no alcohol, they bond with your skin and release fragrance slowly throughout the day. 
-          Expect 12 to 24 hours of longevity from our premium collection below.
+          Expect exceptional longevity from our artisanal collection.
         </p>
-        <div className="mt-8">
+        <div className="mb-8">
           <Link href="/blog/best-long-lasting-perfumes-karachi" className="text-sm text-[var(--color-gold)] hover:underline">
-            Read our guide on the best notes for Karachi's climate &rarr;
+            Read our guide on the best notes for Karachi&apos;s climate &rarr;
+          </Link>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center gap-4">
+          <Link
+            href="/products"
+            className="btn-luxury btn-luxury-gold shadow-md"
+          >
+            Explore Long Lasting Fragrances &rarr;
+          </Link>
+          <Link
+            href="/store"
+            className="btn-luxury btn-luxury-outline"
+          >
+            Visit Our Saddar Store
           </Link>
         </div>
       </section>
 
-      <ProductGrid />
-
+      <VisitStoreCTA />
     </main>
   );
 }

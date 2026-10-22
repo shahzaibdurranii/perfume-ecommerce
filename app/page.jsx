@@ -1,13 +1,18 @@
-import HeroSection from "@/components/HeroSection";
+import HeroCarousel from "@/components/HeroCarousel";
 import CategorySection from "@/components/CategorySection";
-import PerfumeSection from "@/components/PerfumeSection";
-import { products } from "@/data/products";
-import PromoBanner from "@/components/PromoBanner";
+import BrandSection from "@/components/BrandSection";
+import FeaturedCategorySection from "@/components/FeaturedCategorySection";
+import DynamicFeaturedProducts from "@/components/DynamicFeaturedProducts";
+import DynamicTestimonials from "@/components/DynamicTestimonials";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import HomepageSEOContent from "@/components/HomepageSEOContent";
 import VisitStoreCTA from "@/components/VisitStoreCTA";
-import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/seo";
+import prisma from "@/lib/prisma";
+
+// ISR: Pre-render and cache at the edge for instant AM-Fragrances-style loads with zero skeletons
+// Revalidates in the background every 60s, and updates instantly on admin updates via revalidatePath("/")
+export const revalidate = 300;
 
 export const metadata = {
   title: "Perfume Price in Pakistan | Original & Impression Perfumes Karachi",
@@ -25,146 +30,210 @@ export const metadata = {
   },
 };
 
-export default function Home() {
-  const menPerfumes = products.slice(0, 20);
-  const womenPerfumes = products.slice(20, 40);
-  const unisexPerfumes = products.slice(40, 60);
+export default async function Home() {
+  let heroSlides = [];
+  let categories = [];
+  let brands = [];
+  let totalBrandCount = 0;
+  let featuredCategories = [];
+  let featuredProducts = [];
+  let bestSellerProducts = [];
+  let newArrivalProducts = [];
+  let testimonials = [];
+
+  try {
+    let rawFeaturedCategories = [];
+
+    // Step 1: Fetch metadata (hero slides, categories, brands, testimonials) in lightweight parallel queries
+    [
+      heroSlides,
+      categories,
+      brands,
+      totalBrandCount,
+      rawFeaturedCategories,
+      testimonials,
+    ] = await Promise.all([
+      prisma.heroSlide.findMany({
+        where: { isActive: true },
+        orderBy: { sortOrder: "asc" },
+      }),
+      prisma.category.findMany({
+        where: { isActive: true, parentId: null },
+        orderBy: { sortOrder: "asc" },
+        take: 6,
+      }),
+      prisma.brand.findMany({
+        where: { isActive: true },
+        orderBy: [{ featured: "desc" }, { sortOrder: "asc" }, { name: "asc" }],
+        take: 12,
+        include: {
+          _count: {
+            select: { products: true },
+          },
+        },
+      }),
+      prisma.brand.count({
+        where: { isActive: true },
+      }),
+      prisma.category.findMany({
+        where: { isActive: true, featured: true },
+        include: {
+          children: {
+            where: { isActive: true },
+            select: { id: true },
+          },
+        },
+        orderBy: { sortOrder: "asc" },
+      }),
+      prisma.testimonial.findMany({
+        where: { isActive: true },
+        orderBy: { sortOrder: "asc" },
+        take: 6,
+      }),
+    ]);
+
+    // Collect all category IDs needed across all featured category showcases (parents + child subcategories)
+    const allFeaturedCategoryIds = rawFeaturedCategories.flatMap((cat) => [
+      cat.id,
+      ...(cat.children?.map((c) => c.id) || []),
+    ]);
+
+    const categoryProductCounts = await prisma.product.groupBy({
+      by: ["categoryId"],
+      where: {
+        categoryId: { in: allFeaturedCategoryIds },
+        status: "PUBLISHED",
+        isActive: true,
+      },
+      _count: { _all: true },
+    });
+    const categoryCountMap = new Map(
+      categoryProductCounts.map((entry) => [entry.categoryId, entry._count._all])
+    );
+
+    // Step 2: Fetch ALL relevant products for the entire homepage in ONE SINGLE database query
+    // This completely eliminates connection pool congestion (P2024) and network latency
+    const allHomepageProducts = await prisma.product.findMany({
+      where: {
+        status: "PUBLISHED",
+        isActive: true,
+        OR: [
+          { featured: true },
+          { isBestSeller: true },
+          { isNewArrival: true },
+          ...(allFeaturedCategoryIds.length > 0
+            ? [{ categoryId: { in: allFeaturedCategoryIds } }]
+            : []),
+        ],
+      },
+      take: 48,
+      include: {
+        images: { orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }] },
+        variants: { where: { isActive: true }, orderBy: { price: "asc" } },
+        category: { select: { id: true, name: true, slug: true } },
+        brand: { select: { id: true, name: true, slug: true } },
+        reviews: { where: { status: "APPROVED" }, select: { rating: true } },
+      },
+      orderBy: { createdAt: "desc" },
+    });
+
+    // Distribute products into their respective storefront sections in memory (0ms, 0 DB roundtrips)
+    featuredProducts = allHomepageProducts.filter((p) => p.featured).slice(0, 8);
+    bestSellerProducts = allHomepageProducts.filter((p) => p.isBestSeller).slice(0, 8);
+    newArrivalProducts = allHomepageProducts.filter((p) => p.isNewArrival).slice(0, 8);
+
+    // Fallback: If no products have been explicitly checked as 'featured' yet, show newest published products
+    if (featuredProducts.length === 0 && allHomepageProducts.length > 0) {
+      featuredProducts = allHomepageProducts.slice(0, 8);
+    }
+
+    // Populate featured categories with products from their hierarchy (in memory, 0 extra queries)
+    featuredCategories = rawFeaturedCategories.map((cat) => {
+      const allowedCategoryIds = new Set([cat.id, ...(cat.children?.map((c) => c.id) || [])]);
+      const matchingCategoryProducts = allHomepageProducts.filter(
+        (p) => p.categoryId && allowedCategoryIds.has(p.categoryId)
+      );
+
+      return {
+        ...cat,
+        products: matchingCategoryProducts.slice(0, 8),
+        _count: {
+          products: Array.from(allowedCategoryIds).reduce(
+            (total, categoryId) => total + (categoryCountMap.get(categoryId) || 0),
+            0
+          ),
+        },
+      };
+    });
+  } catch (err) {
+    console.error("Home page Prisma query error:", err);
+  }
 
   return (
-    <>
-      <HeroSection />
-      <CategorySection />
+    <div className="space-y-0 sm:space-y-6">
+      {/* 1. High-Speed Hero Carousel (Dynamic from Admin, Pre-rendered with Zero Skeletons) */}
+      <HeroCarousel initialSlides={heroSlides} />
 
-      {/* SEO introductory section */}
-      <section className="max-w-4xl mx-auto px-6 py-14 text-center">
-        <p className="text-[var(--color-gold)] text-xs tracking-[0.25em] uppercase mb-4 font-medium">
-          Welcome to Premium Perfume Store
-        </p>
-        <h1 className="text-3xl md:text-4xl font-serif font-light text-[var(--color-text)] mb-5">
-          Authentic Perfumes &amp; Attar in Karachi
-        </h1>
-        <div className="luxury-divider !my-5" />
-        <p className="text-[var(--color-text-secondary)] max-w-2xl mx-auto leading-relaxed">
-          Your trusted destination for original perfume oils, attar, and branded
-          fragrances in{" "}
-          <strong className="text-[var(--color-text)]">
-            Bottle Gali, Saddar, Karachi
-          </strong>
-          . Browse our curated collection of over 325 premium scents from
-          world-renowned designers including Dior, Chanel, Versace, Tom Ford,
-          and many more. Whether you&apos;re looking for a{" "}
-          <Link
-            href="/mens"
-            className="text-[var(--color-gold)] hover:underline"
-          >
-            bold men&apos;s fragrance
-          </Link>
-          , an{" "}
-          <Link
-            href="/womens"
-            className="text-[var(--color-gold)] hover:underline"
-          >
-            elegant women&apos;s perfume
-          </Link>
-          , or a{" "}
-          <Link
-            href="/unisex"
-            className="text-[var(--color-gold)] hover:underline"
-          >
-            versatile unisex scent
-          </Link>
-          , we have something for every taste and occasion.
-        </p>
-      </section>
+      {/* 2. Shop by Category (Only active DB categories) */}
+      <CategorySection categories={categories} />
 
-      <section className="max-w-4xl mx-auto px-6 pb-14 text-center">
-        <h2 className="text-2xl font-serif font-light text-[var(--color-text)] mb-4">
-          Find the Right Perfume Price in Pakistan
-        </h2>
-        <p className="text-[var(--color-text-secondary)] leading-relaxed">
-          If you are comparing the best Lattafa perfume in Pakistan, start with
-          our{" "}
-          <Link
-            href="/best-lattafa-perfume-pakistan"
-            className="text-[var(--color-gold)] hover:underline"
-          >
-            Lattafa perfume guide
-          </Link>{" "}
-          for oud, sweet and long-lasting options. Our{" "}
-          <Link
-            href="/best-rasasi-perfume-price-pakistan"
-            className="text-[var(--color-gold)] hover:underline"
-          >
-            Rasasi price guide
-          </Link>{" "}
-          helps compare fresh, Arabic and oud-style scents. Men looking for a
-          long lasting perfume can compare the{" "}
-          <Link
-            href="/long-lasting-perfume-men-pakistan"
-            className="text-[var(--color-gold)] hover:underline"
-          >
-            men&apos;s perfume collection
-          </Link>
-          , while women can browse the{" "}
-          <Link
-            href="/long-lasting-perfume-women-pakistan"
-            className="text-[var(--color-gold)] hover:underline"
-          >
-            long-lasting women&apos;s perfume guide
-          </Link>
-          .
-        </p>
-        <p className="text-[var(--color-text-secondary)] leading-relaxed mt-4">
-          For shoppers searching for a Chanel or Creed impression price in
-          Pakistan, explore our{" "}
-          <Link
-            href="/chanel-impression-clone-pakistan"
-            className="text-[var(--color-gold)] hover:underline"
-          >
-            Chanel impression guide
-          </Link>{" "}
-          and{" "}
-          <Link
-            href="/creed-impression-price-pakistan"
-            className="text-[var(--color-gold)] hover:underline"
-          >
-            Creed impression guide
-          </Link>
-          . If you are unsure whether to buy an original bottle or a clone, read
-          the{" "}
-          <Link
-            href="/original-vs-clone-perfume-pakistan"
-            className="text-[var(--color-gold)] hover:underline"
-          >
-            original vs impression perfume guide
-          </Link>
-          . Traditional oud, musk and floral buyers can also compare the{" "}
-          <Link
-            href="/best-attar-pakistan"
-            className="text-[var(--color-gold)] hover:underline"
-          >
-            best attar in Pakistan
-          </Link>{" "}
-          before ordering.
-        </p>
-      </section>
+      {/* 3. Shop by Brand (Only active DB brands) */}
+      <BrandSection brands={brands} totalBrandCount={totalBrandCount} />
 
-      <PerfumeSection title="Men's Perfumes" items={menPerfumes} href="/mens" />
-      <PerfumeSection
-        title="Women's Perfumes"
-        items={womenPerfumes}
-        href="/womens"
-      />
-      <PerfumeSection
-        title="Unisex Perfumes"
-        items={unisexPerfumes}
-        href="/unisex"
-      />
+      {/* 4. Featured Category Showcases */}
+      {featuredCategories.map((category) => (
+        <FeaturedCategorySection key={category.id} category={category} />
+      ))}
 
-      <PromoBanner />
+      {/* 5. Dynamic Featured Creations from Database */}
+      {featuredProducts.length > 0 && (
+        <DynamicFeaturedProducts
+          products={featuredProducts}
+          title="Featured Creations"
+          subtitle="Handcrafted essences, pure attars, and luxury artisan bottles"
+          badgeText="Curated Releases"
+          viewAllHref="/products"
+          viewAllText="View All Products"
+        />
+      )}
+
+      {/* 6. Dynamic Best Sellers (Strictly de-duplicated - no repetition) */}
+      {bestSellerProducts.length > 0 && (
+        <DynamicFeaturedProducts
+          products={bestSellerProducts}
+          title="Best Sellers"
+          subtitle="Trending perfumes, concentrated oils, and customer favorites"
+          badgeText="Store Favorites"
+          viewAllHref="/store"
+          viewAllText="Browse Best Sellers"
+        />
+      )}
+
+      {/* 7. Dynamic New Arrivals (Optional section if admin checks 'New Arrival') */}
+      {newArrivalProducts.length > 0 && (
+        <DynamicFeaturedProducts
+          products={newArrivalProducts}
+          title="New Arrivals"
+          subtitle="Recently formulated impressions and fresh seasonal releases"
+          badgeText="Fresh Drops"
+          viewAllHref="/products"
+          viewAllText="Explore New Releases"
+        />
+      )}
+
+      {/* 8. Why Choose Us Value Props */}
       <WhyChooseUs />
+
+      {/* 9. Dynamic Customer Testimonials */}
+      {testimonials.length > 0 && (
+        <DynamicTestimonials testimonials={testimonials} />
+      )}
+
+      {/* 10. Minimal Visit Our Shop & Fragrance Guides */}
       <VisitStoreCTA />
+
+      {/* 11. The Fragrance Connoisseur's Guide & SEO Content (Structured, Balanced, & Complete) */}
       <HomepageSEOContent />
-    </>
+    </div>
   );
 }

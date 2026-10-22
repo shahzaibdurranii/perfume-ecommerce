@@ -59,7 +59,7 @@ export default function DesignerAlternativesPage() {
           <h2 className="text-2xl font-serif font-light text-[var(--color-text)] !mt-10">2. The Alternative to Baccarat Rouge 540</h2>
           <p>
             <strong>The Original:</strong> A masterpiece of saffron, jasmine, amberwood, and fir resin. It's sweet, airy, and incredibly distinctive. (Price: ~PKR 140,000)<br/>
-            <strong>Our Alternative:</strong> We source an exceptional oil interpretation that nails the "burnt sugar and cedar" DNA of the original. It projects beautifully and leaves a mesmerizing scent trail, just like MFK's creation. Ideal for <Link href="/unisex" className="text-[var(--color-gold)] hover:underline">unisex wear</Link>.
+            <strong>Our Alternative:</strong> We source an exceptional oil interpretation that nails the "burnt sugar and cedar" DNA of the original. It projects beautifully and leaves a mesmerizing scent trail, just like MFK's creation. Ideal for <Link href="/products" className="text-[var(--color-gold)] hover:underline">unisex wear</Link>.
           </p>
 
           <h2 className="text-2xl font-serif font-light text-[var(--color-text)] !mt-10">3. The Alternative to Tom Ford Oud Wood</h2>
@@ -71,7 +71,7 @@ export default function DesignerAlternativesPage() {
           <h2 className="text-2xl font-serif font-light text-[var(--color-text)] !mt-10">4. The Alternative to YSL Black Opium</h2>
           <p>
             <strong>The Original:</strong> An addictive feminine fragrance featuring coffee, vanilla, and white flowers. (Price: ~PKR 45,000)<br/>
-            <strong>Our Alternative:</strong> Our oil version delivers the same gourmand, coffee-vanilla hit with excellent staying power, making it the perfect choice for evening wear in our <Link href="/womens" className="text-[var(--color-gold)] hover:underline">Women's Collection</Link>.
+            <strong>Our Alternative:</strong> Our oil version delivers the same gourmand, coffee-vanilla hit with excellent staying power, making it the perfect choice for evening wear in our <Link href="/products" className="text-[var(--color-gold)] hover:underline">Fragrance Collection</Link>.
           </p>
 
           <h2 className="text-2xl font-serif font-light text-[var(--color-text)] !mt-10">Why Choose Our Premium Oils?</h2>
