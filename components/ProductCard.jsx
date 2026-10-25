@@ -150,9 +150,9 @@ export default function ProductCard({ product, forceNewBadge = false }) {
               <span className="text-xs sm:text-base font-bold text-gray-900">
                 {product.variants?.length > 1 && (!product.basePrice || Number(product.basePrice) === 0) ? "From " : ""}PKR {basePrice.toLocaleString()}
               </span>
-              {product.unitOfMeasure ? (
+              {product.unitOfMeasure && product.unitOfMeasure !== "Piece" && product.unitOfMeasure !== "pc" ? (
                 <span className="text-[10px] sm:text-xs text-gray-500 font-medium">
-                  /{product.unitOfMeasure === "Piece" ? "pc" : product.unitOfMeasure}
+                  /{product.unitOfMeasure}
                 </span>
               ) : null}
               {hasDiscount && (

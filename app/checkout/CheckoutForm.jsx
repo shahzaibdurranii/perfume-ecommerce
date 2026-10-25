@@ -139,10 +139,10 @@ export default function CheckoutForm({ settings }) {
         router.push(`/order-confirmation/${res.orderNumber}?token=${encodeURIComponent(res.accessToken)}`);
       } else {
         setError(res.error || "Failed to process your order. Please try again.");
+        setLoading(false);
       }
     } catch {
       setError("An unexpected error occurred while placing your order.");
-    } finally {
       setLoading(false);
     }
   }

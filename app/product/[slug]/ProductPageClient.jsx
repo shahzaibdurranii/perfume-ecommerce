@@ -453,11 +453,6 @@ Please confirm availability and delivery details.`;
           <div className="flex items-baseline gap-4 border-y border-[var(--color-border)] py-4">
             <span className="text-2xl font-semibold text-[var(--color-text)]">
               PKR {currentPrice.toLocaleString()}
-              {activeUnit ? (
-                <span className="text-base font-normal text-[var(--color-text-muted)] ml-1">
-                  /{activeUnit === "Piece" ? "pc" : activeUnit}
-                </span>
-              ) : null}
             </span>
             {currentComparePrice && currentComparePrice > currentPrice && (
               <span className="text-sm text-[var(--color-text-muted)] line-through">
@@ -465,26 +460,14 @@ Please confirm availability and delivery details.`;
               </span>
             )}
 
-            <div className="ml-auto">
-              {currentStock > 0 ? (
-                isLowStock ? (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-300 rounded-xs shadow-2xs animate-pulse">
-                    <span className="w-2 h-2 rounded-full bg-amber-500" />
-                    Only {currentStock} left in stock - order soon!
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 text-xs text-emerald-700 font-medium">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                    In Stock ({currentStock} available)
-                  </span>
-                )
-              ) : (
+            {currentStock <= 0 && (
+              <div className="ml-auto">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xs">
                   <span className="w-2 h-2 rounded-full bg-red-500" />
                   Currently Out of Stock
                 </span>
-              )}
-            </div>
+              </div>
+            )}
           </div>
 
           {/* Short Description */}
@@ -532,7 +515,7 @@ Please confirm availability and delivery details.`;
             <div className="space-y-2">
               <div className="flex justify-between items-center text-xs">
                 <span className="font-semibold uppercase tracking-wider text-[var(--color-text)]">
-                  Quantity ({activeUnit}):
+                  Quantity{activeUnit && activeUnit !== "Piece" && activeUnit !== "pc" ? ` (${activeUnit})` : ""}:
                 </span>
                 {(activeMinQty > 1 || activeStep > 1) && (
                   <span className="text-[11px] text-[var(--color-gold)] font-medium">

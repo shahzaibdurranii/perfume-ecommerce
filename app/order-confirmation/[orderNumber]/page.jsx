@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CheckCircle2, Building2, Truck } from "lucide-react";
+import { CheckCircle2, Building2, Truck, MapPin, CreditCard, ArrowRight } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
-import OrderTrackerView from "@/components/OrderTrackerView";
 import { getStoreSettingsAction } from "@/app/actions/settings.actions";
 import { getOrderAction } from "@/app/actions/order.actions";
 
@@ -10,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Order Confirmation | Premium Perfume Store",
-  description: "Thank you for your order. Track live packaging and dispatch progress.",
+  description: "Thank you for your order. We are preparing it for prompt dispatch.",
   robots: { index: false, follow: false },
 };
 
@@ -31,55 +30,14 @@ export default async function OrderConfirmationPage({ params, searchParams }) {
   const whatsappPhone = settings?.paymentWhatsappNumber || settings?.whatsappNumber || "923322510815";
 
   // Pre-filled WhatsApp message for support inquiries
-  const waMessage = `Hello! I have a question regarding my Order #${order.orderNumber} (Customer: ${order.customerName}, Total: PKR ${Number(order.total).toLocaleString()}).`;
+  const waMessage = `Hello! I would like to inquire about my Order #${order.orderNumber} (Customer: ${order.customerName}, Total: PKR ${Number(order.total).toLocaleString()}).`;
   const waUrl = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(waMessage)}`;
-
-  // Safe serialized order for Client Component
-  const serializedOrder = {
-    id: order.id,
-    orderNumber: order.orderNumber,
-    accessToken: token,
-    customerName: order.customerName,
-    phone: order.phone,
-    email: order.email,
-    address: order.address,
-    city: order.city,
-    postalCode: order.postalCode,
-    notes: order.notes,
-    paymentMethod: order.paymentMethod,
-    paymentStatus: order.paymentStatus,
-    orderStatus: order.orderStatus,
-    subtotal: Number(order.subtotal),
-    shipping: Number(order.shipping),
-    discount: Number(order.discount),
-    total: Number(order.total),
-    paymentScreenshot: order.paymentScreenshot || null,
-    createdAt: order.createdAt instanceof Date ? order.createdAt.toISOString() : new Date(order.createdAt).toISOString(),
-    updatedAt: order.updatedAt instanceof Date ? order.updatedAt.toISOString() : new Date(order.updatedAt).toISOString(),
-    items: (order.items || []).map((item) => ({
-      id: item.id,
-      productName: item.productName,
-      variantName: item.variantName,
-      sku: item.sku,
-      unitPrice: Number(item.unitPrice),
-      quantity: item.quantity,
-      totalPrice: Number(item.totalPrice),
-      imageUrl: item.imageUrl,
-    })),
-    timeline: (order.timeline || []).map((t) => ({
-      id: t.id,
-      status: t.status,
-      title: t.title,
-      description: t.description,
-      createdAt: t.createdAt instanceof Date ? t.createdAt.toISOString() : new Date(t.createdAt).toISOString(),
-    })),
-  };
 
   return (
     <main className="bg-[var(--color-ivory)] min-h-screen py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto space-y-8">
+      <div className="max-w-4xl mx-auto space-y-6">
         {/* Success Card */}
-        <div className="luxury-card p-8 md:p-10 text-center bg-white space-y-4">
+        <div className="luxury-card p-8 md:p-10 text-center bg-white space-y-5 border border-[var(--color-border)] shadow-xs">
           <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto border border-emerald-200">
             <CheckCircle2 size={36} />
           </div>
@@ -100,9 +58,22 @@ export default async function OrderConfirmationPage({ params, searchParams }) {
             <span>Order #:</span>
             <span className="text-[var(--color-gold)]">{order.orderNumber}</span>
           </div>
+
+          {/* Simple WhatsApp Button */}
+          <div className="pt-2 flex justify-center">
+            <a
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-luxury !bg-[var(--color-whatsapp)] !border-[var(--color-whatsapp)] !text-white text-xs !py-3 px-6 inline-flex items-center justify-center gap-2 rounded-xs shadow-xs hover:opacity-90 transition-opacity font-semibold cursor-pointer"
+            >
+              <WhatsAppIcon size={18} />
+              <span>Ask via WhatsApp</span>
+            </a>
+          </div>
         </div>
 
-        {/* BANK TRANSFER CONFIRMATION STATUS (No more demanding WhatsApp proof) */}
+        {/* BANK TRANSFER CONFIRMATION STATUS */}
         {isBankTransfer && (
           <div className="luxury-card p-6 md:p-8 bg-gradient-to-br from-emerald-50/70 via-white to-emerald-50/30 border border-emerald-200/80 rounded-xs space-y-4">
             <div className="flex items-start gap-3.5">
@@ -140,19 +111,6 @@ export default async function OrderConfirmationPage({ params, searchParams }) {
                 </a>
               </div>
             )}
-
-            <div className="pt-2 text-xs text-gray-500 border-t border-emerald-100 flex items-center justify-between flex-wrap gap-2">
-              <span>Have questions about your order?</span>
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-emerald-800 hover:text-emerald-950 font-medium hover:underline"
-              >
-                <WhatsAppIcon size={13} className="text-emerald-600" />
-                <span>Contact Store Support on WhatsApp</span>
-              </a>
-            </div>
           </div>
         )}
 
@@ -167,8 +125,119 @@ export default async function OrderConfirmationPage({ params, searchParams }) {
           </div>
         )}
 
-        {/* Live Order Tracker & Shipment Progress */}
-        <OrderTrackerView order={serializedOrder} settings={settings} />
+        {/* Two-Column Grid: Delivery Destination & Payment Breakdown */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Delivery Details */}
+          <div className="luxury-card p-6 bg-white border border-[var(--color-border)] space-y-3 text-xs shadow-xs">
+            <h3 className="font-semibold text-gray-900 uppercase tracking-wider border-b border-gray-100 pb-2 flex items-center gap-2">
+              <MapPin size={15} className="text-[var(--color-gold)]" />
+              <span>Delivery Destination</span>
+            </h3>
+            <div className="space-y-1 text-gray-700 leading-relaxed">
+              <strong className="block text-gray-900 font-semibold">{order.customerName}</strong>
+              <p>{order.address}</p>
+              <p>
+                {order.city} {order.postalCode ? `(${order.postalCode})` : ""}
+              </p>
+              <p className="font-mono text-gray-900 pt-1">Phone: {order.phone}</p>
+              {order.email && <p className="text-gray-500">Email: {order.email}</p>}
+            </div>
+          </div>
+
+          {/* Payment & Order Financials */}
+          <div className="luxury-card p-6 bg-white border border-[var(--color-border)] space-y-3 text-xs shadow-xs">
+            <h3 className="font-semibold text-gray-900 uppercase tracking-wider border-b border-gray-100 pb-2 flex items-center gap-2">
+              <CreditCard size={15} className="text-[var(--color-gold)]" />
+              <span>Payment Summary</span>
+            </h3>
+            <div className="space-y-2">
+              <div className="flex justify-between items-center">
+                <span className="text-gray-600">Method:</span>
+                <span className="font-semibold text-gray-900">
+                  {order.paymentMethod === "BANK_TRANSFER" ? "Direct Bank Transfer" : "Cash on Delivery (COD)"}
+                </span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-gray-600">Payment Status:</span>
+                <span className="font-semibold text-gray-900">
+                  {order.paymentStatus}
+                </span>
+              </div>
+              <div className="pt-2 border-t border-gray-100 space-y-1.5">
+                <div className="flex justify-between text-gray-600">
+                  <span>Subtotal</span>
+                  <span>PKR {Number(order.subtotal).toLocaleString()}</span>
+                </div>
+                <div className="flex justify-between text-gray-600">
+                  <span>Shipping Fee</span>
+                  <span>{Number(order.shipping) === 0 ? "FREE" : `PKR ${Number(order.shipping).toLocaleString()}`}</span>
+                </div>
+                {Number(order.discount) > 0 && (
+                  <div className="flex justify-between text-emerald-600 font-medium">
+                    <span>Discount</span>
+                    <span>- PKR {Number(order.discount).toLocaleString()}</span>
+                  </div>
+                )}
+                <div className="flex justify-between text-sm font-bold text-gray-900 pt-2 border-t border-gray-100">
+                  <span>Total Payable</span>
+                  <span>PKR {Number(order.total).toLocaleString()}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Ordered Items List */}
+        <div className="luxury-card p-6 md:p-8 bg-white border border-[var(--color-border)] space-y-4 shadow-xs">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-900 border-b border-gray-100 pb-3">
+            Items Ordered ({order.items?.length || 0})
+          </h3>
+
+          <div className="divide-y divide-gray-100">
+            {order.items?.map((item) => (
+              <div key={item.id} className="py-3.5 flex items-center gap-4 text-xs">
+                <img
+                  src={item.imageUrl || "/images/premium-perfumes.JPG"}
+                  alt={item.productName}
+                  className="w-14 h-14 object-cover border border-gray-200 rounded-xs shrink-0"
+                />
+                <div className="flex-1 min-w-0">
+                  <h4 className="font-medium text-gray-900 truncate">{item.productName}</h4>
+                  {item.variantName && (
+                    <span className="text-[11px] text-[var(--color-gold)] font-medium block mt-0.5">
+                      {item.variantName}
+                    </span>
+                  )}
+                  <span className="text-[11px] text-gray-400">Qty: {item.quantity}</span>
+                </div>
+                <span className="font-semibold text-gray-900 shrink-0">
+                  PKR {Number(item.totalPrice).toLocaleString()}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Footer Navigation CTA */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4">
+          <Link
+            href="/products"
+            className="btn-luxury btn-luxury-outline text-xs tracking-wider inline-flex items-center gap-2"
+          >
+            <span>Explore More Fragrances</span>
+            <ArrowRight size={14} />
+          </Link>
+
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs text-[var(--color-whatsapp)] font-semibold flex items-center gap-1.5 hover:underline"
+          >
+            <WhatsAppIcon size={15} />
+            <span>Need help with this order? Chat with Support</span>
+          </a>
+        </div>
       </div>
     </main>
   );
