@@ -74,6 +74,10 @@ export default function MediaLibraryClient() {
     try {
       const res = await deleteMediaAction(deleteTarget.bucket, deleteTarget.storagePath || deleteTarget.url);
       if (res.success) {
+        if (res.deleted === false) {
+          alert(res.message || "This file is still in use and was not deleted.");
+          return;
+        }
         setMediaList((prev) => prev.filter((item) => item.url !== deleteTarget.url));
         setDeleteTarget(null);
         if (previewItem?.url === deleteTarget.url) {

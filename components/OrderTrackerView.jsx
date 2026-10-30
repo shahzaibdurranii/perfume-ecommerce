@@ -333,7 +333,7 @@ export default function OrderTrackerView({
             <div className="flex justify-between items-center">
               <span className="text-gray-600">Method:</span>
               <span className="font-semibold text-gray-900">
-                {order.paymentMethod === "BANK_TRANSFER" ? "Direct Bank Transfer" : "Cash on Delivery (COD)"}
+                {order.paymentMethod === "BANK_TRANSFER" ? "Legacy Bank Transfer" : "Pending Confirmation"}
               </span>
             </div>
             <div className="flex justify-between items-center">

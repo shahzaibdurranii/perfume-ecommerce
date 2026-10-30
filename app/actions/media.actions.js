@@ -89,13 +89,61 @@ export async function deleteMediaAction(bucket, path) {
     }
 
     if (cleanPath) {
+      const references = await getStorageReferenceCount(targetBucket, cleanPath);
+      if (references > 0) {
+        return {
+          success: true,
+          deleted: false,
+          message: "This file is still used by one or more records and was not deleted.",
+        };
+      }
+
       await deleteFromStorage(targetBucket, cleanPath);
     }
-    return { success: true };
+    return { success: true, deleted: true };
   } catch (error) {
     console.error("Delete media action error:", error);
     return { success: false, error: error.message };
   }
+}
+
+async function getStorageReferenceCount(bucket, storagePath) {
+  const publicPath = `/storage/v1/object/public/${bucket}/${storagePath}`;
+  const [productImages, brands, heroSlides] = await Promise.all([
+    bucket === "product-images"
+      ? prisma.productImage.count({
+          where: {
+            OR: [
+              { storagePath },
+              { url: { contains: publicPath } },
+            ],
+          },
+        })
+      : 0,
+    bucket === "product-images"
+      ? prisma.brand.count({
+          where: {
+            OR: [
+              { storagePath },
+              { logo: { contains: publicPath } },
+            ],
+          },
+        })
+      : 0,
+    bucket === "product-images"
+      ? prisma.heroSlide.count({
+          where: {
+            OR: [
+              { storagePath },
+              { image: { contains: publicPath } },
+              { mobileImage: { contains: publicPath } },
+            ],
+          },
+        })
+      : 0,
+  ]);
+
+  return productImages + brands + heroSlides;
 }
 
 /**

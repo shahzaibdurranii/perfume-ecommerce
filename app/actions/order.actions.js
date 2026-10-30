@@ -21,8 +21,6 @@ export async function createOrderAction(data) {
       city,
       postalCode,
       notes,
-      paymentMethod = "COD",
-      paymentScreenshot = null,
       items = [],
     } = data;
 
@@ -131,9 +129,6 @@ export async function createOrderAction(data) {
       const randomPart = crypto.randomInt(100000, 1000000);
       const orderNumber = `ORD-${datePart}-${randomPart}`;
 
-      const paymentStatus =
-        paymentMethod === "BANK_TRANSFER" ? "AWAITING_VERIFICATION" : "PENDING";
-
       // Create Order
       let newOrder;
       const orderCreateData = {
@@ -145,9 +140,10 @@ export async function createOrderAction(data) {
         city: city.trim(),
         postalCode: postalCode?.trim() || null,
         notes: notes?.trim() || null,
-        paymentMethod: paymentMethod === "BANK_TRANSFER" ? "BANK_TRANSFER" : "COD",
-        paymentStatus,
-        paymentScreenshot: paymentScreenshot?.trim() || null,
+        // Payment is arranged only after the team confirms availability.
+        paymentMethod: "COD",
+        paymentStatus: "PENDING",
+        paymentScreenshot: null,
         orderStatus: "PENDING",
         subtotal,
         shipping,
@@ -159,9 +155,7 @@ export async function createOrderAction(data) {
           create: {
             status: "PENDING",
             title: "Order Placed",
-            description: `Order placed via ${
-              paymentMethod === "BANK_TRANSFER" ? "Bank Transfer" : "Cash on Delivery"
-            }.${paymentScreenshot ? " Payment proof screenshot attached." : ""} Total: PKR ${total.toLocaleString()}.`,
+            description: `Order request submitted for availability confirmation. Total: PKR ${total.toLocaleString()}.`,
           },
         },
       };
@@ -173,9 +167,7 @@ export async function createOrderAction(data) {
         data: {
           type: "NEW_ORDER",
           title: `New Order: ${orderNumber}`,
-          message: `${customerName.trim()} placed an order for PKR ${total.toLocaleString()} via ${
-            paymentMethod === "BANK_TRANSFER" ? "Bank Transfer" : "COD"
-          }.${paymentScreenshot ? " (Payment Proof Attached)" : ""}`,
+          message: `${customerName.trim()} submitted an order request for PKR ${total.toLocaleString()}. Please confirm availability on WhatsApp.`,
           link: `/admin/orders/${newOrder.id}`,
         },
       });
@@ -193,7 +185,7 @@ export async function createOrderAction(data) {
           quantity: it.quantity || 1,
           totalPrice: it.totalPrice || 0,
         })),
-        paymentScreenshot: paymentScreenshot?.trim() || null,
+        paymentScreenshot: null,
       },
       settings,
     }).catch((err) => console.error("Formspree alert background error:", err));

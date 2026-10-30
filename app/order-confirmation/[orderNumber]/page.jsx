@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CheckCircle2, Building2, Truck, MapPin, CreditCard, ArrowRight } from "lucide-react";
+import { CheckCircle2, Truck, MapPin, ClipboardCheck, ArrowRight } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { getStoreSettingsAction } from "@/app/actions/settings.actions";
 import { getOrderAction } from "@/app/actions/order.actions";
@@ -26,7 +26,6 @@ export default async function OrderConfirmationPage({ params, searchParams }) {
     notFound();
   }
 
-  const isBankTransfer = order.paymentMethod === "BANK_TRANSFER";
   const whatsappPhone = settings?.paymentWhatsappNumber || settings?.whatsappNumber || "923322510815";
 
   // Pre-filled WhatsApp message for support inquiries
@@ -44,13 +43,13 @@ export default async function OrderConfirmationPage({ params, searchParams }) {
 
           <div>
             <span className="text-[11px] font-semibold text-[var(--color-gold)] uppercase tracking-[0.25em] block">
-              Order Confirmed
+              Request Received
             </span>
             <h1 className="text-2xl md:text-3xl font-serif font-light text-[var(--color-text)] mt-1">
-              Thank You for Your Order!
+              Thank You for Your Request!
             </h1>
             <p className="text-xs text-[var(--color-text-secondary)] mt-1">
-              We have received your order and are preparing it for dispatch.
+              We have received your order request and our team will confirm product availability with you on WhatsApp.
             </p>
           </div>
 
@@ -73,57 +72,23 @@ export default async function OrderConfirmationPage({ params, searchParams }) {
           </div>
         </div>
 
-        {/* BANK TRANSFER CONFIRMATION STATUS */}
-        {isBankTransfer && (
-          <div className="luxury-card p-6 md:p-8 bg-gradient-to-br from-emerald-50/70 via-white to-emerald-50/30 border border-emerald-200/80 rounded-xs space-y-4">
-            <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-200 mt-0.5">
-                <CheckCircle2 size={20} />
-              </div>
-              <div className="space-y-1">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="text-sm font-semibold text-emerald-950 uppercase tracking-wider">
-                    Bank Transfer &bull; Payment Received
-                  </h3>
-                  <span className="text-[10px] bg-emerald-100 text-emerald-800 font-medium px-2 py-0.5 rounded-full border border-emerald-200">
-                    Under Verification
-                  </span>
-                </div>
-                <p className="text-xs text-emerald-800 leading-relaxed">
-                  Thank you! Your payment proof screenshot has been securely received. Our accounts team will verify the transfer against our bank records and promptly dispatch your order.
-                </p>
-              </div>
+        <div className="luxury-card p-6 md:p-8 bg-blue-50/60 border border-blue-200/60 space-y-3">
+          <div className="flex items-start gap-3">
+            <ClipboardCheck className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
+            <div>
+              <h2 className="text-sm font-semibold text-blue-950">Your request is being processed</h2>
+              <p className="text-xs text-blue-900 mt-1 leading-relaxed">
+                Our team will check the available quantity and contact you on WhatsApp to confirm your order. Please do not make any payment until our team confirms availability.
+              </p>
             </div>
-
-            {order.paymentScreenshot && (
-              <div className="bg-white border border-emerald-200/60 p-3 rounded-xs flex items-center justify-between gap-3 text-xs">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <Building2 size={16} className="text-[#1f3c2a] shrink-0" />
-                  <span className="text-gray-800 font-medium truncate">Payment Receipt Attached</span>
-                </div>
-                <a
-                  href={order.paymentScreenshot}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs text-[#1f3c2a] hover:text-[var(--color-gold)] font-semibold hover:underline shrink-0"
-                >
-                  View Uploaded Receipt &rarr;
-                </a>
-              </div>
-            )}
           </div>
-        )}
-
-        {/* COD Notice */}
-        {!isBankTransfer && (
-          <div className="luxury-card p-5 bg-blue-50/60 border border-blue-200/60 flex items-center gap-3">
+          <div className="flex items-center gap-3 pl-8">
             <Truck className="w-5 h-5 text-blue-600 shrink-0" />
             <p className="text-xs text-blue-900">
-              Your order is placed on <strong>Cash on Delivery (COD)</strong>. Please keep{" "}
-              <strong>PKR {Number(order.total).toLocaleString()}</strong> cash ready when our courier rider arrives at your doorstep.
+              Your order total is <strong>PKR {Number(order.total).toLocaleString()}</strong>.
             </p>
           </div>
-        )}
+        </div>
 
         {/* Two-Column Grid: Delivery Destination & Payment Breakdown */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -144,23 +109,17 @@ export default async function OrderConfirmationPage({ params, searchParams }) {
             </div>
           </div>
 
-          {/* Payment & Order Financials */}
+          {/* Order Financials */}
           <div className="luxury-card p-6 bg-white border border-[var(--color-border)] space-y-3 text-xs shadow-xs">
             <h3 className="font-semibold text-gray-900 uppercase tracking-wider border-b border-gray-100 pb-2 flex items-center gap-2">
-              <CreditCard size={15} className="text-[var(--color-gold)]" />
-              <span>Payment Summary</span>
+              <ClipboardCheck size={15} className="text-[var(--color-gold)]" />
+              <span>Order Summary</span>
             </h3>
             <div className="space-y-2">
               <div className="flex justify-between items-center">
-                <span className="text-gray-600">Method:</span>
+                <span className="text-gray-600">Status:</span>
                 <span className="font-semibold text-gray-900">
-                  {order.paymentMethod === "BANK_TRANSFER" ? "Direct Bank Transfer" : "Cash on Delivery (COD)"}
-                </span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-gray-600">Payment Status:</span>
-                <span className="font-semibold text-gray-900">
-                  {order.paymentStatus}
+                  Awaiting WhatsApp Confirmation
                 </span>
               </div>
               <div className="pt-2 border-t border-gray-100 space-y-1.5">

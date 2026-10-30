@@ -150,7 +150,7 @@ export default function OrdersClient({ initialOrders = [], statusCounts = {} }) 
                           {paymentObj.label}
                         </span>
                         <span className="text-[10px] text-gray-400">
-                          {order.paymentMethod === "BANK_TRANSFER" ? "Bank Transfer" : "COD"}
+                          {order.paymentMethod === "BANK_TRANSFER" ? "Legacy Bank Transfer" : "Order Request"}
                         </span>
                       </td>
                       <td className="px-5 py-3.5 font-semibold text-gray-900">

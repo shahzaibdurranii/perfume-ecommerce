@@ -48,13 +48,10 @@ export default function CheckoutLoading() {
               </div>
             </div>
 
-            {/* Payment Method Selector Skeleton */}
+            {/* Order Confirmation Skeleton */}
             <div className="bg-white p-6 rounded-lg border border-gray-200 space-y-4">
               <div className="h-5 w-36 bg-gray-200 rounded animate-pulse" />
-              <div className="grid grid-cols-2 gap-3">
-                <div className="h-16 bg-gray-100 rounded border border-gray-200" />
-                <div className="h-16 bg-gray-100 rounded border border-gray-200" />
-              </div>
+              <div className="h-10 w-full bg-gray-100 rounded border border-gray-200" />
             </div>
           </div>
 

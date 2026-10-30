@@ -18,7 +18,7 @@ import {
   Image as ImageIcon,
 } from "lucide-react";
 import { createProductAction, updateProductAction } from "@/app/actions/product.actions";
-import { uploadMediaAction, deleteMediaAction } from "@/app/actions/media.actions";
+import { uploadMediaAction } from "@/app/actions/media.actions";
 import RichTextEditor from "@/components/admin/RichTextEditor";
 import AlertModal from "@/components/admin/AlertModal";
 import MediaLibraryModal from "@/components/admin/MediaLibraryModal";
@@ -247,22 +247,12 @@ export default function ProductForm({ product, categories = [], brands = [] }) {
     togglePrimaryImage(index);
   }
 
-  async function removeImage(index) {
-    const imgToRemove = images[index];
+  function removeImage(index) {
     const updated = images.filter((_, idx) => idx !== index);
     if (updated.length > 0 && !updated.some((img) => img.isPrimary)) {
       updated[0].isPrimary = true;
     }
     setImages(updated);
-
-    // Delete image file from Supabase Storage so it does not consume storage space
-    if (imgToRemove?.storagePath || imgToRemove?.url) {
-      try {
-        await deleteMediaAction("product-images", imgToRemove.storagePath || imgToRemove.url);
-      } catch (err) {
-        console.error("Failed to delete image from Supabase Storage:", err);
-      }
-    }
   }
 
   // Variant Option Handlers

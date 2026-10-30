@@ -69,13 +69,10 @@ export default function CheckoutSkeleton() {
               </div>
             </div>
 
-            {/* Step 3: Payment Method */}
+            {/* Step 3: Order Confirmation */}
             <div className="luxury-card p-6 bg-white border border-[var(--color-border)] rounded-xs space-y-4 shadow-2xs">
               <div className="h-5 w-44 rounded-xs skeleton-shimmer border-b border-gray-100 pb-3" />
-              <div className="space-y-3">
-                <div className="h-14 w-full rounded-xs border border-[var(--color-border)] bg-white skeleton-shimmer" />
-                <div className="h-14 w-full rounded-xs border border-[var(--color-border)] bg-white skeleton-shimmer" />
-              </div>
+              <div className="h-10 w-full rounded-xs border border-[var(--color-border)] bg-white skeleton-shimmer" />
             </div>
           </div>
 

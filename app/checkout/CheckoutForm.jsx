@@ -6,26 +6,19 @@ import Link from "next/link";
 import {
   ShieldCheck,
   Truck,
-  Building2,
-  Banknote,
   Loader2,
   ArrowRight,
   ShoppingBag,
   RotateCcw,
 } from "lucide-react";
-import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
-import CopyBadge from "@/components/CopyBadge";
 import { useCart } from "@/components/CartProvider";
 import { createOrderAction } from "@/app/actions/order.actions";
-import PaymentProofModal from "@/components/checkout/PaymentProofModal";
 
 export default function CheckoutForm({ settings }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const isBuyNow = searchParams?.get("buyNow") === "1";
   const { items: cartItems, subtotal: cartSubtotal, clearCart, buyNowItem, clearBuyNow } = useCart();
-
-  const paymentWhatsapp = settings?.paymentWhatsappNumber || settings?.whatsappNumber || "923322510815";
 
   // Active Buy Now item state with clean client hydration
   const [activeBuyNowItem, setActiveBuyNowItem] = useState(buyNowItem || null);
@@ -65,9 +58,6 @@ export default function CheckoutForm({ settings }) {
   const [city, setCity] = useState("Karachi");
   const [postalCode, setPostalCode] = useState("");
   const [notes, setNotes] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState("COD");
-  const [paymentModalOpen, setPaymentModalOpen] = useState(false);
-
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -102,7 +92,7 @@ export default function CheckoutForm({ settings }) {
     return true;
   }
 
-  async function executeOrderPlacement(customPaymentScreenshot = null) {
+  async function executeOrderPlacement() {
     setLoading(true);
     setError("");
 
@@ -115,8 +105,6 @@ export default function CheckoutForm({ settings }) {
         city: city.trim(),
         postalCode: postalCode.trim() || null,
         notes: notes.trim() || null,
-        paymentMethod,
-        paymentScreenshot: customPaymentScreenshot,
         items: items.map((i) => ({
           productId: i.productId,
           variantId: i.variantId,
@@ -152,15 +140,7 @@ export default function CheckoutForm({ settings }) {
 
     if (!validateShippingFields()) return;
 
-    // For Bank Transfer, open the luxury instructions and screenshot uploader modal
-    if (paymentMethod === "BANK_TRANSFER") {
-      setError("");
-      setPaymentModalOpen(true);
-      return;
-    }
-
-    // Cash on Delivery immediate placement
-    await executeOrderPlacement(null);
+    await executeOrderPlacement();
   }
 
   if (items.length === 0) {
@@ -199,7 +179,7 @@ export default function CheckoutForm({ settings }) {
 
   return (
     <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-      {/* Left 7 Columns: Delivery & Payment Details */}
+      {/* Left 7 Columns: Delivery & Order Details */}
       <div className="lg:col-span-7 space-y-8">
         {error && (
           <div className="p-4 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xs">
@@ -312,82 +292,15 @@ export default function CheckoutForm({ settings }) {
           </div>
         </div>
 
-        {/* 2. Payment Method */}
+        {/* 2. Order Confirmation */}
         <div className="luxury-card p-6 space-y-5 bg-white">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--color-text)] border-b border-[var(--color-border-light)] pb-3">
-            2. Payment Method
+            2. Order Confirmation
           </h2>
-
-          <div className="space-y-3">
-            {/* COD Option */}
-            <label
-              className={`flex items-start gap-3 p-4 border rounded-xs cursor-pointer transition-colors ${
-                paymentMethod === "COD"
-                  ? "border-[var(--color-gold)] bg-[var(--color-gold-muted)]"
-                  : "border-gray-200 hover:bg-gray-50"
-              }`}
-            >
-              <input
-                type="radio"
-                name="paymentMethod"
-                value="COD"
-                checked={paymentMethod === "COD"}
-                onChange={(e) => setPaymentMethod(e.target.value)}
-                className="mt-1 text-[var(--color-gold)]"
-              />
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <Banknote className="w-4 h-4 text-[var(--color-gold)]" />
-                  <span className="text-xs font-semibold text-[var(--color-text)]">
-                    Cash on Delivery (COD)
-                  </span>
-                </div>
-                <p className="text-[11px] text-[var(--color-text-secondary)]">
-                  Pay cash directly to the courier rider upon delivery at your doorstep anywhere in Pakistan.
-                </p>
-              </div>
-            </label>
-
-            {/* Bank Transfer / Manual Advance Payment Option */}
-            <label
-              className={`flex items-start gap-3 p-4 border rounded-xs cursor-pointer transition-colors ${
-                paymentMethod === "BANK_TRANSFER"
-                  ? "border-[var(--color-gold)] bg-[var(--color-gold-muted)]"
-                  : "border-gray-200 hover:bg-gray-50"
-              }`}
-            >
-              <input
-                type="radio"
-                name="paymentMethod"
-                value="BANK_TRANSFER"
-                checked={paymentMethod === "BANK_TRANSFER"}
-                onChange={(e) => setPaymentMethod(e.target.value)}
-                className="mt-1 text-[var(--color-gold)]"
-              />
-              <div className="space-y-1 flex-1">
-                <div className="flex items-center gap-2">
-                  <Building2 className="w-4 h-4 text-[var(--color-gold)]" />
-                  <span className="text-xs font-semibold text-[var(--color-text)]">
-                    Direct Bank Transfer / Online Advance Payment
-                  </span>
-                </div>
-                <p className="text-[11px] text-[var(--color-text-secondary)]">
-                  Transfer via online banking/ATM and upload your payment proof screenshot on the next step.
-                </p>
-
-                {paymentMethod === "BANK_TRANSFER" && (
-                  <div className="mt-3 p-3 bg-amber-50/80 border border-amber-200/90 rounded-xs flex items-center justify-between gap-3 text-xs text-amber-950">
-                    <div className="flex items-center gap-2">
-                      <Building2 className="w-4 h-4 text-[var(--color-gold)] shrink-0" />
-                      <span>
-                        Store bank details &amp; receipt uploader will open when you click <strong>&quot;Proceed to Payment&quot;</strong>.
-                      </span>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </label>
-          </div>
+          <p className="text-xs text-[var(--color-text-secondary)] leading-relaxed">
+            Submit your order request and our team will first confirm product availability with you on WhatsApp.
+            No payment is required at this stage.
+          </p>
         </div>
       </div>
 
@@ -460,14 +373,9 @@ export default function CheckoutForm({ settings }) {
                 <Loader2 size={15} className="animate-spin" />
                 <span>Confirming Order...</span>
               </>
-            ) : paymentMethod === "BANK_TRANSFER" ? (
-              <>
-                <span>Proceed to Payment</span>
-                <ArrowRight size={14} />
-              </>
             ) : (
               <>
-                <span>Place Order Now</span>
+                <span>Submit Order Request</span>
                 <ArrowRight size={14} />
               </>
             )}
@@ -499,23 +407,6 @@ export default function CheckoutForm({ settings }) {
         </div>
       </div>
 
-      {/* Online Transfer Payment Proof & Bank Details Modal */}
-      <PaymentProofModal
-        isOpen={paymentModalOpen}
-        onClose={() => setPaymentModalOpen(false)}
-        total={total}
-        settings={settings}
-        customerData={{
-          customerName,
-          phone,
-          address,
-          city,
-        }}
-        onConfirmOrder={async (screenshotUrl) => {
-          await executeOrderPlacement(screenshotUrl);
-        }}
-        isSubmitting={loading}
-      />
     </form>
   );
 }

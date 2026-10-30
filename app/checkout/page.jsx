@@ -7,9 +7,9 @@ import { SITE_CONFIG } from "@/lib/seo";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Secure Checkout — Cash on Delivery & Bank Transfer | Premium Perfume Store",
+  title: "Checkout — Confirm Your Order Request | Premium Perfume Store",
   description:
-    "Complete your fragrance order with Cash on Delivery or Bank Transfer. Fast, nationwide delivery across Pakistan from Bottle Gali, Saddar, Karachi.",
+    "Submit your fragrance order request for availability confirmation from Premium Perfume Store in Bottle Gali, Saddar, Karachi.",
   alternates: {
     canonical: `${SITE_CONFIG.domain}/checkout`,
   },

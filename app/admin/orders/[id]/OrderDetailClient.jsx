@@ -301,27 +301,29 @@ export default function OrderDetailClient({ order }) {
             </div>
           </div>
 
-          {/* 3. Payment Information & Proof Card */}
+          {/* 3. Order Request Card */}
           <div className="bg-white border border-gray-200 p-5 rounded-xs shadow-2xs space-y-4">
             <div className="flex items-center justify-between border-b border-gray-100 pb-2">
               <h2 className="text-xs font-semibold text-gray-900 uppercase tracking-wider flex items-center gap-2">
                 <Building2 size={15} className="text-[var(--color-gold)]" />
-                <span>Payment Verification &amp; Proof</span>
+                <span>Order Request Details</span>
               </h2>
               <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
                 order.paymentMethod === "BANK_TRANSFER"
                   ? "bg-amber-50 text-amber-800 border border-amber-200"
                   : "bg-blue-50 text-blue-800 border border-blue-200"
               }`}>
-                {order.paymentMethod === "BANK_TRANSFER" ? "Online Bank Transfer" : "Cash on Delivery (COD)"}
+                {order.paymentMethod === "BANK_TRANSFER" ? "Legacy Bank Transfer" : "Awaiting Confirmation"}
               </span>
             </div>
 
             <div className="space-y-3">
               <div className="flex items-center justify-between text-xs bg-gray-50 p-3 rounded-xs border border-gray-100">
                 <div>
-                  <span className="text-gray-400 block text-[10px] uppercase">Payment Status</span>
-                  <span className="font-semibold text-gray-900">{paymentStatus}</span>
+                  <span className="text-gray-400 block text-[10px] uppercase">Request Status</span>
+                  <span className="font-semibold text-gray-900">
+                    {order.paymentMethod === "BANK_TRANSFER" ? paymentStatus : "Awaiting WhatsApp Confirmation"}
+                  </span>
                 </div>
                 {paymentStatus !== "PAID" && (
                   <button
@@ -385,7 +387,7 @@ export default function OrderDetailClient({ order }) {
                 )
               ) : (
                 <p className="text-xs text-gray-500 bg-gray-50 p-2.5 rounded-xs border border-gray-100">
-                  This order was placed via Cash on Delivery. Courier rider will collect PKR {Number(order.total).toLocaleString()} in cash upon delivery.
+                  Customer submitted this request without payment. Confirm product availability with the customer on WhatsApp before arranging payment and dispatch.
                 </p>
               )}
             </div>
