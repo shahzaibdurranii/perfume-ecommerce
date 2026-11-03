@@ -127,5 +127,11 @@ export async function clearStorefrontCacheAction() {
   await requireAdmin();
   revalidatePath("/", "layout");
   revalidateTag("layout-data", "max");
+  try {
+    revalidateTag("products");
+    revalidateTag("homepage");
+    revalidateTag("categories");
+    revalidateTag("brands");
+  } catch {}
   return { success: true };
 }

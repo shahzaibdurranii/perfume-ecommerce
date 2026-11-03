@@ -16,6 +16,7 @@ export default function BrandCard({ brand }) {
   return (
     <Link
       href={`/brands/${brand.slug}`}
+      prefetch={false}
       className="group flex flex-col justify-between bg-white border border-gray-150 hover:border-gray-300 rounded-lg p-3.5 sm:p-5 hover:shadow-md transition-all duration-300 relative overflow-hidden h-full min-h-[220px] sm:min-h-[250px]"
     >
       {/* Top Logo Chamber */}

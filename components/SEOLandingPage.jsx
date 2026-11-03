@@ -10,7 +10,8 @@ function RecommendationList({ products }) {
         return (
           <Link
             key={product.slug || product.name}
-            href={`/products?search=${encodeURIComponent(query)}`}
+            href={product.slug ? `/product/${product.slug}` : `/products?search=${encodeURIComponent(query)}`}
+            prefetch={false}
             className="border border-[var(--color-border)] bg-white p-4 hover:border-[var(--color-gold)] transition-colors group"
           >
             <span className="text-xs uppercase tracking-wider text-[var(--color-gold)] group-hover:underline">

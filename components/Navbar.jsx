@@ -68,7 +68,7 @@ export default function Navbar({
     }
 
     if (!initialSettings) {
-      setLoadingSettings(true);
+
       getStoreSettingsAction()
         .then((settings) => {
           if (settings) {
@@ -214,6 +214,7 @@ export default function Navbar({
                           >
                             <Link
                               href={`/categories/${cat.slug}`}
+                              prefetch={false}
                               onClick={() => {
                                 setProductsDropdownOpen(false);
                                 setHoveredCategory(null);
@@ -251,6 +252,7 @@ export default function Navbar({
                           <Link
                             key={sub.id}
                             href={`/categories/${sub.slug}`}
+                            prefetch={false}
                             onClick={() => {
                               setProductsDropdownOpen(false);
                               setHoveredCategory(null);
@@ -400,6 +402,7 @@ export default function Navbar({
                           >
                             <Link
                               href={`/categories/${cat.slug}`}
+                              prefetch={false}
                               onClick={() => setMobileOpen(false)}
                               className="text-[13.5px] font-medium text-stone-800 hover:text-[#1f3c2a] flex-1 pr-2"
                             >
@@ -433,6 +436,7 @@ export default function Navbar({
                                 <Link
                                   key={sub.id}
                                   href={`/categories/${sub.slug}`}
+                            prefetch={false}
                                   onClick={() => setMobileOpen(false)}
                                   className="block py-1.5 px-2.5 text-[12.5px] font-medium text-stone-600 hover:text-[#1f3c2a] hover:bg-white rounded-md transition-colors"
                                 >

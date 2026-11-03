@@ -24,7 +24,7 @@ export default function ProductCard({ product, forceNewBadge = false }) {
   // New badge
   const isRecent = Boolean(
     product.createdAt &&
-      Date.now() - new Date(product.createdAt).getTime() < 30 * 24 * 60 * 60 * 1000
+      Boolean(product.isNewArrival)
   );
   const isNew = forceNewBadge || Boolean(product.isNewArrival) || isRecent;
 
@@ -58,7 +58,7 @@ export default function ProductCard({ product, forceNewBadge = false }) {
 
   return (
     <div className="group flex flex-col bg-white border border-gray-150 hover:border-gray-300 rounded-lg overflow-hidden transition-all duration-300 hover:shadow-md h-full">
-      <Link href={`/product/${product.slug}`} className="flex flex-col flex-1">
+      <Link href={`/product/${product.slug}`} prefetch={false} className="flex flex-col flex-1">
         {/* Media Container */}
         <div className="relative aspect-square w-full bg-gray-50 overflow-hidden">
           {/* Primary Image */}
