@@ -173,6 +173,9 @@ export async function createOrderAction(data) {
       });
 
       return newOrder;
+    }, {
+      maxWait: 20000,
+      timeout: 60000,
     });
 
     // Send asynchronous Formspree email notification to Admin
