@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { unstable_cache } from "next/cache";
 import prisma from "@/lib/prisma";
 import NewArrivalsClient from "./NewArrivalsClient";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -22,48 +24,62 @@ export const metadata = {
   },
 };
 
-export default async function NewArrivalsPage() {
-  const [products, categories, brands] = await Promise.all([
-    prisma.product.findMany({
-      where: { status: "PUBLISHED", isActive: true },
-      orderBy: { createdAt: "desc" },
-      take: 1000,
-      select: {
-        id: true,
-        name: true,
-        slug: true,
-        sku: true,
-        shortDescription: true,
-        basePrice: true,
-        compareAtPrice: true,
-        stock: true,
-        isNewArrival: true,
-        isBestSeller: true,
-        featured: true,
-        unitOfMeasure: true,
-        createdAt: true,
-        categoryId: true,
-        category: { select: { id: true, name: true, slug: true } },
-        brand: { select: { id: true, name: true, slug: true } },
-        images: { orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }] },
-        variants: {
+const getCachedNewArrivalsPageData = unstable_cache(
+  async () => {
+    try {
+      const [products, categories, brands] = await Promise.all([
+        prisma.product.findMany({
+          where: { status: "PUBLISHED", isActive: true },
+          orderBy: { createdAt: "desc" },
+          take: 1000,
+          select: {
+            id: true,
+            name: true,
+            slug: true,
+            sku: true,
+            shortDescription: true,
+            basePrice: true,
+            compareAtPrice: true,
+            stock: true,
+            isNewArrival: true,
+            isBestSeller: true,
+            featured: true,
+            unitOfMeasure: true,
+            createdAt: true,
+            categoryId: true,
+            category: { select: { id: true, name: true, slug: true } },
+            brand: { select: { id: true, name: true, slug: true } },
+            images: { orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }] },
+            variants: {
+              where: { isActive: true },
+              select: { id: true, price: true, stock: true },
+            },
+            reviews: { where: { status: "APPROVED" }, select: { rating: true } },
+          },
+        }),
+        prisma.category.findMany({
           where: { isActive: true },
-          select: { id: true, price: true, stock: true },
-        },
-        reviews: { where: { status: "APPROVED" }, select: { rating: true } },
-      },
-    }),
-    prisma.category.findMany({
-      where: { isActive: true },
-      orderBy: { sortOrder: "asc" },
-      select: { id: true, name: true, slug: true },
-    }),
-    prisma.brand.findMany({
-      where: { isActive: true },
-      orderBy: { name: "asc" },
-      select: { id: true, name: true, slug: true },
-    }),
-  ]);
+          orderBy: { sortOrder: "asc" },
+          select: { id: true, name: true, slug: true },
+        }),
+        prisma.brand.findMany({
+          where: { isActive: true },
+          orderBy: { name: "asc" },
+          select: { id: true, name: true, slug: true },
+        }),
+      ]);
+      return { products, categories, brands };
+    } catch (err) {
+      console.error("New arrivals page data fetch error:", err);
+      return { products: [], categories: [], brands: [] };
+    }
+  },
+  ["new-arrivals-page-catalog"],
+  { revalidate: 86400, tags: ["products", "categories", "brands"] }
+);
+
+export default async function NewArrivalsPage() {
+  const { products, categories, brands } = await getCachedNewArrivalsPageData();
 
   const breadcrumbs = [
     { name: "Home", href: "/" },
@@ -90,11 +106,13 @@ export default async function NewArrivalsPage() {
         </div>
 
         {/* Interactive New Arrivals Catalog Client */}
-        <NewArrivalsClient
-          initialProducts={serialize(products)}
-          categories={serialize(categories)}
-          brands={serialize(brands)}
-        />
+        <Suspense fallback={<div className="min-h-[400px]" />}>
+          <NewArrivalsClient
+            initialProducts={serialize(products)}
+            categories={serialize(categories)}
+            brands={serialize(brands)}
+          />
+        </Suspense>
       </div>
     </main>
   );

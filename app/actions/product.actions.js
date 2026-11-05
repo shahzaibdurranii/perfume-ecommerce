@@ -2,7 +2,7 @@
 
 import prisma from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { deleteMediaAction } from "@/app/actions/media.actions";
 
 function slugify(text) {
@@ -421,6 +421,10 @@ export async function createProductAction(data) {
       revalidatePath(`/categories/${productCategory.slug}`);
     }
     revalidatePath("/admin/products");
+    try {
+      revalidateTag("products");
+      revalidateTag("homepage");
+    } catch {}
 
     return { success: true, productId: createdProduct.id, slug: finalSlug };
   } catch (error) {
@@ -716,6 +720,10 @@ export async function updateProductAction(id, data) {
       revalidatePath(`/categories/${updatedCategory.slug}`);
     }
     revalidatePath("/admin/products");
+    try {
+      revalidateTag("products");
+      revalidateTag("homepage");
+    } catch {}
 
     return { success: true, productId: id, slug: finalSlug };
   } catch (error) {
@@ -810,6 +818,10 @@ export async function duplicateProductAction(id) {
     });
 
     revalidatePath("/admin/products");
+    try {
+      revalidateTag("products");
+      revalidateTag("homepage");
+    } catch {}
     return { success: true, productId: duplicated.id, slug: duplicated.slug };
   } catch (error) {
     console.error("duplicateProductAction error:", error);
@@ -834,6 +846,10 @@ export async function toggleProductStatusAction(id, status) {
 
     revalidatePath("/products");
     revalidatePath("/admin/products");
+    try {
+      revalidateTag("products");
+      revalidateTag("homepage");
+    } catch {}
     return { success: true };
   } catch (error) {
     console.error("toggleProductStatusAction error:", error);
@@ -871,6 +887,10 @@ export async function deleteProductAction(id) {
       revalidatePath("/products");
       revalidatePath(`/product/${product.slug}`);
       revalidatePath("/admin/products");
+    try {
+      revalidateTag("products");
+      revalidateTag("homepage");
+    } catch {}
       return { success: true, message: "Product has existing order history, so it was safely archived." };
     }
 
@@ -902,6 +922,10 @@ export async function deleteProductAction(id) {
       if (category?.slug) revalidatePath(`/categories/${category.slug}`);
     }
     revalidatePath("/admin/products");
+    try {
+      revalidateTag("products");
+      revalidateTag("homepage");
+    } catch {}
     return { success: true };
   } catch (error) {
     console.error("deleteProductAction error:", error);

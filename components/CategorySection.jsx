@@ -91,6 +91,7 @@ export default function CategorySection({ categories: dynamicCategories = [] }) 
           <Link
             key={cat.id || cat.name}
             href={cat.href}
+            prefetch={false}
             className="group flex flex-col items-center text-center cursor-pointer shrink-0 snap-start w-28 sm:w-36 md:w-40 transition-transform duration-300 hover:-translate-y-1"
           >
             <div className="w-full aspect-square rounded-lg p-1.5 border border-gray-150 group-hover:border-gray-300 bg-white shadow-2xs group-hover:shadow-md transition-all duration-300">

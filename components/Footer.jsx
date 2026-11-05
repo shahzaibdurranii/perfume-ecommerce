@@ -109,7 +109,7 @@ export default function Footer({ initialSettings = null }) {
             <ul className="space-y-2 text-xs text-gray-300">
               {quickLinks.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="hover:text-white transition-colors">
+                  <Link href={l.href} prefetch={false} className="hover:text-white transition-colors">
                     {l.label}
                   </Link>
                 </li>
@@ -125,7 +125,7 @@ export default function Footer({ initialSettings = null }) {
             <ul className="space-y-2 text-xs text-gray-300">
               {resourceLinks.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="hover:text-white transition-colors">
+                  <Link href={l.href} prefetch={false} className="hover:text-white transition-colors">
                     {l.label}
                   </Link>
                 </li>
@@ -141,7 +141,7 @@ export default function Footer({ initialSettings = null }) {
             <ul className="space-y-2 text-xs text-gray-300">
               {guideLinks.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="hover:text-white transition-colors">
+                  <Link href={l.href} prefetch={false} className="hover:text-white transition-colors">
                     {l.label}
                   </Link>
                 </li>

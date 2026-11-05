@@ -45,6 +45,7 @@ export default function DynamicFeaturedProducts({
         <div className="mt-6 sm:mt-8 text-center">
           <Link
             href={viewAllHref}
+            prefetch={false}
             className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-[#1f3c2a] text-[#1f3c2a] hover:bg-[#1f3c2a] hover:text-white text-xs font-semibold uppercase tracking-wider transition-all duration-200 group"
           >
             <span>{viewAllText}</span>

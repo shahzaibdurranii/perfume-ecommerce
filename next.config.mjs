@@ -1,5 +1,10 @@
+import path from "path";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  turbopack: {
+    root: path.resolve("."),
+  },
   // Performance: Enable compression
   compress: true,
 
@@ -12,8 +17,10 @@ const nextConfig = {
     },
   },
 
-  // Image optimization
+  // Image optimization: Set unoptimized: true to serve Supabase & static assets directly
+  // from their high-speed CDNs without exhausting Vercel Hobby's 1,000 monthly image optimization limit
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -62,8 +69,18 @@ const nextConfig = {
         ],
       },
       {
-        // Cache static assets aggressively
+        // Cache static images and assets aggressively
         source: "/images/(.*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        // Cache font and icon assets
+        source: "/:all*(svg|jpg|png|webp|jpeg|ico|woff|woff2)",
         headers: [
           {
             key: "Cache-Control",
@@ -77,7 +94,7 @@ const nextConfig = {
   // Trailing slash configuration for clean URLs
   trailingSlash: false,
 
-  // Permanent 301 SEO redirects from legacy mock routes to dynamic catalog
+  // Permanent 301 SEO redirects from legacy mock routes and scanner bot sinkholes
   async redirects() {
     return [
       {
@@ -93,6 +110,22 @@ const nextConfig = {
       {
         source: "/unisex",
         destination: "/products",
+        permanent: true,
+      },
+      // Edge redirection for common scanner probes to prevent spinning up serverless functions
+      {
+        source: "/wp-login.php",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/wp-admin/:path*",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/xmlrpc.php",
+        destination: "/",
         permanent: true,
       },
     ];
