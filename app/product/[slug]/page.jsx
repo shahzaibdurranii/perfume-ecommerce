@@ -27,6 +27,9 @@ const getProductBySlug = cache(async (slug) => {
   return prisma.product.findUnique({
     where: { slug },
     include: {
+      brand: {
+        select: { id: true, name: true, slug: true },
+      },
       category: {
         include: {
           attributes: {
@@ -159,33 +162,116 @@ export default async function ProductDetailPage({ params }) {
     { name: product.name },
   ];
 
-  // Structured Data (JSON-LD)
+  // Structured Data (JSON-LD for Google Product Snippets and Merchant Listings)
+  const productPrice =
+    Number(product.basePrice) > 0
+      ? Number(product.basePrice)
+      : product.variants?.[0]?.price
+      ? Number(product.variants[0].price)
+      : 0;
+
+  const currentYear = new Date().getFullYear();
+  const validFrom = product.createdAt
+    ? new Date(product.createdAt).toISOString().split("T")[0]
+    : `${currentYear}-01-01`;
+  const priceValidUntil = `${currentYear + 1}-12-31`;
+  const deliveryFee = Number(settings?.deliveryFee ?? 250);
+
   const productSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
     description: product.description || product.shortDescription,
-    image: product.images.map((img) => img.url),
-    sku: product.sku || undefined,
+    image:
+      product.images && product.images.length > 0
+        ? product.images.map((img) => img.url)
+        : [`${SITE_CONFIG.domain}/images/premium-perfumes.JPG`],
+    sku: product.sku || product.slug,
+    mpn: product.sku || product.slug,
+    brand: {
+      "@type": "Brand",
+      name: product.brand?.name || "Premium Perfume Store",
+    },
     offers: {
       "@type": "Offer",
       url: `${SITE_CONFIG.domain}/product/${product.slug}`,
       priceCurrency: "PKR",
-      price: Number(product.basePrice),
-      availability: product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      price: productPrice,
+      validFrom,
+      priceValidUntil,
+      itemCondition: "https://schema.org/NewCondition",
+      availability:
+        product.stock > 0
+          ? "https://schema.org/InStock"
+          : "https://schema.org/OutOfStock",
       seller: {
         "@type": "Organization",
         name: "Premium Perfume Store",
       },
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: {
+          "@type": "MonetaryAmount",
+          value: deliveryFee,
+          currency: "PKR",
+        },
+        shippingDestination: {
+          "@type": "DefinedRegion",
+          addressCountry: "PK",
+        },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: {
+            "@type": "QuantitativeValue",
+            minValue: 0,
+            maxValue: 1,
+            unitCode: "DAY",
+          },
+          transitTime: {
+            "@type": "QuantitativeValue",
+            minValue: 1,
+            maxValue: 4,
+            unitCode: "DAY",
+          },
+        },
+      },
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "PK",
+        returnPolicyCategory:
+          "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 7,
+        returnMethod: "https://schema.org/ReturnByMail",
+        returnFees: "https://schema.org/FreeReturn",
+        merchantReturnLink: `${SITE_CONFIG.domain}/refund-policy`,
+      },
     },
-    ...(product.reviews.length > 0 && {
+    ...(product.reviews && product.reviews.length > 0 && {
       aggregateRating: {
         "@type": "AggregateRating",
         ratingValue: (
-          product.reviews.reduce((s, r) => s + r.rating, 0) / product.reviews.length
+          product.reviews.reduce((s, r) => s + r.rating, 0) /
+          product.reviews.length
         ).toFixed(1),
         reviewCount: product.reviews.length,
+        bestRating: "5",
+        worstRating: "1",
       },
+      review: product.reviews.map((r) => ({
+        "@type": "Review",
+        author: {
+          "@type": "Person",
+          name: r.customerName || "Verified Customer",
+        },
+        datePublished: new Date(r.createdAt).toISOString().split("T")[0],
+        reviewBody: r.comment || r.title || "Authentic perfume fragrance.",
+        reviewRating: {
+          "@type": "Rating",
+          ratingValue: r.rating,
+          bestRating: "5",
+          worstRating: "1",
+        },
+      })),
     }),
   };
 

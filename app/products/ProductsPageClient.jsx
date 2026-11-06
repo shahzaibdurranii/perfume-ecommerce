@@ -7,20 +7,51 @@ import Image from "next/image";
 import { Search, SlidersHorizontal, ChevronLeft, ChevronRight, Package } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
 
+function generatePageNumbers(current, total) {
+  if (total <= 7) {
+    return Array.from({ length: total }, (_, i) => i + 1);
+  }
+  if (current <= 4) {
+    return [1, 2, 3, 4, 5, "...", total];
+  }
+  if (current >= total - 3) {
+    return [1, "...", total - 4, total - 3, total - 2, total - 1, total];
+  }
+  return [1, "...", current - 1, current, current + 1, "...", total];
+}
+
 export default function ProductsPageClient({ initialProducts = [], categories = [] }) {
   const searchParams = useSearchParams();
   const queryParam = searchParams.get("search") || "";
+  const pageParam = parseInt(searchParams.get("page") || "1", 10);
+  const initialPage = isNaN(pageParam) || pageParam < 1 ? 1 : pageParam;
+
   const [searchTerm, setSearchTerm] = useState(queryParam);
-  const [selectedCategory, setSelectedCategory] = useState("");
-  const [sortBy, setSortBy] = useState("newest");
-  const [currentPage, setCurrentPage] = useState(1);
+  const [selectedCategory, setSelectedCategory] = useState(searchParams.get("category") || "");
+  const [sortBy, setSortBy] = useState(searchParams.get("sort") || "newest");
+  const [currentPage, setCurrentPage] = useState(initialPage);
   const itemsPerPage = 24;
 
   useEffect(() => {
-    if (queryParam) {
+    if (queryParam !== searchTerm) {
       setSearchTerm(queryParam);
     }
   }, [queryParam]);
+
+  useEffect(() => {
+    const p = parseInt(searchParams.get("page") || "1", 10);
+    setCurrentPage(isNaN(p) || p < 1 ? 1 : p);
+  }, [searchParams]);
+
+  function getPageUrl(targetPage) {
+    const params = new URLSearchParams();
+    if (searchTerm.trim()) params.set("search", searchTerm.trim());
+    if (selectedCategory) params.set("category", selectedCategory);
+    if (sortBy && sortBy !== "newest") params.set("sort", sortBy);
+    if (targetPage > 1) params.set("page", String(targetPage));
+    const qs = params.toString();
+    return qs ? `/products?${qs}` : "/products";
+  }
 
   const filteredProducts = useMemo(() => {
     let list = [...initialProducts];
@@ -138,26 +169,68 @@ export default function ProductsPageClient({ initialProducts = [], categories = 
         </div>
       )}
 
-      {/* Pagination */}
+      {/* Crawlable SEO-Friendly Pagination */}
       {totalPages > 1 && (
-        <div className="flex justify-center items-center gap-2 pt-6">
-          <button
-            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-            disabled={currentPage === 1}
-            className="p-2 border border-[var(--color-border)] bg-white disabled:opacity-30 rounded-xs"
-          >
-            <ChevronLeft size={16} />
-          </button>
-          <span className="text-xs text-gray-600 font-medium px-4">
-            Page {currentPage} of {totalPages}
-          </span>
-          <button
-            onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-            disabled={currentPage === totalPages}
-            className="p-2 border border-[var(--color-border)] bg-white disabled:opacity-30 rounded-xs"
-          >
-            <ChevronRight size={16} />
-          </button>
+        <div className="flex flex-wrap justify-center items-center gap-1.5 pt-8">
+          {/* Previous Page */}
+          {currentPage > 1 ? (
+            <Link
+              href={getPageUrl(currentPage - 1)}
+              className="p-2 border border-[var(--color-border)] bg-white hover:border-[#1f3c2a] rounded-xs text-gray-700 transition-colors flex items-center justify-center"
+              aria-label="Previous Page"
+            >
+              <ChevronLeft size={16} />
+            </Link>
+          ) : (
+            <span
+              className="p-2 border border-gray-200 bg-gray-50 opacity-40 rounded-xs text-gray-400 cursor-not-allowed flex items-center justify-center"
+              aria-hidden="true"
+            >
+              <ChevronLeft size={16} />
+            </span>
+          )}
+
+          {/* Numbered Page Links for Googlebot & Users */}
+          <div className="flex items-center gap-1">
+            {generatePageNumbers(currentPage, totalPages).map((p, idx) =>
+              p === "..." ? (
+                <span key={`ellipsis-${idx}`} className="px-2 py-1 text-xs text-gray-400">
+                  ...
+                </span>
+              ) : (
+                <Link
+                  key={`page-${p}`}
+                  href={getPageUrl(p)}
+                  className={`min-w-[34px] h-8 flex items-center justify-center text-xs font-medium rounded-xs border transition-colors ${
+                    p === currentPage
+                      ? "bg-[#1f3c2a] border-[#1f3c2a] text-white font-semibold shadow-xs"
+                      : "bg-white border-[var(--color-border)] text-gray-700 hover:border-[#1f3c2a]"
+                  }`}
+                  aria-current={p === currentPage ? "page" : undefined}
+                >
+                  {p}
+                </Link>
+              )
+            )}
+          </div>
+
+          {/* Next Page */}
+          {currentPage < totalPages ? (
+            <Link
+              href={getPageUrl(currentPage + 1)}
+              className="p-2 border border-[var(--color-border)] bg-white hover:border-[#1f3c2a] rounded-xs text-gray-700 transition-colors flex items-center justify-center"
+              aria-label="Next Page"
+            >
+              <ChevronRight size={16} />
+            </Link>
+          ) : (
+            <span
+              className="p-2 border border-gray-200 bg-gray-50 opacity-40 rounded-xs text-gray-400 cursor-not-allowed flex items-center justify-center"
+              aria-hidden="true"
+            >
+              <ChevronRight size={16} />
+            </span>
+          )}
         </div>
       )}
     </div>

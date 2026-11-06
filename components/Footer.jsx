@@ -9,6 +9,7 @@ export default function Footer({ initialSettings = null }) {
   const quickLinks = [
     { label: "Home", href: "/" },
     { label: "All Products", href: "/products" },
+    { label: "Fragrance Directory (A-Z)", href: "/fragrance-directory" },
     { label: "New Arrivals", href: "/new-arrivals" },
     { label: "Shop by Brand", href: "/brands" },
     { label: "Visit Our Store", href: "/store" },
@@ -18,6 +19,7 @@ export default function Footer({ initialSettings = null }) {
   ];
 
   const resourceLinks = [
+    { label: "Fragrance Directory (A-Z)", href: "/fragrance-directory" },
     { label: "Perfume Blog", href: "/blog" },
     { label: "FAQ", href: "/faq" },
     { label: "Authenticity Guarantee", href: "/authenticity-guarantee" },

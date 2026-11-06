@@ -21,6 +21,12 @@ export default async function sitemap() {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/fragrance-directory`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/new-arrivals`,
       lastModified: now,
       changeFrequency: "daily",
