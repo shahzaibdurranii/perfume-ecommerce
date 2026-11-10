@@ -4,6 +4,7 @@ import prisma from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { deleteMediaAction } from "@/app/actions/media.actions";
+import { serialize } from "@/lib/utils";
 
 function slugify(text) {
   return text
@@ -88,6 +89,44 @@ export async function getProductsAction({
     totalPages: Math.ceil(total / limit),
     page,
   };
+}
+
+/**
+ * Fetch the published catalog for the storefront search overlay.
+ * The response is serialized because Prisma returns Decimal and Date values.
+ */
+export async function getSearchProductsAction() {
+  const products = await prisma.product.findMany({
+    where: { status: "PUBLISHED", isActive: true },
+    orderBy: { createdAt: "desc" },
+    select: {
+      id: true,
+      name: true,
+      slug: true,
+      sku: true,
+      shortDescription: true,
+      basePrice: true,
+      compareAtPrice: true,
+      stock: true,
+      isNewArrival: true,
+      isBestSeller: true,
+      unitOfMeasure: true,
+      category: { select: { name: true } },
+      brand: { select: { name: true } },
+      images: {
+        orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }],
+        take: 2,
+      },
+      variants: {
+        where: { isActive: true },
+        orderBy: { price: "asc" },
+        select: { id: true, price: true, stock: true },
+      },
+      reviews: { where: { status: "APPROVED" }, select: { rating: true } },
+    },
+  });
+
+  return serialize(products);
 }
 
 /**

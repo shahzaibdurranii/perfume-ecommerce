@@ -7,6 +7,7 @@ import { CartProvider } from "@/components/CartProvider";
 import TopProgressBar from "@/components/TopProgressBar";
 import { getStoreSettingsAction } from "@/app/actions/settings.actions";
 import { getCategoriesAction } from "@/app/actions/category.actions";
+import { getSearchProductsAction } from "@/app/actions/product.actions";
 import {
   SITE_CONFIG,
   generateOrganizationSchema,
@@ -107,17 +108,24 @@ const getCachedCategories = unstable_cache(
   ["layout-categories"],
   { revalidate: 86400, tags: ["layout-data"] }
 );
+const getCachedSearchProducts = unstable_cache(
+  () => getSearchProductsAction(),
+  ["layout-search-products"],
+  { revalidate: 86400, tags: ["products"] }
+);
 
 export default async function RootLayout({ children }) {
   const isMaintenanceMode = process.env.MAINTENANCE_MODE?.toLowerCase() === "true";
 
   let settings = null;
   let categories = [];
+  let searchProducts = null;
   if (!isMaintenanceMode) {
     try {
-      [settings, categories] = await Promise.all([
+      [settings, categories, searchProducts] = await Promise.all([
         getCachedStoreSettings(),
         getCachedCategories(),
+        getCachedSearchProducts().catch(() => null),
       ]);
     } catch {
       // Graceful fallback if database is unreachable
@@ -160,6 +168,7 @@ export default async function RootLayout({ children }) {
           <StoreLayoutWrapper
             initialSettings={settings}
             initialCategories={categories}
+            initialSearchProducts={searchProducts}
             isMaintenanceMode={isMaintenanceMode}
           >
             {children}

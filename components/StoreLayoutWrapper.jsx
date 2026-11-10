@@ -17,6 +17,7 @@ export default function StoreLayoutWrapper({
   children,
   initialSettings = null,
   initialCategories = [],
+  initialSearchProducts = null,
   isMaintenanceMode = false,
 }) {
   const pathname = usePathname();
@@ -29,7 +30,11 @@ export default function StoreLayoutWrapper({
   return (
     <>
       <ScrollRevealObserver />
-      <Navbar initialSettings={initialSettings} initialCategories={initialCategories} />
+      <Navbar
+        initialSettings={initialSettings}
+        initialCategories={initialCategories}
+        initialSearchProducts={initialSearchProducts}
+      />
       <main className="min-h-screen">{children}</main>
       <Footer initialSettings={initialSettings} />
       <CartDrawer />

@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
   Menu,
   X,
   ShoppingBag,
+  Search,
   ChevronDown,
   ChevronRight,
 } from "lucide-react";
@@ -15,15 +16,19 @@ import { useCart } from "./CartProvider";
 import { getCategoriesAction } from "@/app/actions/category.actions";
 import { getStoreSettingsAction } from "@/app/actions/settings.actions";
 import AnnouncementBar from "./AnnouncementBar";
+import ProductSearchOverlay from "./ProductSearchOverlay";
 
 export default function Navbar({
   initialSettings = null,
   initialCategories = [],
+  initialSearchProducts = null,
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [productsDropdownOpen, setProductsDropdownOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const [mobileExpandedCat, setMobileExpandedCat] = useState(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const closeSearch = useCallback(() => setSearchOpen(false), []);
 
   // Subcategory flyout only opens when hovering over a specific parent category
   const [hoveredCategory, setHoveredCategory] = useState(null);
@@ -281,8 +286,17 @@ export default function Navbar({
             ))}
           </div>
 
-          {/* Right Action Icons: Cart & WhatsApp & Mobile Hamburger */}
+          {/* Right Action Icons: Search, Cart & WhatsApp & Mobile Hamburger */}
           <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="p-2 text-gray-200 transition-colors hover:text-[var(--color-gold)]"
+              aria-label="Search products"
+            >
+              <Search className="h-5 w-5" />
+            </button>
+
             {/* Cart Drawer Trigger */}
             <button
               onClick={() => setIsDrawerOpen(true)}
@@ -320,6 +334,13 @@ export default function Navbar({
           </div>
         </div>
       </nav>
+
+      {searchOpen && (
+        <ProductSearchOverlay
+          initialProducts={initialSearchProducts}
+          onClose={closeSearch}
+        />
+      )}
 
       {/* Mobile Drawer Overlay — Full-Screen Luxury Takeover at z-[100] */}
       {mobileOpen && (
