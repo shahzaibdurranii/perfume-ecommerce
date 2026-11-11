@@ -39,9 +39,9 @@ export default async function FAQPage() {
         "Perfume oils and attar are oil-based fragrance products, while Eau de Parfum and Eau de Toilette are alcohol-based sprays. Oils can feel richer and may last longer for some people, but longevity depends on skin, weather, application and the specific product.",
     },
     {
-      question: "Do you offer Cash on Delivery (COD)?",
+      question: "How do I pay for an order?",
       answer:
-        "Yes, we offer Cash on Delivery across Pakistan. You can place your order via WhatsApp and pay when the courier delivers the package to your doorstep.",
+        "We first confirm product availability with you on WhatsApp. You then pay the full amount in advance by direct bank transfer and share your receipt so we can confirm and dispatch your order.",
     },
     {
       question: "How long does delivery take?",

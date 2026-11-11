@@ -78,7 +78,7 @@ export default async function OrderConfirmationPage({ params, searchParams }) {
             <div>
               <h2 className="text-sm font-semibold text-blue-950">Your request is being processed</h2>
               <p className="text-xs text-blue-900 mt-1 leading-relaxed">
-                Our team will check the available quantity and contact you on WhatsApp to confirm your order. Please do not make any payment until our team confirms availability.
+                Our team will check the available quantity and contact you on WhatsApp. Once availability is confirmed, pay the full amount in advance by bank transfer and share your receipt so we can confirm and dispatch your order.
               </p>
             </div>
           </div>

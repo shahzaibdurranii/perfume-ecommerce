@@ -299,7 +299,7 @@ export default function CheckoutForm({ settings }) {
           </h2>
           <p className="text-xs text-[var(--color-text-secondary)] leading-relaxed">
             Submit your order request and our team will first confirm product availability with you on WhatsApp.
-            No payment is required at this stage.
+            After confirmation, pay the full amount in advance by bank transfer and share your receipt before dispatch.
           </p>
         </div>
       </div>

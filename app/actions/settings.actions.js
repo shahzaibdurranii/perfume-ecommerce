@@ -181,7 +181,7 @@ export async function testFormspreeConnectionAction({ endpoint, recipientEmail }
       _subject: "✅ Formspree Email Alert Test — Premium Perfume Store",
       to_email: recipientEmail?.trim() || undefined,
       testStatus: "SUCCESSFUL",
-      message: "Congratulations! Your Formspree email notification integration is active and verified. Whenever a customer places an order (Cash on Delivery or Online Bank Transfer), you will automatically receive an instant email alert with full customer details, ordered items, and uploaded payment proof screenshots.",
+      message: "Congratulations! Your Formspree email notification integration is active and verified. Whenever a customer places an order, you will automatically receive an instant email alert with full customer details, ordered items, and uploaded advance-payment proof screenshots.",
       sentAt: new Date().toLocaleString("en-PK", { timeZone: "Asia/Karachi" }),
     };
 

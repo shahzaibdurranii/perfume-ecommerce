@@ -7,7 +7,7 @@ export default function HomepageSEOContent() {
     {
       question: "Where can I buy authentic perfume oils and attar in Karachi?",
       answer:
-        "You can buy 100% authentic, high-grade concentrated perfume oils and pure traditional attars directly at Premium Perfume Store, located in Shop No 12, Narain wal ji street, Lawyers chamber, Bottle Gali, Seari Quarters, Karachi. We also ship nationwide across Pakistan with Cash on Delivery.",
+        "You can buy 100% authentic, high-grade concentrated perfume oils and pure traditional attars directly at Premium Perfume Store, located in Shop No 12, Narain wal ji street, Lawyers chamber, Bottle Gali, Seari Quarters, Karachi. We also ship nationwide across Pakistan after advance payment confirmation.",
     },
     {
       question: "What is the difference between designer impressions and traditional attar?",
@@ -20,9 +20,9 @@ export default function HomepageSEOContent() {
         "Standard designer sprays contain 70% to 80% alcohol, which evaporates rapidly in Pakistan's warm, humid climate. Concentrated perfume oils are completely alcohol-free; they bind naturally with the skin's lipid layer and release their aromatic notes steadily over 12 to 24+ hours without fading.",
     },
     {
-      question: "Do you offer Cash on Delivery (COD) and WhatsApp ordering across Pakistan?",
+      question: "How do payment and WhatsApp ordering work across Pakistan?",
       answer:
-        "Yes. Customers in Karachi enjoy express delivery within 24–48 hours, and nationwide delivery across Lahore, Islamabad, Rawalpindi, Faisalabad, Peshawar, and all other cities takes 3–5 working days with reliable Cash on Delivery.",
+        "We confirm product availability on WhatsApp first. Customers then pay the full amount in advance by bank transfer and share the receipt before dispatch. Karachi delivery takes 24–48 hours, while Lahore, Islamabad, Rawalpindi, Faisalabad, Peshawar, and other cities take 3–5 working days.",
     },
   ];
 

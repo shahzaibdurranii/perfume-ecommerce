@@ -725,7 +725,7 @@ Please confirm availability and delivery details.`;
                 </h4>
                 <p className="text-xs text-gray-600 leading-relaxed">
                   • <strong>Karachi:</strong> Express delivery within 24–48 hours.<br />
-                  • <strong>Nationwide (Pakistan):</strong> 3–5 working days with Cash on Delivery.<br />
+                  • <strong>Nationwide (Pakistan):</strong> 3–5 working days after advance payment confirmation.<br />
                   • Real-time WhatsApp parcel tracking updates.
                 </p>
               </div>

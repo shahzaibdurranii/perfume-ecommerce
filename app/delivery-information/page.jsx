@@ -8,7 +8,7 @@ export const revalidate = 86400;
 export const metadata = {
   title: "Delivery Information — Premium Perfume Store",
   description:
-    "Fast and reliable nationwide delivery across Pakistan. Learn about our shipping times, costs, and Cash on Delivery (COD) policies.",
+    "Fast and reliable nationwide delivery across Pakistan. Learn about our shipping times, costs, and advance payment process.",
   alternates: { canonical: `${SITE_CONFIG.domain}/delivery-information` },
 };
 
@@ -59,7 +59,7 @@ export default async function DeliveryInformationPage() {
 
           <h2 className="text-2xl font-serif font-light text-[var(--color-text)] !mt-10">Payment Methods</h2>
           <p>
-            We offer <strong>Cash on Delivery (COD)</strong> nationwide for your convenience and peace of mind. You only pay when the perfume is delivered to your doorstep. For larger wholesale orders or prepaid preferences, we also accept direct bank transfers with instant confirmation.
+            We accept direct bank transfers as advance payment. After we confirm product availability with you, please transfer the full order amount and share your payment receipt on WhatsApp. We confirm advance payment before dispatching your order.
           </p>
 
           <h2 className="text-2xl font-serif font-light text-[var(--color-text)] !mt-10">Order Tracking</h2>

@@ -29,7 +29,7 @@ export const metadata = {
     template: "%s | Premium Perfume Store Karachi",
   },
   description:
-    "Buy authentic perfumes, attar & branded fragrances at Premium Perfume Store in Bottle Gali, Saddar, Karachi. Original perfume oils, custom glass bottles, and packaging. Order via WhatsApp or online with nationwide Cash on Delivery.",
+    "Buy authentic perfumes, attar & branded fragrances at Premium Perfume Store in Bottle Gali, Saddar, Karachi. Original perfume oils, custom glass bottles, and packaging. Order via WhatsApp or online with advance payment and nationwide delivery.",
   keywords: [
     "perfume shop Karachi",
     "perfume Bottle Gali",

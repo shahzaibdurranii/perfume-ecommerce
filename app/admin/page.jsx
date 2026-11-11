@@ -206,7 +206,7 @@ export default async function AdminDashboardPage() {
               Recent Orders
             </h2>
             <p className="text-xs text-gray-500 mt-0.5">
-              Latest incoming purchases across Cash on Delivery and Bank Transfer.
+              Latest incoming purchases requiring advance payment confirmation.
             </p>
           </div>
           <Link

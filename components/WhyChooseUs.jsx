@@ -15,7 +15,7 @@ export default function WhyChooseUs() {
     {
       icon: Truck,
       title: "Fast Nationwide Delivery",
-      desc: "Express 24–48h dispatch in Karachi and 3–5 working days nationwide with Cash on Delivery (COD).",
+      desc: "Express 24–48h dispatch in Karachi and 3–5 working days nationwide after advance payment confirmation.",
     },
     {
       icon: Clock,

@@ -1408,7 +1408,7 @@ export default function ProductForm({ product, categories = [], brands = [] }) {
             rows={2}
             value={seoDescription}
             onChange={(e) => setSeoDescription(e.target.value)}
-            placeholder="Order authentic Royal Amber Oud perfume oil online in Karachi and across Pakistan with Cash on Delivery..."
+            placeholder="Order authentic Royal Amber Oud perfume oil online in Karachi and across Pakistan with advance payment..."
             className="w-full px-3 py-2 border border-gray-300 text-xs focus:outline-none"
           />
         </div>

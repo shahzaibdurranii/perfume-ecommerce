@@ -140,8 +140,8 @@ export async function createOrderAction(data) {
         city: city.trim(),
         postalCode: postalCode?.trim() || null,
         notes: notes?.trim() || null,
-        // Payment is arranged only after the team confirms availability.
-        paymentMethod: "COD",
+        // Payment is arranged by advance bank transfer after availability is confirmed.
+        paymentMethod: "BANK_TRANSFER",
         paymentStatus: "PENDING",
         paymentScreenshot: null,
         orderStatus: "PENDING",
