@@ -233,7 +233,7 @@ export default function OrderDetailClient({ order }) {
                 <span>Shipping / Delivery</span>
                 <span>
                   {Number(order.shipping) === 0
-                    ? "FREE"
+                    ? "To be confirmed via WhatsApp"
                     : `PKR ${Number(order.shipping).toLocaleString()}`}
                 </span>
               </div>

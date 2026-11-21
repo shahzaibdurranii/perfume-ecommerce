@@ -1,6 +1,5 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { useSearchParams, usePathname } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -31,15 +30,7 @@ export default function ProductGridPagination({
 
   const totalPages = Math.ceil(products.length / ITEMS_PER_PAGE) || 1;
   const pageQuery = parseInt(searchParams?.get("page") || "1", 10);
-  const initialPage = isNaN(pageQuery) || pageQuery < 1 ? 1 : Math.min(pageQuery, totalPages);
-
-  const [currentPage, setCurrentPage] = useState(initialPage);
-
-  useEffect(() => {
-    const p = parseInt(searchParams?.get("page") || "1", 10);
-    const valid = isNaN(p) || p < 1 ? 1 : Math.min(p, totalPages);
-    setCurrentPage(valid);
-  }, [searchParams, totalPages]);
+  const currentPage = isNaN(pageQuery) || pageQuery < 1 ? 1 : Math.min(pageQuery, totalPages);
 
   const paginatedProducts = products.slice(
     (currentPage - 1) * ITEMS_PER_PAGE,

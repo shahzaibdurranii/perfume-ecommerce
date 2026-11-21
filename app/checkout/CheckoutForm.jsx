@@ -61,10 +61,8 @@ export default function CheckoutForm({ settings }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const deliveryFee = Number(settings?.deliveryFee) || 250;
-  const freeThreshold = Number(settings?.freeDeliveryThreshold) || 5000;
-  const shipping = subtotal >= freeThreshold ? 0 : deliveryFee;
-  const total = subtotal + shipping;
+  // Delivery charges are not calculated upfront; confirmed via WhatsApp based on parcel weight & city
+  const total = subtotal;
 
   function validateShippingFields() {
     if (items.length === 0) {
@@ -348,17 +346,20 @@ export default function CheckoutForm({ settings }) {
               <span>Subtotal</span>
               <span>PKR {subtotal.toLocaleString()}</span>
             </div>
-            <div className="flex justify-between text-gray-600">
-              <span>Shipping Fee</span>
-              <span>{shipping === 0 ? "FREE" : `PKR ${shipping.toLocaleString()}`}</span>
+            <div className="flex justify-between items-start text-gray-600">
+              <span>Delivery Charges</span>
+              <span className="text-right font-medium text-[var(--color-gold)]">
+                Confirmed via WhatsApp
+              </span>
             </div>
-            {subtotal < freeThreshold && (
-              <p className="text-[11px] text-[var(--color-gold)]">
-                Add PKR {(freeThreshold - subtotal).toLocaleString()} more for FREE delivery!
-              </p>
-            )}
+            <p className="text-[11px] text-gray-400 italic">
+              Delivery fee is calculated based on parcel weight &amp; destination city after order submission.
+            </p>
             <div className="flex justify-between text-base font-semibold text-gray-900 pt-3 border-t border-gray-200">
-              <span>Total Payable</span>
+              <div>
+                <span>Total Payable</span>
+                <span className="block text-[10px] font-normal text-gray-500">Excl. delivery charges</span>
+              </div>
               <span>PKR {total.toLocaleString()}</span>
             </div>
           </div>

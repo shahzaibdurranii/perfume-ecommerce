@@ -119,10 +119,9 @@ export async function createOrderAction(data) {
         });
       }
 
-      const deliveryFee = Number(settings.deliveryFee) || 250;
-      const freeThreshold = Number(settings.freeDeliveryThreshold) || 5000;
-      const shipping = subtotal >= freeThreshold ? 0 : deliveryFee;
-      const total = subtotal + shipping;
+      // Delivery charges are not calculated upfront; they are confirmed via WhatsApp based on parcel weight & city
+      const shipping = 0;
+      const total = subtotal;
 
       // Generate Order Number
       const datePart = new Date().toISOString().slice(0, 10).replace(/-/g, "");
@@ -155,7 +154,7 @@ export async function createOrderAction(data) {
           create: {
             status: "PENDING",
             title: "Order Placed",
-            description: `Order request submitted for availability confirmation. Total: PKR ${total.toLocaleString()}.`,
+            description: `Order request submitted. Product total: PKR ${subtotal.toLocaleString()}. Courier delivery charges will be calculated and confirmed via WhatsApp based on parcel weight & destination.`,
           },
         },
       };

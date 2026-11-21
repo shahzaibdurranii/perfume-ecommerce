@@ -29,7 +29,7 @@ export default async function OrderConfirmationPage({ params, searchParams }) {
   const whatsappPhone = settings?.paymentWhatsappNumber || settings?.whatsappNumber || "923322510815";
 
   // Pre-filled WhatsApp message for support inquiries
-  const waMessage = `Hello! I would like to inquire about my Order #${order.orderNumber} (Customer: ${order.customerName}, Total: PKR ${Number(order.total).toLocaleString()}).`;
+  const waMessage = `Hello! I would like to inquire about my Order #${order.orderNumber} (Customer: ${order.customerName}, Subtotal: PKR ${Number(order.subtotal || order.total).toLocaleString()}).`;
   const waUrl = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(waMessage)}`;
 
   return (
@@ -78,14 +78,14 @@ export default async function OrderConfirmationPage({ params, searchParams }) {
             <div>
               <h2 className="text-sm font-semibold text-blue-950">Your request is being processed</h2>
               <p className="text-xs text-blue-900 mt-1 leading-relaxed">
-                Our team will check the available quantity and contact you on WhatsApp. Once availability is confirmed, pay the full amount in advance by bank transfer and share your receipt so we can confirm and dispatch your order.
+                Our team will verify availability and calculate courier delivery charges based on parcel weight &amp; destination city. We will then contact you on WhatsApp with the final total and advance bank transfer details.
               </p>
             </div>
           </div>
           <div className="flex items-center gap-3 pl-8">
             <Truck className="w-5 h-5 text-blue-600 shrink-0" />
             <p className="text-xs text-blue-900">
-              Your order total is <strong>PKR {Number(order.total).toLocaleString()}</strong>.
+              Product Total: <strong>PKR {Number(order.total).toLocaleString()}</strong> (delivery charges will be confirmed via WhatsApp).
             </p>
           </div>
         </div>
@@ -128,8 +128,10 @@ export default async function OrderConfirmationPage({ params, searchParams }) {
                   <span>PKR {Number(order.subtotal).toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between text-gray-600">
-                  <span>Shipping Fee</span>
-                  <span>{Number(order.shipping) === 0 ? "FREE" : `PKR ${Number(order.shipping).toLocaleString()}`}</span>
+                  <span>Delivery Charges</span>
+                  <span className="text-[var(--color-gold)] font-medium">
+                    {Number(order.shipping) > 0 ? `PKR ${Number(order.shipping).toLocaleString()}` : "To be confirmed via WhatsApp"}
+                  </span>
                 </div>
                 {Number(order.discount) > 0 && (
                   <div className="flex justify-between text-emerald-600 font-medium">
@@ -138,7 +140,10 @@ export default async function OrderConfirmationPage({ params, searchParams }) {
                   </div>
                 )}
                 <div className="flex justify-between text-sm font-bold text-gray-900 pt-2 border-t border-gray-100">
-                  <span>Total Payable</span>
+                  <div>
+                    <span>Total Product Charges</span>
+                    <span className="block text-[10px] font-normal text-gray-400">Delivery calculated separately</span>
+                  </div>
                   <span>PKR {Number(order.total).toLocaleString()}</span>
                 </div>
               </div>

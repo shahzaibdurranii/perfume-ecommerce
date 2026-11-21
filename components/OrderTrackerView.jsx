@@ -348,11 +348,16 @@ export default function OrderTrackerView({
                 <span>PKR {Number(order.subtotal).toLocaleString()}</span>
               </div>
               <div className="flex justify-between text-gray-600">
-                <span>Shipping Fee</span>
-                <span>{Number(order.shipping) === 0 ? "FREE" : `PKR ${Number(order.shipping).toLocaleString()}`}</span>
+                <span>Delivery Charges</span>
+                <span className="text-[var(--color-gold)] font-medium">
+                  {Number(order.shipping) > 0 ? `PKR ${Number(order.shipping).toLocaleString()}` : "Confirmed via WhatsApp"}
+                </span>
               </div>
               <div className="flex justify-between text-sm font-bold text-gray-900 pt-2 border-t border-gray-100">
-                <span>Total Payable</span>
+                <div>
+                  <span>Total (Product Charges)</span>
+                  <span className="block text-[10px] font-normal text-gray-400">Delivery calculated separately</span>
+                </div>
                 <span>PKR {Number(order.total).toLocaleString()}</span>
               </div>
             </div>

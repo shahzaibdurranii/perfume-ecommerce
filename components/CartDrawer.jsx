@@ -214,7 +214,7 @@ export default function CartDrawer() {
                   </span>
                 </div>
                 <p className="text-[11px] text-[var(--color-text-muted)]">
-                  Shipping and payment options calculated at checkout.
+                  Delivery charges are calculated and confirmed via WhatsApp based on parcel weight &amp; city.
                 </p>
               </div>
 

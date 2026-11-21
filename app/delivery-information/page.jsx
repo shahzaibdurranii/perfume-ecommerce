@@ -24,8 +24,6 @@ export default async function DeliveryInformationPage() {
   } catch {}
 
   const whatsappNum = settings?.whatsappNumber || "923322510815";
-  const deliveryFee = settings?.deliveryFee ?? 250;
-  const freeThreshold = settings?.freeDeliveryThreshold ?? 5000;
 
   return (
     <main className="bg-[var(--color-ivory)]">
@@ -52,9 +50,12 @@ export default async function DeliveryInformationPage() {
             </ul>
           </div>
 
-          <h2 className="text-2xl font-serif font-light text-[var(--color-text)] !mt-10">Shipping Costs</h2>
+          <h2 className="text-2xl font-serif font-light text-[var(--color-text)] !mt-10">Shipping &amp; Delivery Charges</h2>
           <p>
-            Standard nationwide flat-rate delivery is <strong>PKR {deliveryFee.toLocaleString()}</strong>. We offer <strong>Complimentary Free Express Delivery</strong> on all orders of <strong>PKR {freeThreshold.toLocaleString()}</strong> or more across Pakistan.
+            Because we supply both individual bottles and bulk wholesale quantities (ranging from small tola vials up to 10+ KG carboys of perfume oils), delivery charges are calculated at actual courier rates based on the <strong>total parcel weight</strong> and your <strong>destination city</strong>.
+          </p>
+          <p className="mt-3">
+            Once you submit your order request, our team will calculate the exact courier fee and confirm the complete payable total with you directly via WhatsApp prior to dispatch.
           </p>
 
           <h2 className="text-2xl font-serif font-light text-[var(--color-text)] !mt-10">Payment Methods</h2>

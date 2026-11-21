@@ -110,18 +110,17 @@ export async function validateCartAction(cartItems = []) {
     });
   }
 
-  const deliveryFee = Number(settings.deliveryFee) || 250;
-  const freeThreshold = Number(settings.freeDeliveryThreshold) || 5000;
-  const shipping = subtotal >= freeThreshold ? 0 : deliveryFee;
-  const total = subtotal + shipping;
+  // Delivery charges are confirmed via WhatsApp based on parcel weight & destination
+  const shipping = 0;
+  const total = subtotal;
 
   return {
     isValid: errors.length === 0,
     items: validatedItems,
     subtotal,
-    shipping,
-    total,
-    freeDeliveryThreshold: freeThreshold,
+    shipping: 0,
+    total: subtotal,
+    freeDeliveryThreshold: 0,
     errors,
   };
 }

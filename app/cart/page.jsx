@@ -136,15 +136,17 @@ export default function CartPage() {
                   </span>
                 </div>
                 <div className="flex justify-between text-[var(--color-text-secondary)]">
-                  <span>Standard Delivery</span>
-                  <span>Calculated at checkout</span>
+                  <span>Delivery Charges</span>
+                  <span className="text-[var(--color-gold)] font-medium">Confirmed via WhatsApp</span>
                 </div>
-                <div className="flex justify-between text-[var(--color-text-secondary)]">
-                  <span>Free Shipping</span>
-                  <span className="text-[var(--color-gold)] font-medium">Orders above PKR 5,000</span>
-                </div>
+                <p className="text-[11px] text-gray-400 italic">
+                  Calculated based on parcel weight &amp; city after order submission.
+                </p>
                 <div className="flex justify-between text-base font-semibold text-[var(--color-text)] pt-3 border-t border-[var(--color-border)]">
-                  <span>Estimated Total</span>
+                  <div>
+                    <span>Estimated Total</span>
+                    <span className="block text-[10px] font-normal text-gray-400">Excl. delivery charges</span>
+                  </div>
                   <span>PKR {subtotal.toLocaleString()}</span>
                 </div>
               </div>
