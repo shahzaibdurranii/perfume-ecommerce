@@ -6,7 +6,56 @@ import { revalidatePath } from "next/cache";
 import { sendOrderFormspreeNotification } from "@/lib/formspree";
 import { createOrderAccessToken, isValidOrderAccessToken } from "@/lib/order-access";
 import { enforceRateLimit } from "@/lib/rate-limit";
+import { canDeleteOrder } from "@/lib/constants";
 import crypto from "crypto";
+
+/**
+ * Restore product/variant stock quantities for an order's items inside a Prisma transaction.
+ */
+async function restoreOrderItemsStock(tx, items = []) {
+  for (const item of items) {
+    const qty = Number(item.quantity) || 0;
+    if (qty <= 0) continue;
+
+    if (item.variantId) {
+      await tx.productVariant.updateMany({
+        where: { id: item.variantId },
+        data: { stock: { increment: qty } },
+      });
+    } else if (item.productId) {
+      await tx.product.updateMany({
+        where: { id: item.productId },
+        data: { stock: { increment: qty } },
+      });
+    }
+  }
+}
+
+/**
+ * Safely delete one or more orders inside an active Prisma transaction,
+ * optionally restoring stock for orders that were not already cancelled.
+ */
+async function executeOrderDeletionsInTx(tx, orders, restoreStock = true) {
+  if (restoreStock) {
+    for (const order of orders) {
+      // Cancelled orders already had stock restored when marked CANCELLED
+      if (order.orderStatus !== "CANCELLED") {
+        await restoreOrderItemsStock(tx, order.items);
+      }
+    }
+  }
+
+  const orderIds = orders.map((o) => o.id);
+  const notificationLinks = orderIds.map((id) => `/admin/orders/${id}`);
+
+  await tx.adminNotification.deleteMany({
+    where: { link: { in: notificationLinks } },
+  });
+
+  await tx.order.deleteMany({
+    where: { id: { in: orderIds } },
+  });
+}
 
 /**
  * Atomic checkout order creation inside a database transaction
@@ -313,19 +362,7 @@ export async function updateOrderStatusAction(orderId, orderStatus, note = "") {
   await prisma.$transaction(async (tx) => {
     // If transitioning to CANCELLED, restore stock
     if (orderStatus === "CANCELLED" && previousStatus !== "CANCELLED") {
-      for (const item of order.items) {
-        if (item.variantId) {
-          await tx.productVariant.update({
-            where: { id: item.variantId },
-            data: { stock: { increment: item.quantity } },
-          });
-        } else if (item.productId) {
-          await tx.product.update({
-            where: { id: item.productId },
-            data: { stock: { increment: item.quantity } },
-          });
-        }
-      }
+      await restoreOrderItemsStock(tx, order.items);
     }
 
     // Update order status
@@ -377,6 +414,130 @@ export async function updatePaymentStatusAction(orderId, paymentStatus, note = "
   revalidatePath(`/order-confirmation/${order.orderNumber}`);
 
   return { success: true };
+}
+
+/**
+ * Permanently delete a single eligible order (unpaid Pending or Cancelled).
+ */
+export async function deleteOrderAction(orderId, { restoreStock = true } = {}) {
+  try {
+    await requireAdmin();
+
+    if (typeof orderId !== "string" || !orderId.trim()) {
+      return { success: false, error: "Invalid order ID." };
+    }
+
+    const order = await prisma.order.findUnique({
+      where: { id: orderId.trim() },
+      include: { items: true },
+    });
+
+    if (!order) {
+      return { success: false, error: "Order not found." };
+    }
+
+    if (!canDeleteOrder(order)) {
+      const reason =
+        order.paymentStatus === "PAID"
+          ? "Paid orders cannot be deleted directly. Update payment status (e.g., to Refunded or Failed) and cancel the order first."
+          : "Only Pending or Cancelled orders can be permanently deleted. Please cancel this order first.";
+      return { success: false, error: reason };
+    }
+
+    await prisma.$transaction(async (tx) => {
+      await executeOrderDeletionsInTx(tx, [order], restoreStock);
+    });
+
+    revalidatePath("/admin");
+    revalidatePath("/admin/orders");
+    revalidatePath(`/admin/orders/${order.id}`);
+    revalidatePath(`/order-confirmation/${order.orderNumber}`);
+    revalidatePath("/admin/products");
+    revalidatePath("/products");
+    revalidatePath("/");
+
+    return {
+      success: true,
+      restoredStock: restoreStock && order.orderStatus !== "CANCELLED",
+    };
+  } catch (error) {
+    console.error("deleteOrderAction error:", error);
+    return {
+      success: false,
+      error: "Failed to delete order. Please try again.",
+    };
+  }
+}
+
+/**
+ * Permanently delete multiple eligible orders (unpaid Pending or Cancelled) in bulk.
+ */
+export async function deleteOrdersAction(orderIds = [], { restoreStock = true } = {}) {
+  try {
+    await requireAdmin();
+
+    const uniqueIds = Array.from(
+      new Set(
+        (Array.isArray(orderIds) ? orderIds : []).filter(
+          (id) => typeof id === "string" && id.trim().length > 0
+        )
+      )
+    );
+
+    if (uniqueIds.length === 0) {
+      return { success: false, error: "Please select at least one order to delete." };
+    }
+
+    const result = await prisma.$transaction(
+      async (tx) => {
+        const orders = await tx.order.findMany({
+          where: { id: { in: uniqueIds } },
+          include: { items: true },
+        });
+
+        const deletableOrders = orders.filter(canDeleteOrder);
+        const skippedCount = orders.length - deletableOrders.length;
+
+        if (deletableOrders.length === 0) {
+          return {
+            success: false,
+            error:
+              "None of the selected orders can be deleted. Only unpaid Pending or Cancelled orders are eligible for deletion.",
+          };
+        }
+
+        await executeOrderDeletionsInTx(tx, deletableOrders, restoreStock);
+
+        return {
+          success: true,
+          deletedCount: deletableOrders.length,
+          skippedCount,
+        };
+      },
+      {
+        maxWait: 20000,
+        timeout: 60000,
+      }
+    );
+
+    if (!result.success) {
+      return result;
+    }
+
+    revalidatePath("/admin");
+    revalidatePath("/admin/orders");
+    revalidatePath("/admin/products");
+    revalidatePath("/products");
+    revalidatePath("/");
+
+    return result;
+  } catch (error) {
+    console.error("deleteOrdersAction error:", error);
+    return {
+      success: false,
+      error: "Failed to delete selected orders. Please try again.",
+    };
+  }
 }
 
 /**

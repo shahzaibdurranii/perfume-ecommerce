@@ -18,13 +18,15 @@ import {
   Building2,
   ExternalLink,
   Eye,
+  Trash2,
 } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import {
   updateOrderStatusAction,
   updatePaymentStatusAction,
+  deleteOrderAction,
 } from "@/app/actions/order.actions";
-import { ORDER_STATUSES, PAYMENT_STATUSES } from "@/lib/constants";
+import { ORDER_STATUSES, PAYMENT_STATUSES, canDeleteOrder } from "@/lib/constants";
 import ConfirmModal from "@/components/admin/ConfirmModal";
 import AlertModal from "@/components/admin/AlertModal";
 
@@ -38,12 +40,17 @@ export default function OrderDetailClient({ order }) {
 
   // Modal states
   const [confirmPaidModalOpen, setConfirmPaidModalOpen] = useState(false);
+  const [confirmDeleteModalOpen, setConfirmDeleteModalOpen] = useState(false);
+  const [restoreStockOnDelete, setRestoreStockOnDelete] = useState(true);
+  const [deleting, setDeleting] = useState(false);
   const [alertState, setAlertState] = useState({
     isOpen: false,
     title: "",
     message: "",
     type: "error",
   });
+
+  const isDeletable = canDeleteOrder(order);
 
   const statusConfig = ORDER_STATUSES[order.orderStatus] || {
     label: order.orderStatus,
@@ -106,6 +113,38 @@ export default function OrderDetailClient({ order }) {
       });
     } finally {
       setUpdating(false);
+    }
+  }
+
+  async function handleConfirmDeleteOrder() {
+    setDeleting(true);
+    try {
+      const res = await deleteOrderAction(order.id, {
+        restoreStock: restoreStockOnDelete,
+      });
+      if (res.success) {
+        setConfirmDeleteModalOpen(false);
+        router.push("/admin/orders");
+        router.refresh();
+      } else {
+        setConfirmDeleteModalOpen(false);
+        setAlertState({
+          isOpen: true,
+          title: "Cannot Delete Order",
+          message: res.error || "Failed to delete order.",
+          type: "error",
+        });
+      }
+    } catch {
+      setConfirmDeleteModalOpen(false);
+      setAlertState({
+        isOpen: true,
+        title: "Delete Error",
+        message: "An unexpected error occurred while deleting this order.",
+        type: "error",
+      });
+    } finally {
+      setDeleting(false);
     }
   }
 
@@ -490,6 +529,41 @@ export default function OrderDetailClient({ order }) {
               ))}
             </div>
           </div>
+
+          {/* Delete Order (Safe Delete Zone) */}
+          <div className="bg-white border border-gray-200 p-5 rounded-xs shadow-2xs space-y-3">
+            <h2 className="text-xs font-semibold text-gray-900 uppercase tracking-wider border-b border-gray-100 pb-2">
+              Delete Order
+            </h2>
+            {isDeletable ? (
+              <>
+                <p className="text-[11px] text-gray-500 leading-relaxed">
+                  Permanently remove test, spam, or cancelled orders from your dashboard.{" "}
+                  {order.orderStatus !== "CANCELLED"
+                    ? "Ordered stock quantities can be restored back to inventory."
+                    : "Stock for this cancelled order was already restored previously."}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRestoreStockOnDelete(true);
+                    setConfirmDeleteModalOpen(true);
+                  }}
+                  disabled={updating || deleting}
+                  className="w-full py-2.5 border border-red-200 bg-red-50/50 hover:bg-red-600 text-red-600 hover:text-white hover:border-red-600 text-xs uppercase tracking-wider font-medium transition-colors rounded-xs flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                >
+                  <Trash2 size={14} />
+                  <span>Delete Order Permanently</span>
+                </button>
+              </>
+            ) : (
+              <p className="text-[11px] text-gray-500 leading-relaxed bg-gray-50 p-2.5 rounded-xs border border-gray-100">
+                Active or paid orders cannot be deleted directly. To delete this order, first update fulfillment status to{" "}
+                <span className="font-semibold text-gray-700">Cancelled</span> and ensure payment status is not{" "}
+                <span className="font-semibold text-gray-700">Paid</span>.
+              </p>
+            )}
+          </div>
         </div>
       </div>
 
@@ -505,6 +579,38 @@ export default function OrderDetailClient({ order }) {
         variant="success"
         loading={updating}
       />
+
+      {/* Delete Order Confirmation Modal */}
+      <ConfirmModal
+        isOpen={confirmDeleteModalOpen}
+        onClose={() => {
+          if (!deleting) setConfirmDeleteModalOpen(false);
+        }}
+        onConfirm={handleConfirmDeleteOrder}
+        title={`Delete Order #${order.orderNumber}`}
+        message={
+          order.orderStatus === "CANCELLED"
+            ? `Are you sure you want to permanently delete Order #${order.orderNumber}? Stock for this cancelled order was already restored previously. This action cannot be undone.`
+            : `Are you sure you want to permanently delete Order #${order.orderNumber}? This action cannot be undone.`
+        }
+        confirmText="Delete Permanently"
+        cancelText="Cancel"
+        variant="danger"
+        loading={deleting}
+      >
+        {order.orderStatus !== "CANCELLED" && (
+          <label className="flex items-center gap-2 text-xs text-gray-700 bg-gray-50 border border-gray-200 px-3 py-2 rounded-xs cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={restoreStockOnDelete}
+              onChange={(e) => setRestoreStockOnDelete(e.target.checked)}
+              disabled={deleting}
+              className="rounded-xs border-gray-300 text-red-600 focus:ring-red-500"
+            />
+            <span>Restore ordered item quantities back to product stock</span>
+          </label>
+        )}
+      </ConfirmModal>
 
       {/* Alert / Error Modal */}
       <AlertModal

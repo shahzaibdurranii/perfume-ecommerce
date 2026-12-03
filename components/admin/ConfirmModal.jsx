@@ -16,6 +16,7 @@ export default function ConfirmModal({
   isDestructive = false,
   loading = false,
   isLoading = false,
+  children = null,
 }) {
   const handleClose = () => {
     if (typeof onClose === "function") onClose();
@@ -103,6 +104,7 @@ export default function ConfirmModal({
             <p className="text-xs text-gray-600 mt-1.5 leading-relaxed">
               {message}
             </p>
+            {children && <div className="mt-3">{children}</div>}
           </div>
         </div>
 
